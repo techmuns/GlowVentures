@@ -21,10 +21,10 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | Security | ISIN | via | SEBI category | NAV | Date | Day |
 | --- | --- | --- | --- | ---: | --- | ---: |
 | ABSL BAL ADV-GROWTH | `INF084M01AB8` | statement | Dynamic Asset Allocation or Balanced Advantage | 117.88 | 2026-11-20 | +0.68% |
-| ABSL LIQF D-GROWTH | `INF209K01VA3` | statement | Liquid Fund | 464.4835 | 2026-11-21 | +0.03% |
+| ABSL LIQF D-GROWTH | `INF209K01VA3` | statement | Liquid Fund | 464.5666 | 2026-11-22 | +0.02% |
 | Bandhan Arbitrage Fund-Direct Plan-Growth | `INF194K01Y60` | statement | Arbitrage Fund | 38.3037 | 2026-11-20 | +0.13% |
-| Bandhan Liquid Fund-Direct Plan-Growth | `INF194K01I60` | statement | Liquid Fund | 3468.9976 | 2026-11-20 | +0.01% |
-| Bandhan Overnight Fund-Direct Plan-Growth | `INF194KB1447` | statement | Overnight Fund | 1484.7005 | 2026-11-20 | +0.02% |
+| Bandhan Liquid Fund-Direct Plan-Growth | `INF194K01I60` | statement | Liquid Fund | 3470.2325 | 2026-11-22 | +0.04% |
+| Bandhan Overnight Fund-Direct Plan-Growth | `INF194KB1447` | statement | Overnight Fund | 1485.1731 | 2026-11-22 | +0.03% |
 | Bandhan ELSS - Tax Saver Fund-Regular Plan-Growth | `INF194K01292` | statement | ELSS- Tax Saver Fund | 163.691 | 2026-11-20 | +1.00% |
 | Bandhan Large & Mid Cap Fund-Direct Plan-Growth | `INF194K01V89` | statement | Large & Mid Cap Fund | 171.106 | 2026-11-20 | +0.66% |
 | DSP GOLD ETF | `INF740KA1SW3` | statement | Gold ETF | 12.0125 | 2026-11-20 | -4.21% |
@@ -34,13 +34,13 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | HDFC BAF D-GROW | `INF179K01WA6` | statement | Dynamic Asset Allocation or Balanced Advantage | 590.81 | 2026-11-20 | +0.71% |
 | HDFC BAF R-GROW | `INF179K01830` | statement | Dynamic Asset Allocation or Balanced Advantage | 542.504 | 2026-11-20 | +0.71% |
 | HDFC Balanced Advantage Fund - Regular Plan - Growth | `INF179K01830` | statement | Dynamic Asset Allocation or Balanced Advantage | 542.504 | 2026-11-20 | +0.71% |
-| HDFC Liquid Fund - Direct Plan - IDCW # - Daily Reinvest | `INF179KB1HV7` | statement | Liquid Fund | 1019.82 | 2026-11-20 | +0.00% |
-| HDFC Overnight Fund - Direct Plan - Growth Option | `INF179KB1HT1` | statement | Overnight Fund | 4125.8576 | 2026-11-20 | +0.02% |
+| HDFC Liquid Fund - Direct Plan - IDCW # - Daily Reinvest | `INF179KB1HV7` | statement | Liquid Fund | 1019.82 | 2026-11-22 | +0.00% |
+| HDFC Overnight Fund - Direct Plan - Growth Option | `INF179KB1HT1` | statement | Overnight Fund | 4127.1277 | 2026-11-22 | +0.03% |
 | HDFC Small Cap Fund - Direct Growth Plan | `INF179KA1RW5` | statement | Small Cap Fund | 156.228 | 2026-11-20 | +0.30% |
 | HELIOS FCF D-GROW | `INF0R8701046` | statement | Flexi Cap Fund | 17 | 2026-11-20 | +0.59% |
 | Helios Flexi Cap Fund - Direct Growth | `INF0R8701046` | statement | Flexi Cap Fund | 17 | 2026-11-20 | +0.59% |
 | ICICI IOPPF D-GRW | `INF109KC1RH9` | statement | Sectoral/ Thematic | 41.64 | 2026-11-20 | +1.09% |
-| ICICI LIQF D-GROWTH | `INF109K01Q49` | statement | Liquid Fund | 425.1362 | 2026-11-20 | +0.01% |
+| ICICI LIQF D-GROWTH | `INF109K01Q49` | statement | Liquid Fund | 425.2844 | 2026-11-22 | +0.03% |
 | ICICI NFT NT 50 DP G | `INF109K01Y80` | statement | Index Funds | 68.155 | 2026-11-20 | +0.43% |
 | ICICI NFT NX 50 R GR | `INF109K01IF1` | statement | Index Funds | 64.3443 | 2026-11-20 | +0.43% |
 | ICICI NIFT50IND DP G | `INF109K012M7` | statement | Index Funds | 273.2107 | 2026-11-20 | +1.12% |
@@ -58,13 +58,13 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | Kotak Flexi Cap Fund Regular Growth | `INF174K01336` | statement | Flexi Cap Fund | 88.852 | 2026-11-20 | +1.06% |
 | Kotak Large & Mid Cap Fund - Direct Growth | `INF174K01LF9` | statement | Large & Mid Cap Fund | 421.231 | 2026-11-20 | +0.82% |
 | Kotak Large & Mid Cap Fund - Regular Growth | `INF174K01187` | statement | Large & Mid Cap Fund | 361.962 | 2026-11-20 | +0.82% |
-| Kotak Liquid Fund Direct Plan Daily - IDCW # | `INF174K01NH1` | statement | Liquid Fund | 1223.0329 | 2026-11-21 | +0.02% |
-| Kotak Liquid Fund Regular Plan Daily - IDCW # | `INF174K01NL3` | statement | Liquid Fund | 1283.7743 | 2026-11-21 | +0.02% |
+| Kotak Liquid Fund Direct Plan Daily - IDCW # | `INF174K01NH1` | statement | Liquid Fund | 1222.81 | 2026-11-22 | -0.02% |
+| Kotak Liquid Fund Regular Plan Daily - IDCW # | `INF174K01NL3` | statement | Liquid Fund | 1283.5466 | 2026-11-22 | -0.02% |
 | Kotak Mid Cap Fund Direct Growth | `INF174K01LT0` | statement | Mid Cap Fund | 166.832 | 2026-11-20 | +0.57% |
 | Kotak Mid Cap Fund Regular Growth | `INF174K01DS9` | statement | Mid Cap Fund | 142.214 | 2026-11-20 | +0.56% |
 | Kotak Multi Cap Fund Direct Plan - Growth | `INF174KA1HV3` | statement | Multi Cap Fund | 22.344 | 2026-11-20 | +0.41% |
-| Kotak Overnight Fund Direct - Growth | `INF174KA1BF9` | statement | Overnight Fund | 1485.5557 | 2026-11-21 | +0.03% |
-| Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Growth | `INF769K01CM1` | statement | Liquid Fund | 3033.6026 | 2026-11-21 | +0.03% |
+| Kotak Overnight Fund Direct - Growth | `INF174KA1BF9` | statement | Overnight Fund | 1485.7866 | 2026-11-22 | +0.02% |
+| Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Growth | `INF769K01CM1` | statement | Liquid Fund | 3034.1656 | 2026-11-22 | +0.02% |
 | Motilal Oswal Active Momentum Fund - Direct Plan Growth Option | `INF247L01EP5` | statement | Sectoral/ Thematic | 14.0631 | 2026-11-20 | -0.96% |
 | NIP ETNF1D RTLIQBEES | `INF732E01037` | statement | Other ETFs | 1000 | 2026-11-22 | +0.00% |
 | WOC MAAF D-GROW | `INF03VN01761` | statement | Multi Asset Allocation Fund | 16.601 | 2026-11-20 | -0.25% |
@@ -91,7 +91,7 @@ table's.
 
 | Security | ISIN | SEBI category | NAV | Date |
 | --- | --- | --- | ---: | --- |
-| HDFC Liquid Fund-Direct Plan-Growth Option | `INF179KB1HP9` | Liquid Fund | 5641.6182 | 2026-11-20 |
+| HDFC Liquid Fund-Direct Plan-Growth Option | `INF179KB1HP9` | Liquid Fund | 5643.6156 | 2026-11-22 |
 | ICICI PRUD AMC LTD#ICICI PRUD MF-ICICI PRUD EQUITY SAVINGS FUND DIRECT CUMULATIVE | `INF109KA11J9` | Equity Savings | 25.88 | 2026-11-20 |
 | Motilal Oswal Arbitrage Fund - Direct Plan Growth | `INF247L01ED1` | Arbitrage Fund | 11.4238 | 2026-11-20 |
 
