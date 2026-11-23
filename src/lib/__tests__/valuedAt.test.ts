@@ -83,7 +83,11 @@ ok("every held security is dated and sourced exactly as its rows' own dates say"
 
 {
   // The ICICI Bank NSDL demat: a statement mark of its own date, never today's.
-  const icici = BOOK_ACCOUNTS.find((a) => /ICICI/i.test(a.provider) && /NSDL/i.test(a.provider));
+  // The demat that actually holds listed shares: Aarti's 36773776 is also an
+  // "ICICI Bank (NSDL demat)" but ring-fenced to nil (Stage 10qb), so skip the
+  // empty one and take the demat whose 31-Mar marks this suite is about.
+  const icici = BOOK_ACCOUNTS.filter((a) => /ICICI/i.test(a.provider) && /NSDL/i.test(a.provider))
+    .find((a) => BOOK_POSITIONS.some((p) => p.accountId === a.accountId));
   const own = icici ? [...byKey.values()].filter((ps) => ps.every((p) => p.accountId === icici.accountId))
     .sort((a, b) => b.reduce((s, p) => s + p.marketValue, 0) - a.reduce((s, p) => s + p.marketValue, 0))[0] : undefined;
   if (!icici || !own) ok("the ICICI Bank NSDL demat holds a company this suite can date", false);

@@ -5238,8 +5238,12 @@ function build(archived, archiveCount = archived.length, references = {}) {
       if (!fenced.has(a.accountId) || a.noPositionsReason) continue;
       if (positions.some((p) => p.accountId === a.accountId)) continue;
       if (unvaluedHoldings.some((u) => u.accountId === a.accountId)) continue;
-      a.noPositionsReason = "this account's holdings are the family's ring-fenced POLYCAB promoter block — carried in "
-        + "BOOK_POLYCAB and shown only on the Polycab page, out of every consolidated total — and fund units that are "
+      // The reason must not NAME the ring-fenced stock: it is printed on account
+      // rows in the consolidated sheet and other routes, and the fence keeps that
+      // name off every route (`consolidatedSheet.test.ts`). The `/polycab` page is
+      // the one place it appears; `accounts-table` names it in CLAUDE.md, a doc.
+      a.noPositionsReason = "this account's holdings are the family's ring-fenced promoter block — carried "
+        + "apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are "
         + "the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here";
     }
   }

@@ -1004,7 +1004,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "ICICI Bank (NSDL demat)",
-    "noPositionsReason": "this account's holdings are the family's ring-fenced POLYCAB promoter block — carried in BOOK_POLYCAB and shown only on the Polycab page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here",
+    "noPositionsReason": "this account's holdings are the family's ring-fenced promoter block — carried apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here",
     "demat": {
       "printed": {
         "depository": "NSDL",
