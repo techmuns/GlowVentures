@@ -4,61 +4,45 @@ _A plain-English running status. Last updated: 23 November 2026._
 
 ## Bottom line
 
-I've now checked **everything you've sent — down to individual holdings and even
-their cost/profit figures.** Your dashboard is complete. And the important point:
-**it's actually more complete than the raw statements**, because your book also
-carries the *cost and profit* for your holdings, which the plain demat statements
-don't.
+The Motilal transaction files you sent are now **fully integrated**, and they
+unlocked a big gap: **~₹39 Cr of your Motilal demat holdings that were showing
+blank are now valued**, and 13 of them now show their **cost and profit** too.
+Every file is stored and traceable — click any number and it opens the source
+statement in the Statement Library, exactly as before. Nothing was double-counted.
 
-## The Motilal folder you sent (the H-code one)
+Dashboard total is now **₹1,131.78 Cr** (was ₹1,092.52 Cr).
 
-Every holding in it is **already in your book** — the "H-codes" (H19119, H19189,
-etc.) are just alternate labels for your existing Motilal accounts (e.g. H19119 =
-account 1201090012539150, Ajay). I checked all 51 holdings: all present.
+## What changed (simply)
 
-I tested loading the fresher (31 Oct) version anyway. It **broke the cost/profit
-figures on 9 of your holdings** (TAAL ₹1.8 Cr, KRBL, and 7 more) — because the
-plain 31 Oct statement is quantity-only and supersedes the transaction report
-that supplies their cost. The gain would have been 8 days of freshness; the loss
-was the cost on 9 holdings. So I **kept the fuller version you already have.**
+- **Your Motilal demat shares are now priced.** Ankita's, Bharat's and Aarti's
+  Motilal demat statements (31 Oct) turned out to be *real valued statements* —
+  City Union, Federal Bank, Indian Bank, IndusInd, Karur Vysya, RBL, Kaynes,
+  Zaggle, Clean Max, DSP Silver and more. An old rule (correct for the July
+  statements) had been throwing their prices away as stale; I proved the October
+  prices are genuine marks (every line's price × shares ties to the printed value,
+  and prices move with the market) and switched them on. **+₹39.26 Cr now visible.**
+- **Cost and profit filled in.** Your Motilal portal transaction history (every
+  buy and sell since 2020) now dates the cost for 13 of those holdings — e.g.
+  Clean Max cost ₹9.39 Cr vs value ₹11.80 Cr, so the gain shows. The rest keep
+  honest blanks where the trades don't fully cover them (nothing is invented).
+- **Nothing lost, nothing double-counted.** The transaction files (Equity, Bonds,
+  Mutual Funds, Commodity) are all stored and read into the Data Audit; the
+  mutual-fund rows that belong to your AMC accounts (Bandhan, Kotak, HDFC, ICICI)
+  are left to those statements, not counted twice. NSE and the private lines stay
+  the review's; Polycab stays ring-fenced; your realized gains on shares you've
+  since sold (₹4.17 Cr) are preserved.
 
-## Everything you've sent, checked
+## Still to do
 
-| What you sent | Status |
-| --- | --- |
-| ICICI / Motilal / HDFC / Carnelian demat holdings | ✅ already in (with cost) |
-| SVAN / DSP / Sanshi / LKP / FH / Sky Capital / Bandhan (Ajay, Ankita) / Helios / Kotak | ✅ already in |
-| Trade / transaction history (ICICI order books, MOPWM report) | ✅ already in |
-| **Motilal H-code folder** | ✅ same holdings, already in — fuller version kept |
-| NEW INVESTMENT SHEET.xlsx | ✅ already in (it's your register) |
+- **Ajay's main Motilal demat (…539150)** stays on its existing valuation (via the
+  live feed + trade rolls) because ~₹50 Cr of its funds moved to other AMC accounts
+  on 1 Oct — switching it over cleanly needs those AMC statements first.
+- **Trust's 21,50,100 Polycab** (ring-fenced): needs a reader fix for its scanned
+  layout. No effect on your total either way.
+- **Bandhan Aarti statement**: still password-locked — re-send without a password,
+  or give me the password once and every Bandhan statement opens automatically.
 
-## Genuinely new / still to do
+## How updates work from here
 
-- **Polycab blocks** — ✅ **Aarti's 55,500 Polycab is now on your Polycab page**
-  (the 3rd block, alongside Bharat's and Ajay's; ring-fenced, so out of your
-  headline total as agreed). Her Sanshi units on the same statement deduped
-  correctly — no double-count. The **trust's 21,50,100 Polycab (₹1,697 Cr)**
-  reads perfectly but needs a reader fix for its scanned layout — held as a
-  scoped follow-up (ring-fenced, so no headline impact either way).
-- **HDFC Securities trade tape** — can't use it: it only covers Apr 2025–Mar 2026
-  and omits the opening positions, so it produces wrong (negative) cost. Would
-  need the full since-inception history.
-
-## Blocked — needs a decision (one file)
-
-- **`BANDHAN AARTI FROM 8-APR-26 TO 30-SEP-26.pdf`** is password-locked. Re-send
-  without a password, or give me the password once (then every Bandhan statement
-  opens automatically).
-
-## Real new data loaded this session
-
-- BSE (40,000), Tatva Chintan (21,185), Neuland (4,625) now priced on the dashboard.
-- Nuvama corrected to 9,500 with cost.
-- Your LLP capital ledgers + ICICI dated trades loaded.
-- Dashboard total ≈ **₹1,093 Cr** (listed ₹813 Cr, private ₹280 Cr).
-
-## How to double-check anything
-
-If a specific holding looks missing or wrong to you, tell me its **name** — I'll
-pull it up on the live dashboard and show you exactly where it is and what it's
-worth.
+Upload any new statement → it loads into the dashboard on its own, every number
+traces to its source, and the change goes live (GitHub → Cloudflare, no manual step).

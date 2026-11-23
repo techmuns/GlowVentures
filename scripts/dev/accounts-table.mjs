@@ -111,7 +111,7 @@ const emptyCell = (reason) => {
     return { cell: "— (**its private holding is counted under the review**, Stage 10dh)" };
   if (/include no holding statement/.test(reason))
     return { cell: "— (**no holdings statement** in the drop — its dated statements only)" };
-  if (/only its demat-transactions statement/.test(reason))
+  if (/no HOLDING statement for this account is in the drop/.test(reason))
     return { cell: "— (**transaction statement only**, no holdings)" };
   if (/with the price of their last depository movement/.test(reason)) {
     const n = /(\d+) of these are private-market holdings, counted under the family's consolidated review/.exec(reason);

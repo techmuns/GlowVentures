@@ -18,11 +18,11 @@ export const BOOK_AS_OF = "2026-11-17";
 
 export const BOOK_SUMMARY: BookSummary = {
   "asOf": "2026-11-17",
-  "listedValue": 8125910119.53,
+  "listedValue": 8518478532.27,
   "privateValue": 2799276758.81,
   "unplacedValue": 0,
-  "totalValue": 10925186878.34,
-  "positionsCount": 507,
+  "totalValue": 11317755291.08,
+  "positionsCount": 526,
   "entitiesCount": 11,
   "startupsCount": 0,
   "accountsCount": 96
@@ -1531,7 +1531,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "no HOLDING statement for this account is in the drop — only its demat-transactions statement(s). The tape's closing balances are in the archive as quantities at 2026-07-31 and carry no rate, so nothing here can be valued. What would fill it is that account's own holding statement from its custodian",
+    "noPositionsReason": "no HOLDING statement for this account is in the drop — only its demat-transactions, transaction-statement, transaction-statement-commodity, transaction-statement-mf statement(s). The tape's closing balances are in the archive as quantities at 2026-10-31 and carry no rate, so nothing here can be valued. What would fill it is that account's own holding statement from its custodian",
     "transactionsOnly": true,
     "demat": {
       "printed": {
@@ -1557,11 +1557,11 @@ export const BOOK_ACCOUNTS: Account[] = [
     "engagement": "Direct",
     "providerEngagement": "CDSL depository account — Individual-Resident",
     "members": [],
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "this custody account's statement of 2026-07-31 values nothing: it prints 41 holding(s) as quantities, 23 of them with the price of their last depository movement — a transaction price, not a valuation of the balance; 6 at the face value they were allotted at; 12 with no rate at all. The units are in the archive. What values them on that date is a statement that marks the balance, such as CDSL's monthly Consolidated Account Statement. 10 of these are private-market holdings, counted under the family's consolidated review (MOPWM, 30 Jun 2026) instead",
+    "noPositionsReason": null,
     "demat": {
       "printed": {
         "depository": "CDSL",
@@ -1569,8 +1569,9 @@ export const BOOK_ACCOUNTS: Account[] = [
         "clientId": "12838316",
         "participant": "Motilal Oswal Financial Services",
         "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-        "asOf": "2026-07-31",
+        "asOf": "2026-10-31",
         "documents": [
+          "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
           "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions",
           "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
         ]
@@ -1587,11 +1588,11 @@ export const BOOK_ACCOUNTS: Account[] = [
     "engagement": "Direct",
     "providerEngagement": "CDSL depository account — Individual-Resident",
     "members": [],
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "this custody account's statement of 2026-07-31 values nothing: it prints 14 holding(s) as quantities, 14 of them with the price of their last depository movement — a transaction price, not a valuation of the balance. The units are in the archive. What values them on that date is a statement that marks the balance, such as CDSL's monthly Consolidated Account Statement",
+    "noPositionsReason": null,
     "demat": {
       "printed": {
         "depository": "CDSL",
@@ -1599,8 +1600,9 @@ export const BOOK_ACCOUNTS: Account[] = [
         "clientId": "12838320",
         "participant": "Motilal Oswal Financial Services",
         "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-        "asOf": "2026-07-31",
+        "asOf": "2026-10-31",
         "documents": [
+          "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
           "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-demat-transactions",
           "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
         ]
@@ -1617,11 +1619,11 @@ export const BOOK_ACCOUNTS: Account[] = [
     "engagement": "Direct",
     "providerEngagement": "CDSL depository account — Individual-Resident",
     "members": [],
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "this custody account's statement of 2026-07-31 values nothing: it prints 7 holding(s) as quantities, 6 of them with the price of their last depository movement — a transaction price, not a valuation of the balance; 1 with no rate at all. The units are in the archive. What values them on that date is a statement that marks the balance, such as CDSL's monthly Consolidated Account Statement",
+    "noPositionsReason": null,
     "demat": {
       "printed": {
         "depository": "CDSL",
@@ -1629,8 +1631,9 @@ export const BOOK_ACCOUNTS: Account[] = [
         "clientId": "12838335",
         "participant": "Motilal Oswal Financial Services",
         "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-        "asOf": "2026-07-31",
+        "asOf": "2026-10-31",
         "documents": [
+          "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
           "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-demat-transactions",
           "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings"
         ]
@@ -1707,11 +1710,11 @@ export const BOOK_ACCOUNTS: Account[] = [
     "engagement": "Direct",
     "providerEngagement": "CDSL depository account — Individual-Resident",
     "members": [],
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "every holding on this account's holdings statement of 2026-07-31 has been redeemed — the balance is nil, and that is a measurement",
+    "noPositionsReason": "every holding on this account's holdings statement of 2026-10-31 has been redeemed — the balance is nil, and that is a measurement",
     "demat": {
       "printed": {
         "depository": "CDSL",
@@ -1719,8 +1722,9 @@ export const BOOK_ACCOUNTS: Account[] = [
         "clientId": "37436848",
         "participant": "Motilal Oswal Financial Services",
         "accountId": "motilal-oswal-financial-services-demat-1201090037436848",
-        "asOf": "2026-07-31",
+        "asOf": "2026-10-31",
         "documents": [
+          "motilal-oswal-financial-services-demat-1201090037436848-2026-10-31-holdings",
           "motilal-oswal-financial-services-demat-1201090037436848-2026-07-31-holdings"
         ]
       }
@@ -3878,6 +3882,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "biocon",
     "security": "Biocon Ltd",
     "symbol": "BIOCON",
+    "isin": "INE376G01013",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Health Care",
@@ -4162,6 +4167,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Health Care",
@@ -4309,6 +4315,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "kalpataru-projects-international",
     "security": "Kalpataru Projects International Ltd",
     "symbol": "KPIL",
+    "isin": "INE220B01022",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Industrials",
@@ -5750,6 +5757,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd.",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "goldstandard-wealth-private-limited-100022",
     "memberId": null,
     "sector": "Financials",
@@ -6339,6 +6347,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "motilal-oswal-financial-services",
     "security": "Motilal Oswal Financial Services Ltd.",
     "symbol": "MOTILALOFS",
+    "isin": "INE338I01027",
     "accountId": "goldstandard-wealth-private-limited-100022",
     "memberId": null,
     "sector": "Financials",
@@ -8150,6 +8159,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd.",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "goldstandard-wealth-private-limited-100023",
     "memberId": null,
     "sector": "Financials",
@@ -8739,6 +8749,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "motilal-oswal-financial-services",
     "security": "Motilal Oswal Financial Services Ltd.",
     "symbol": "MOTILALOFS",
+    "isin": "INE338I01027",
     "accountId": "goldstandard-wealth-private-limited-100023",
     "memberId": null,
     "sector": "Financials",
@@ -10545,6 +10556,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "glenmark-pharmaceuticals",
     "security": "Glenmark Pharmaceuticals Ltd",
     "symbol": "GLENMARK",
+    "isin": "INE935A01035",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Health Care",
@@ -11605,6 +11617,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "power-finance",
     "security": "Power Finance Corporation Ltd",
     "symbol": "PFC",
+    "isin": "INE134E01011",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Financials",
@@ -12048,6 +12061,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tech-mahindra",
     "security": "Tech Mahindra Ltd",
     "symbol": "TECHM",
+    "isin": "INE669C01036",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Information Technology",
@@ -12496,6 +12510,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "vedanta-aluminium-metal",
     "security": "Vedanta Aluminium Metal Limited",
     "symbol": "VAML",
+    "isin": "INE1CDF01017",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Materials",
@@ -13568,6 +13583,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "glenmark-pharmaceuticals",
     "security": "Glenmark Pharmaceuticals Ltd",
     "symbol": "GLENMARK",
+    "isin": "INE935A01035",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Health Care",
@@ -14628,6 +14644,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "power-finance",
     "security": "Power Finance Corporation Ltd",
     "symbol": "PFC",
+    "isin": "INE134E01011",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Financials",
@@ -15071,6 +15088,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tech-mahindra",
     "security": "Tech Mahindra Ltd",
     "symbol": "TECHM",
+    "isin": "INE669C01036",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Information Technology",
@@ -15519,6 +15537,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "vedanta-aluminium-metal",
     "security": "Vedanta Aluminium Metal Limited",
     "symbol": "VAML",
+    "isin": "INE1CDF01017",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Materials",
@@ -17032,6 +17051,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "deepak-fertilisers-and-petrochemicals",
     "security": "DEEPAK FERTILISERS AND PETROCHEMICALS CORPORATION LTD EQ",
     "symbol": "DEEPAKFERT",
+    "isin": "INE501A01019",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -17142,6 +17162,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "kingfa-science-and-technology-india",
     "security": "KINGFA SCIENCE&TECHNOLOGY (INDIA) LIMITED EQ",
     "symbol": "KINGFA",
+    "isin": "INE473D01015",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -17241,6 +17262,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "man-industries-india",
     "security": "MAN INDUSTRIES (INDIA) LIMITED EQ NEW RS. 5/",
     "symbol": "MANINDS",
+    "isin": "INE993A01026",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -17908,6 +17930,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "manorama-industries",
     "security": "MANORAMA INDUSTRIES LIMITED EQ NEW FV RS 2/",
     "symbol": "MANORAMA",
+    "isin": "INE00VM01036",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -19900,6 +19923,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "vedanta-aluminium-metal",
     "security": "VEDANTA ALUMINIUM METAL LIMITED EQ",
     "symbol": "VAML",
+    "isin": "INE1CDF01017",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -25235,6 +25259,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "kirloskar-ferrous-industries",
     "security": "KIRLOSKAR FERROUS INDUSTRIES LTD.",
     "symbol": "KIRLFER",
+    "isin": "INE884B01025",
     "accountId": "molecule-ventures-llp-7810404",
     "memberId": null,
     "sector": "Unclassified",
@@ -25599,6 +25624,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "v-mart-retail",
     "security": "V MART RETAIL LIMITED",
     "symbol": "VMART",
+    "isin": "INE665J01013",
     "accountId": "molecule-ventures-llp-7810404",
     "memberId": null,
     "sector": "Unclassified",
@@ -25798,6 +25824,2142 @@ export const BOOK_POSITIONS: Position[] = [
           "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-06-30",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/1"
+    },
+    "securityKey": "bharat-parenteral",
+    "security": "BHARAT PARENTERAL-EQ",
+    "symbol": "BPLPHARMA",
+    "isin": "INE365Y01019",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 603,
+    "avgCost": 1504.892736318408,
+    "currentPrice": 2026.65,
+    "costBasis": 907450.32,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 1222069.95,
+    "unrealizedPnL": 314619.63,
+    "realizedPnL": 1135.05,
+    "costOfUnitsSold": 22569.75,
+    "returnPct": 34.016220746720016,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 603,
+      "held": null,
+      "reason": "none of its 603 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": 603,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE365Y01019",
+      "quantity": 603,
+      "asOf": "2026-10-31",
+      "costBasis": 907450.32,
+      "heldPurchases": {
+        "first": "2024-11-06",
+        "last": "2024-11-14",
+        "lots": 4
+      },
+      "cashRecord": [
+        {
+          "date": "2024-11-06",
+          "side": "buy",
+          "amount": 180558
+        },
+        {
+          "date": "2024-11-07",
+          "side": "buy",
+          "amount": 185218.32
+        },
+        {
+          "date": "2024-11-08",
+          "side": "buy",
+          "amount": 188081.25
+        },
+        {
+          "date": "2024-11-14",
+          "side": "buy",
+          "amount": 376162.5
+        },
+        {
+          "date": "2025-07-24",
+          "side": "sell",
+          "amount": 23704.8
+        },
+        {
+          "date": "2025-09-19",
+          "side": "income",
+          "amount": 603
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-11-06",
+          "units": 120
+        },
+        {
+          "date": "2024-11-07",
+          "units": 243
+        },
+        {
+          "date": "2024-11-08",
+          "units": 368
+        },
+        {
+          "date": "2024-11-14",
+          "units": 618
+        },
+        {
+          "date": "2025-07-24",
+          "units": 603
+        }
+      ],
+      "realizedPnL": 1135.05,
+      "costOfUnitsSold": 22569.75,
+      "dividendReceived": 603,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            223,
+            224,
+            225,
+            226,
+            227,
+            228,
+            229
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-deb9b2903d78318cd67f5810",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/6"
+    },
+    "securityKey": "city-union",
+    "security": "CITY UNION -EQ RE1/",
+    "symbol": "CUB",
+    "isin": "INE491A01021",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 34500,
+    "avgCost": 217.75933333333333,
+    "currentPrice": 214.75,
+    "costBasis": 7512697,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 7408875,
+    "unrealizedPnL": -103822,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": -1.3819537777179087,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 0,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE491A01021",
+      "quantity": 34500,
+      "asOf": "2026-10-31",
+      "costBasis": 7512697,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 7512697
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-01",
+          "units": 34500
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1165
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-31c06fe2154a78c85aa5b646",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/7"
+    },
+    "securityKey": "clean-max-enviro-energy-solutions",
+    "security": "CLEAN MAX ENV-EQ 1/",
+    "symbol": "CLEANMAX",
+    "isin": "INE647U01026",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 94967,
+    "avgCost": 988.322164541367,
+    "currentPrice": 1242.45,
+    "costBasis": 93857991,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 117991749.15,
+    "unrealizedPnL": 24133758.150000006,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 25.713056387495026,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 94967,
+      "held": null,
+      "reason": "none of its 94967 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE647U01026",
+      "quantity": 94967,
+      "asOf": "2026-10-31",
+      "costBasis": 93857991,
+      "heldPurchases": {
+        "first": "2026-01-30",
+        "last": "2026-01-30",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-01-30",
+          "side": "buy",
+          "amount": 93857991
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-01-30",
+          "units": 94967
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            264,
+            265
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-5debfd0149cd44fd2ff04354",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/8"
+    },
+    "securityKey": "dsp-silver-etf",
+    "security": "DSP SILVER ETF",
+    "symbol": "SILVERADD",
+    "isin": "INF740KA1ZQ0",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "ETF",
+    "marketSide": "listed",
+    "quantity": 1230000,
+    "avgCost": null,
+    "currentPrice": 17.43,
+    "costBasis": null,
+    "marketValue": 21438900,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 2,
+      "sells": 3,
+      "unaccounted": 1230000,
+      "held": null,
+      "reason": "the transaction statements from 2020-02-28 to 2026-10-31 buy 1460000 and sell 1460000 units of it against 1230000 held, so 1230000 of them are on no dated trade in this drop"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-156369f530e640f986406d13",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/11"
+    },
+    "securityKey": "federal-bank",
+    "security": "FEDERAL BANK EQ 2/",
+    "symbol": "FEDERALBNK",
+    "isin": "INE171A01029",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 30000,
+    "avgCost": 332.1368,
+    "currentPrice": 342.65,
+    "costBasis": 9964104,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 10279500,
+    "unrealizedPnL": 315396,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 3.1653222407152715,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 0,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE171A01029",
+      "quantity": 30000,
+      "asOf": "2026-10-31",
+      "costBasis": 9964104,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 9964104
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-01",
+          "units": 30000
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1189
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-79afde1a7f37dc1c56c6f451",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/12"
+    },
+    "securityKey": "indian-bank",
+    "security": "INDIAN BANK - EQ",
+    "symbol": "INDIANB",
+    "isin": "INE562A01011",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 9000,
+    "avgCost": 823.2596666666667,
+    "currentPrice": 865,
+    "costBasis": 7409337,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 7785000,
+    "unrealizedPnL": 375663,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 5.0701297565490675,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 0,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE562A01011",
+      "quantity": 9000,
+      "asOf": "2026-10-31",
+      "costBasis": 7409337,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 7409337
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-01",
+          "units": 9000
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1228
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-2e68f34ef8259a445d103e30",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/13"
+    },
+    "securityKey": "indusind-bank",
+    "security": "INDUSIND BANK EQUITY",
+    "symbol": "INDUSINDBK",
+    "isin": "INE095A01012",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 5250,
+    "avgCost": 943.7617142857143,
+    "currentPrice": 840,
+    "costBasis": 4954749,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 4410000,
+    "unrealizedPnL": -544749,
+    "realizedPnL": 3107576,
+    "costOfUnitsSold": 1474307,
+    "returnPct": 39.86319297887591,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 2,
+      "sells": 1,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE095A01012",
+      "quantity": 5250,
+      "asOf": "2026-10-31",
+      "costBasis": 4954749,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2020-03-24",
+          "side": "buy",
+          "amount": 1474307
+        },
+        {
+          "date": "2021-02-11",
+          "side": "sell",
+          "amount": 4581883
+        },
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 4954749
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2020-03-24",
+          "units": 4500
+        },
+        {
+          "date": "2021-02-11",
+          "units": 0
+        },
+        {
+          "date": "2026-07-01",
+          "units": 5250
+        }
+      ],
+      "realizedPnL": 3107576,
+      "costOfUnitsSold": 1474307,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1229,
+            1230,
+            1231
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-ea515f280f0dfcda194408a1",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/14"
+    },
+    "securityKey": "infinium-pharma",
+    "security": "INFINIUM PHARMA-EQ",
+    "symbol": "INFINIUM",
+    "isin": "INE0MRE01011",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 8000,
+    "avgCost": 330.8325,
+    "currentPrice": 281,
+    "costBasis": 2646660,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 2248000,
+    "unrealizedPnL": -398660,
+    "realizedPnL": -88917.69,
+    "costOfUnitsSold": 330630,
+    "returnPct": -16.376560227589522,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 8000,
+      "held": null,
+      "reason": "none of its 8000 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE0MRE01011",
+      "quantity": 8000,
+      "asOf": "2026-10-31",
+      "costBasis": 2646660,
+      "heldPurchases": {
+        "first": "2024-11-06",
+        "last": "2024-11-14",
+        "lots": 6
+      },
+      "cashRecord": [
+        {
+          "date": "2024-11-06",
+          "side": "buy",
+          "amount": 991890
+        },
+        {
+          "date": "2024-11-08",
+          "side": "buy",
+          "amount": 330650
+        },
+        {
+          "date": "2024-11-11",
+          "side": "buy",
+          "amount": 332150
+        },
+        {
+          "date": "2024-11-12",
+          "side": "buy",
+          "amount": 330650
+        },
+        {
+          "date": "2024-11-13",
+          "side": "buy",
+          "amount": 330650
+        },
+        {
+          "date": "2024-11-14",
+          "side": "buy",
+          "amount": 661300
+        },
+        {
+          "date": "2025-11-21",
+          "side": "sell",
+          "amount": 241712.31
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-11-06",
+          "units": 3000
+        },
+        {
+          "date": "2024-11-08",
+          "units": 4000
+        },
+        {
+          "date": "2024-11-11",
+          "units": 5000
+        },
+        {
+          "date": "2024-11-12",
+          "units": 6000
+        },
+        {
+          "date": "2024-11-13",
+          "units": 7000
+        },
+        {
+          "date": "2024-11-14",
+          "units": 9000
+        },
+        {
+          "date": "2025-11-21",
+          "units": 8000
+        }
+      ],
+      "realizedPnL": -88917.69,
+      "costOfUnitsSold": 330630,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            291,
+            292,
+            293,
+            294,
+            295,
+            296,
+            297,
+            298
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-4a743a6758b953cba977b878",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/23"
+    },
+    "securityKey": "karur-vysya-bank",
+    "security": "THE KARUR VYS-EQ",
+    "symbol": "KARURVYSYA",
+    "isin": "INE036D01028",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 16250,
+    "avgCost": 301.5255384615385,
+    "currentPrice": 352,
+    "costBasis": 4899790,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 5720000,
+    "unrealizedPnL": 820210,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 16.739697007422766,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 0,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE036D01028",
+      "quantity": 16250,
+      "asOf": "2026-10-31",
+      "costBasis": 4899790,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 4899790
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-01",
+          "units": 16250
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1254
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-97a75a7747794d8b6448f3f2",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/19"
+    },
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "security": "NIP ETNF1D RTLIQBEES",
+    "symbol": "LIQUIDBEES",
+    "isin": "INF732E01037",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "ETF",
+    "marketSide": "listed",
+    "quantity": 21297.499,
+    "avgCost": null,
+    "currentPrice": 1000.01,
+    "costBasis": null,
+    "marketValue": 21297711.97,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 21297.499,
+      "held": null,
+      "reason": "none of its 21297.499 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-a2718f206350ac5093e4a107",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/21"
+    },
+    "securityKey": "rbl-bnk",
+    "security": "RBL BNK-EQ RE 10",
+    "symbol": "RBLBANK",
+    "isin": "INE976G01028",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 13500,
+    "avgCost": 362.20933333333335,
+    "currentPrice": 351,
+    "costBasis": 4889826,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 4738500,
+    "unrealizedPnL": -151326,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": -3.0947113455570814,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 0,
+      "unaccounted": 0,
+      "held": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE976G01028",
+      "quantity": 13500,
+      "asOf": "2026-10-31",
+      "costBasis": 4889826,
+      "heldPurchases": {
+        "first": "2026-07-01",
+        "last": "2026-07-01",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-01",
+          "side": "buy",
+          "amount": 4889826
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-01",
+          "units": 13500
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+          "sheet": "Direct Equity",
+          "rows": [
+            1346
+          ]
+        }
+      ],
+      "notes": [
+        "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
+      ]
+    },
+    "integrity": {
+      "positionId": "position-551d960363e857036dbb9420",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/27"
+    },
+    "securityKey": "zaggle-prepaid",
+    "security": "ZAGGLE PREPAID-EQ1/",
+    "symbol": "ZAGGLE",
+    "isin": "INE07K301024",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 12000,
+    "avgCost": 418.12,
+    "currentPrice": 154.2,
+    "costBasis": 5017440,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 1850400,
+    "unrealizedPnL": -3167040,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": -63.120635224337505,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 12000,
+      "held": null,
+      "reason": "none of its 12000 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "isin": "INE07K301024",
+      "quantity": 12000,
+      "asOf": "2026-10-31",
+      "costBasis": 5017440,
+      "heldPurchases": {
+        "first": "2024-11-06",
+        "last": "2024-11-06",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2024-11-06",
+          "side": "buy",
+          "amount": 5017440
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-11-06",
+          "units": 12000
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            441,
+            442
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-3a2e90a39cb8deb2187362a1",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "birla-cable",
+    "security": "BIRLA CABLE LTD-EQ",
+    "symbol": "BIRLACABLE",
+    "isin": "INE800A01015",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 11900,
+    "avgCost": 240.67,
+    "currentPrice": 316,
+    "costBasis": 2863973,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 3760400,
+    "unrealizedPnL": 896427,
+    "realizedPnL": -299952,
+    "costOfUnitsSold": 1107082,
+    "returnPct": 16.78647110150829,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 1,
+      "sells": 3,
+      "unaccounted": 0,
+      "held": {
+        "first": "2023-08-11",
+        "last": "2023-08-11",
+        "lots": 1
+      },
+      "reason": null
+    },
+    "accruedIncome": null,
+    "dividendReceived": 70125,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+      "isin": "INE800A01015",
+      "quantity": 11900,
+      "asOf": "2026-10-31",
+      "costBasis": 2863973,
+      "heldPurchases": {
+        "first": "2023-08-11",
+        "last": "2023-08-11",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2023-08-11",
+          "side": "buy",
+          "amount": 3971055
+        },
+        {
+          "date": "2023-09-04",
+          "side": "income",
+          "amount": 41250
+        },
+        {
+          "date": "2024-07-26",
+          "side": "income",
+          "amount": 28875
+        },
+        {
+          "date": "2025-07-23",
+          "side": "sell",
+          "amount": 733639.68
+        },
+        {
+          "date": "2025-07-24",
+          "side": "sell",
+          "amount": 39352.32
+        },
+        {
+          "date": "2025-07-30",
+          "side": "sell",
+          "amount": 34138
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2023-08-11",
+          "units": 16500
+        },
+        {
+          "date": "2025-07-23",
+          "units": 12324
+        },
+        {
+          "date": "2025-07-24",
+          "units": 12100
+        },
+        {
+          "date": "2025-07-30",
+          "units": 11900
+        }
+      ],
+      "realizedPnL": -299952,
+      "costOfUnitsSold": 1107082,
+      "dividendReceived": 70125,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            247,
+            248,
+            249,
+            250,
+            251,
+            252,
+            253
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-1497947edafc643370fc3493",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+      "pointer": "/holdings/1"
+    },
+    "securityKey": "icici-nft-nt-50-dp-g",
+    "security": "ICICI NFT NT 50 DP G",
+    "symbol": null,
+    "isin": "INF109K01Y80",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0.048,
+    "avgCost": null,
+    "currentPrice": 63.025,
+    "costBasis": null,
+    "marketValue": 3.03,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 0.048,
+      "held": null,
+      "reason": "none of its 0.048 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-77f5dd0135146387c462dad2",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+      "pointer": "/holdings/2"
+    },
+    "securityKey": "icici-nft-nx-50-r-gr",
+    "security": "ICICI NFT NX 50 R GR",
+    "symbol": null,
+    "isin": "INF109K01IF1",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0.629,
+    "avgCost": null,
+    "currentPrice": 59.514,
+    "costBasis": null,
+    "marketValue": 37.43,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 0.629,
+      "held": null,
+      "reason": "none of its 0.629 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-abbf242591883ef3fc68f180",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+      "pointer": "/holdings/3"
+    },
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "security": "NIP ETNF1D RTLIQBEES",
+    "symbol": "LIQUIDBEES",
+    "isin": "INF732E01037",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "ETF",
+    "marketSide": "listed",
+    "quantity": 3865.841,
+    "avgCost": null,
+    "currentPrice": 1000.01,
+    "costBasis": null,
+    "marketValue": 3865879.66,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 3865.841,
+      "held": null,
+      "reason": "none of its 3865.841 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-04a139fce4488e2a6b4a97e5",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+      "pointer": "/holdings/4"
+    },
+    "securityKey": "onesource-special",
+    "security": "ONESOURCE SPECIAL-EQ",
+    "symbol": "ONESOURCE",
+    "isin": "INE013P01021",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 48000,
+    "avgCost": 1327,
+    "currentPrice": 1563.25,
+    "costBasis": 63696000,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 75036000,
+    "unrealizedPnL": 11340000,
+    "realizedPnL": 5405142.15,
+    "costOfUnitsSold": 16304849,
+    "returnPct": 20.931205555081046,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2020-02-28",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 48000,
+      "held": null,
+      "reason": "none of its 48000 units is on a dated trade: the transaction statements in this drop run from 2020-02-28 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+      "isin": "INE013P01021",
+      "quantity": 48000,
+      "asOf": "2026-10-31",
+      "costBasis": 63696000,
+      "heldPurchases": {
+        "first": "2024-11-13",
+        "last": "2024-11-13",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2024-11-13",
+          "side": "buy",
+          "amount": 80000849
+        },
+        {
+          "date": "2026-05-27",
+          "side": "sell",
+          "amount": 21709991.15
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-11-13",
+          "units": 60287
+        },
+        {
+          "date": "2026-05-27",
+          "units": 48000
+        }
+      ],
+      "realizedPnL": 5405142.15,
+      "costOfUnitsSold": 16304849,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            220,
+            221,
+            222
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-5523c675979b52aa565eaf92",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "security": "NIP ETNF1D RTLIQBEES",
+    "symbol": "LIQUIDBEES",
+    "isin": "INF732E01037",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "ETF",
+    "marketSide": "listed",
+    "quantity": 7755.309,
+    "avgCost": null,
+    "currentPrice": 1000.01,
+    "costBasis": null,
+    "marketValue": 7755386.55,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2025-06-25",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 7755.309,
+      "held": null,
+      "reason": "none of its 7755.309 units is on a dated trade: the transaction statements in this drop run from 2025-06-25 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-4fae03659fcb8e6fa3019265",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
+      "pointer": "/holdings/1"
+    },
+    "securityKey": "pg-electro",
+    "security": "PG ELECTRO-EQ1/",
+    "symbol": "PGEL",
+    "isin": "INE457L01029",
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 180000,
+    "avgCost": 524.4269178888889,
+    "currentPrice": 532,
+    "costBasis": 94396845.22,
+    "costBasisSource": "supplementary-record",
+    "marketValue": 95760000,
+    "unrealizedPnL": 1363154.7800000012,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 1.4440681537852789,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "tradeRecord": {
+      "from": "2025-06-25",
+      "to": "2026-10-31",
+      "buys": 0,
+      "sells": 0,
+      "unaccounted": 180000,
+      "held": null,
+      "reason": "none of its 180000 units is on a dated trade: the transaction statements in this drop run from 2025-06-25 to 2026-10-31 and record no buy or sell of it"
+    },
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+      "isin": "INE457L01029",
+      "quantity": 180000,
+      "asOf": "2026-10-31",
+      "costBasis": 94396845.22,
+      "heldPurchases": {
+        "first": "2026-03-17",
+        "last": "2026-03-24",
+        "lots": 2
+      },
+      "cashRecord": [
+        {
+          "date": "2026-03-17",
+          "side": "buy",
+          "amount": 92136804.91
+        },
+        {
+          "date": "2026-03-24",
+          "side": "buy",
+          "amount": 2260040.31
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-03-17",
+          "units": 175500
+        },
+        {
+          "date": "2026-03-24",
+          "units": 180000
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
+          "sheet": "Transactions since inception",
+          "rows": [
+            376,
+            377,
+            378
+          ]
+        }
+      ],
+      "notes": []
+    },
+    "integrity": {
+      "positionId": "position-627ae076734d8dbb1803b40d",
+      "quantityAsOf": "2026-10-31",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-10-31",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "source-backed",
+          "basis": "derived",
+          "effectiveDate": "2026-10-31",
           "exceptions": []
         }
       }
@@ -34427,6 +36589,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -34676,6 +36839,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "ifb-industries",
     "security": "IFB Industries Ltd",
     "symbol": "IFBIND",
+    "isin": "INE559A01017",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -35053,6 +37217,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "mastek",
     "security": "Mastek Ltd",
     "symbol": "MASTEK",
+    "isin": "INE759A01021",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -36636,6 +38801,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -36711,6 +38877,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wpil",
     "security": "Wpil Ltd",
     "symbol": "WPIL",
+    "isin": "INE765D01022",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -38125,6 +40292,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -38366,6 +40534,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "ifb-industries",
     "security": "IFB Industries Ltd",
     "symbol": "IFBIND",
+    "isin": "INE559A01017",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -38743,6 +40912,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "mastek",
     "security": "Mastek Ltd",
     "symbol": "MASTEK",
+    "isin": "INE759A01021",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -40326,6 +42496,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -40401,6 +42572,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wpil",
     "security": "Wpil Ltd",
     "symbol": "WPIL",
+    "isin": "INE765D01022",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -41368,6 +43540,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "nuvama-wealth-management",
     "security": "Nuvama Wealth Management Ltd",
     "symbol": "NUVAMA",
+    "isin": "INE531F01023",
     "accountId": "v-e-c-assago-capital-management-llp-128004",
     "memberId": null,
     "sector": "Financials",
@@ -41764,6 +43937,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tejas-networks",
     "security": "Tejas Networks Limited",
     "symbol": "TEJASNET",
+    "isin": "INE010J01012",
     "accountId": "v-e-c-assago-capital-management-llp-128004",
     "memberId": null,
     "sector": "Communication Services",
@@ -41840,6 +44014,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "v-e-c-assago-capital-management-llp-128004",
     "memberId": null,
     "sector": "Health Care",
@@ -42614,6 +44789,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "nuvama-wealth-management",
     "security": "Nuvama Wealth Management Ltd",
     "symbol": "NUVAMA",
+    "isin": "INE531F01023",
     "accountId": "v-e-c-assago-capital-management-llp-128005",
     "memberId": null,
     "sector": "Financials",
@@ -43052,6 +45228,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tejas-networks",
     "security": "Tejas Networks Limited",
     "symbol": "TEJASNET",
+    "isin": "INE010J01012",
     "accountId": "v-e-c-assago-capital-management-llp-128005",
     "memberId": null,
     "sector": "Communication Services",
@@ -43194,6 +45371,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "v-e-c-assago-capital-management-llp-128005",
     "memberId": null,
     "sector": "Health Care",
@@ -44526,7 +46704,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     ],
     "notes": [
       "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "the consolidated review does not: 5 later custodian movements need priced trade/transfer evidence after 2026-06-30",
+      "the consolidated review does not: 10 later custodian movements need priced trade/transfer evidence after 2026-06-30",
       "1 sale(s) after 2026-07-31 (rows 8005); a newer holding balance is required"
     ]
   },
@@ -44887,7 +47065,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE036D01028",
     "quantity": 16250,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 4899790,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -44920,106 +47098,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
-    ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INE062A01020",
-    "quantity": 27750,
-    "asOf": "2026-07-31",
-    "costBasis": 29178820,
-    "heldPurchases": {
-      "first": "2026-07-01",
-      "last": "2026-07-21",
-      "lots": 2
-    },
-    "cashRecord": [
-      {
-        "date": "2021-04-15",
-        "side": "buy",
-        "amount": 2480834
-      },
-      {
-        "date": "2021-04-19",
-        "side": "sell",
-        "amount": 34905
-      },
-      {
-        "date": "2021-06-11",
-        "side": "buy",
-        "amount": 1209459
-      },
-      {
-        "date": "2024-12-02",
-        "side": "sell",
-        "amount": 8261276
-      },
-      {
-        "date": "2026-07-01",
-        "side": "buy",
-        "amount": 14976800
-      },
-      {
-        "date": "2026-07-21",
-        "side": "buy",
-        "amount": 14202020
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2021-04-15",
-        "units": 7200
-      },
-      {
-        "date": "2021-04-19",
-        "units": 7100
-      },
-      {
-        "date": "2021-06-11",
-        "units": 9900
-      },
-      {
-        "date": "2024-12-02",
-        "units": 0
-      },
-      {
-        "date": "2026-07-01",
-        "units": 14250
-      },
-      {
-        "date": "2026-07-21",
-        "units": 27750
-      }
-    ],
-    "realizedPnL": 4605888,
-    "costOfUnitsSold": 3690293,
-    "dividendReceived": null,
-    "salesAfter": 1,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Direct Equity",
-        "rows": [
-          1359,
-          1360,
-          1361,
-          1362,
-          1363,
-          1364
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "1 sale(s) after 2026-07-31 (rows 1365); a newer holding balance is required"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE07K301024",
     "quantity": 12000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 5017440,
     "heldPurchases": {
       "first": "2024-11-06",
@@ -45056,81 +47142,9 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INE090A01021",
-    "quantity": 14500,
-    "asOf": "2026-07-31",
-    "costBasis": 20042266,
-    "heldPurchases": {
-      "first": "2026-07-01",
-      "last": "2026-07-01",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2021-01-22",
-        "side": "buy",
-        "amount": 493984
-      },
-      {
-        "date": "2021-02-17",
-        "side": "buy",
-        "amount": 1965840
-      },
-      {
-        "date": "2024-12-02",
-        "side": "sell",
-        "amount": 5095487
-      },
-      {
-        "date": "2026-07-01",
-        "side": "buy",
-        "amount": 20042266
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2021-01-22",
-        "units": 925
-      },
-      {
-        "date": "2021-02-17",
-        "units": 3925
-      },
-      {
-        "date": "2024-12-02",
-        "units": 0
-      },
-      {
-        "date": "2026-07-01",
-        "units": 14500
-      }
-    ],
-    "realizedPnL": 2635663,
-    "costOfUnitsSold": 2459824,
-    "dividendReceived": null,
-    "salesAfter": 1,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Direct Equity",
-        "rows": [
-          1217,
-          1218,
-          1219,
-          1220
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "1 sale(s) after 2026-07-31 (rows 1221); a newer holding balance is required"
-    ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE095A01012",
     "quantity": 5250,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 4954749,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -45183,14 +47197,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE0MRE01011",
     "quantity": 8000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 2646660,
     "heldPurchases": {
       "first": "2024-11-06",
@@ -45289,7 +47303,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE171A01029",
     "quantity": 30000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 9964104,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -45322,86 +47336,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
-    ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INE238A01034",
-    "quantity": 7300,
-    "asOf": "2026-07-31",
-    "costBasis": 10022979,
-    "heldPurchases": {
-      "first": "2026-07-01",
-      "last": "2026-07-01",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2020-12-18",
-        "side": "buy",
-        "amount": 998065
-      },
-      {
-        "date": "2021-01-22",
-        "side": "buy",
-        "amount": 497715
-      },
-      {
-        "date": "2024-12-02",
-        "side": "sell",
-        "amount": 2738497
-      },
-      {
-        "date": "2026-07-01",
-        "side": "buy",
-        "amount": 10022979
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2020-12-18",
-        "units": 1650
-      },
-      {
-        "date": "2021-01-22",
-        "units": 2425
-      },
-      {
-        "date": "2024-12-02",
-        "units": 0
-      },
-      {
-        "date": "2026-07-01",
-        "units": 7300
-      }
-    ],
-    "realizedPnL": 1242717,
-    "costOfUnitsSold": 1495780,
-    "dividendReceived": null,
-    "salesAfter": 1,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Direct Equity",
-        "rows": [
-          1123,
-          1124,
-          1125,
-          1126
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "1 sale(s) after 2026-07-31 (rows 1127); a newer holding balance is required"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE365Y01019",
     "quantity": 603,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 907450.32,
     "heldPurchases": {
       "first": "2024-11-06",
@@ -45486,7 +47428,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE491A01021",
     "quantity": 34500,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 7512697,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -45519,14 +47461,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE562A01011",
     "quantity": 9000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 7409337,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -45559,14 +47501,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE647U01026",
     "quantity": 94967,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 93857991,
     "heldPurchases": {
       "first": "2026-01-30",
@@ -45603,60 +47545,9 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INE918Z01012",
-    "quantity": 4875,
-    "asOf": "2026-07-31",
-    "costBasis": 11710991,
-    "heldPurchases": {
-      "first": "2022-11-24",
-      "last": "2025-12-09",
-      "lots": 2
-    },
-    "cashRecord": [
-      {
-        "date": "2022-11-24",
-        "side": "buy",
-        "amount": 1823550
-      },
-      {
-        "date": "2025-12-09",
-        "side": "buy",
-        "amount": 9887441
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2022-11-24",
-        "units": 2500
-      },
-      {
-        "date": "2025-12-09",
-        "units": 4875
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Direct Equity",
-        "rows": [
-          1255,
-          1256
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "the consolidated review does not: 1 later custodian movements need priced trade/transfer evidence after 2026-06-30"
-    ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "isin": "INE976G01028",
     "quantity": 13500,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 4889826,
     "heldPurchases": {
       "first": "2026-07-01",
@@ -45689,239 +47580,14 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends"
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends"
     ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF03VN01761",
-    "quantity": 3915742.08,
-    "asOf": "2026-07-31",
-    "costBasis": 59989168.67,
-    "heldPurchases": {
-      "first": "2025-11-06",
-      "last": "2025-11-06",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2025-11-06",
-        "side": "buy",
-        "amount": 59989168.67
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2025-11-06",
-        "units": 3915742.08
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          479,
-          480
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF084M01AB8",
-    "quantity": 393095.951,
-    "asOf": "2026-07-31",
-    "costBasis": 31654413.89,
-    "heldPurchases": {
-      "first": "2023-06-05",
-      "last": "2023-09-26",
-      "lots": 3
-    },
-    "cashRecord": [
-      {
-        "date": "2023-06-05",
-        "side": "buy",
-        "amount": 10004917.55
-      },
-      {
-        "date": "2023-06-23",
-        "side": "buy",
-        "amount": 10006198.77
-      },
-      {
-        "date": "2023-09-26",
-        "side": "buy",
-        "amount": 11643297.57
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2023-06-05",
-        "units": 126644.526
-      },
-      {
-        "date": "2023-06-23",
-        "units": 252730.7
-      },
-      {
-        "date": "2023-09-26",
-        "units": 393095.951
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          447,
-          448,
-          449,
-          450
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF109KC1RH9",
-    "quantity": 993739.133,
-    "asOf": "2026-07-31",
-    "costBasis": 39998000.1,
-    "heldPurchases": {
-      "first": "2025-11-06",
-      "last": "2025-11-06",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2025-11-06",
-        "side": "buy",
-        "amount": 39998000.1
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2025-11-06",
-        "units": 993739.133
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          679,
-          680
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF740KA1RE3",
-    "quantity": 123000,
-    "asOf": "2026-07-31",
-    "costBasis": 17222067.17,
-    "heldPurchases": {
-      "first": "2025-09-30",
-      "last": "2025-09-30",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2025-09-30",
-        "side": "buy",
-        "amount": 32203865.44
-      },
-      {
-        "date": "2026-01-22",
-        "side": "sell",
-        "amount": 29649468.42
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2025-09-30",
-        "units": 230000
-      },
-      {
-        "date": "2026-01-22",
-        "units": 123000
-      }
-    ],
-    "realizedPnL": 14667670.15,
-    "costOfUnitsSold": 14981798.27,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          91,
-          92,
-          93
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF740KA1SW3",
-    "quantity": 205000,
-    "asOf": "2026-07-31",
-    "costBasis": 30193698.9,
-    "heldPurchases": {
-      "first": "2026-01-22",
-      "last": "2026-01-22",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2026-01-22",
-        "side": "buy",
-        "amount": 30193698.9
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2026-01-22",
-        "units": 205000
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          11,
-          12
-        ]
-      }
-    ],
-    "notes": []
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
     "isin": "INE013P01021",
     "quantity": 48000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 63696000,
     "heldPurchases": {
       "first": "2024-11-13",
@@ -45970,7 +47636,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
     "isin": "INE800A01015",
     "quantity": 11900,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 2863973,
     "heldPurchases": {
       "first": "2023-08-11",
@@ -46048,271 +47714,10 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "notes": []
   },
   {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF03VN01761",
-    "quantity": 1366820.78,
-    "asOf": "2026-07-31",
-    "costBasis": 16999150.04,
-    "heldPurchases": {
-      "first": "2024-07-24",
-      "last": "2024-07-24",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2024-07-24",
-        "side": "buy",
-        "amount": 16999150.04
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2024-07-24",
-        "units": 1366820.78
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          481,
-          482
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF084M01AB8",
-    "quantity": 183499.511,
-    "asOf": "2026-07-31",
-    "costBasis": 14999250.03,
-    "heldPurchases": {
-      "first": "2023-10-25",
-      "last": "2023-10-25",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2023-10-25",
-        "side": "buy",
-        "amount": 14999250.03
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2023-10-25",
-        "units": 183499.511
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          451,
-          452
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF109K012B0",
-    "quantity": 146856.943,
-    "asOf": "2026-07-31",
-    "costBasis": 11190499.06,
-    "heldPurchases": {
-      "first": "2024-07-24",
-      "last": "2024-07-24",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2024-07-24",
-        "side": "buy",
-        "amount": 20002803.89
-      },
-      {
-        "date": "2026-06-22",
-        "side": "sell",
-        "amount": 10035850.57
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2024-07-24",
-        "units": 262503.988
-      },
-      {
-        "date": "2026-06-22",
-        "units": 146856.943
-      }
-    ],
-    "realizedPnL": 1223545.74,
-    "costOfUnitsSold": 8812304.83,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          468,
-          469,
-          470
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF109KC1RH9",
-    "quantity": 602441.424,
-    "asOf": "2026-07-31",
-    "costBasis": 23555459.68,
-    "heldPurchases": {
-      "first": "2025-07-11",
-      "last": "2025-07-11",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2025-07-11",
-        "side": "buy",
-        "amount": 23555459.68
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2025-07-11",
-        "units": 602441.424
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          681,
-          682
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF179K01WA6",
-    "quantity": 1469.627,
-    "asOf": "2026-07-31",
-    "costBasis": 793685.29,
-    "heldPurchases": {
-      "first": "2024-07-24",
-      "last": "2024-07-24",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2024-07-24",
-        "side": "buy",
-        "amount": 15002449.1
-      },
-      {
-        "date": "2026-07-13",
-        "side": "sell",
-        "amount": 15015496.64
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2024-07-24",
-        "units": 27779.278
-      },
-      {
-        "date": "2026-07-13",
-        "units": 1469.627
-      }
-    ],
-    "realizedPnL": 806732.83,
-    "costOfUnitsSold": 14208763.81,
-    "dividendReceived": null,
-    "salesAfter": 1,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Mutual Funds",
-        "rows": [
-          15149,
-          15150
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "the consolidated review does not: 1 later custodian movements need priced trade/transfer evidence after 2026-06-30",
-      "1 sale(s) after 2026-07-31 (rows 15151); a newer holding balance is required"
-    ]
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF209K01VA3",
-    "quantity": 264720.521,
-    "asOf": "2026-07-31",
-    "costBasis": 119994000.19,
-    "heldPurchases": {
-      "first": "2026-07-01",
-      "last": "2026-07-01",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2026-07-01",
-        "side": "buy",
-        "amount": 119994000.19
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2026-07-01",
-        "units": 264720.521
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "salesAfter": 2,
-    "evidence": [
-      {
-        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
-        "sheet": "Mutual Funds",
-        "rows": [
-          14179
-        ]
-      }
-    ],
-    "notes": [
-      "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "2 sale(s) after 2026-07-31 (rows 14180, 14181); a newer holding balance is required"
-    ]
-  },
-  {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
     "isin": "INE457L01029",
     "quantity": 180000,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "costBasis": 94396845.22,
     "heldPurchases": {
       "first": "2026-03-17",
@@ -46352,182 +47757,6 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
           376,
           377,
           378
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "isin": "INF084M01AB8",
-    "quantity": 242412.122,
-    "asOf": "2026-07-31",
-    "costBasis": 19999000.07,
-    "heldPurchases": {
-      "first": "2023-08-01",
-      "last": "2023-08-01",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2023-08-01",
-        "side": "buy",
-        "amount": 19999000.07
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2023-08-01",
-        "units": 242412.122
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          445,
-          446
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "isin": "INF109K01Q49",
-    "quantity": 21012.887,
-    "asOf": "2026-07-31",
-    "costBasis": 8592579.25,
-    "heldPurchases": {
-      "first": "2026-04-09",
-      "last": "2026-04-09",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2026-04-09",
-        "side": "buy",
-        "amount": 21298934.87
-      },
-      {
-        "date": "2026-04-16",
-        "side": "sell",
-        "amount": 12729321.68
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2026-04-09",
-        "units": 52085.887
-      },
-      {
-        "date": "2026-04-16",
-        "units": 21012.887
-      }
-    ],
-    "realizedPnL": 22966.05,
-    "costOfUnitsSold": 12706355.62,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          126,
-          127,
-          128
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "isin": "INF194K01V89",
-    "quantity": 132634.709,
-    "asOf": "2026-07-31",
-    "costBasis": 21337476.18,
-    "heldPurchases": {
-      "first": "2026-04-17",
-      "last": "2026-04-17",
-      "lots": 1
-    },
-    "cashRecord": [
-      {
-        "date": "2026-04-17",
-        "side": "buy",
-        "amount": 21337476.18
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2026-04-17",
-        "units": 132634.709
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          609,
-          610
-        ]
-      }
-    ],
-    "notes": []
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "isin": "INF740KA1SW3",
-    "quantity": 1195000,
-    "asOf": "2026-07-31",
-    "costBasis": 203682805.64,
-    "heldPurchases": {
-      "first": "2026-01-29",
-      "last": "2026-01-30",
-      "lots": 2
-    },
-    "cashRecord": [
-      {
-        "date": "2026-01-29",
-        "side": "buy",
-        "amount": 180651160.23
-      },
-      {
-        "date": "2026-01-30",
-        "side": "buy",
-        "amount": 23031645.41
-      }
-    ],
-    "unitRecord": [
-      {
-        "date": "2026-01-29",
-        "units": 1056498
-      },
-      {
-        "date": "2026-01-30",
-        "units": 1195000
-      }
-    ],
-    "realizedPnL": 0,
-    "costOfUnitsSold": 0,
-    "dividendReceived": null,
-    "evidence": [
-      {
-        "path": "source/august-2026-d/Final Consolidated Jaisinghani Family Review as on 30 June 2026.xlsx",
-        "sheet": "Transactions since inception",
-        "rows": [
-          5,
-          6,
-          7
         ]
       }
     ],
@@ -46744,8 +47973,8 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
-    "securityKey": "finolex-cables-limited-new",
-    "security": "FINOLEX CABLES LIMITED NEW EQ RS. 2/",
+    "securityKey": "finolex-cables",
+    "security": "Finolex Cables Ltd",
     "isin": "INE235A01022",
     "assetClass": "Equity",
     "quantity": 5,
@@ -46766,7 +47995,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "havells-india",
-    "security": "HAVELLS INDIA LTD",
+    "security": "Havells India Ltd",
     "isin": "INE176B01034",
     "assetClass": "Equity",
     "quantity": 20,
@@ -46912,8 +48141,8 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
-    "securityKey": "paramount-communications-limited-neweqrs",
-    "security": "PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS.",
+    "securityKey": "paramount-communications",
+    "security": "Paramount Communications Ltd",
     "isin": "INE074B01023",
     "assetClass": "Equity",
     "quantity": 5,
@@ -47165,7 +48394,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "universal-cables",
-    "security": "UNIVERSAL CABLES LIMITED .",
+    "security": "Universal Cables Ltd",
     "isin": "INE279A01012",
     "assetClass": "Equity",
     "quantity": 5,
@@ -47186,7 +48415,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "vindhya-telelinks",
-    "security": "VINDHYA TELELINKS LIMITED EQ",
+    "security": "Vindhya Telelinks Ltd",
     "isin": "INE707A01012",
     "assetClass": "Equity",
     "quantity": 5,
@@ -47474,113 +48703,8 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/0"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "3p-india-equity-fund-1-class-b3",
-    "security": "3P India Equity Fund 1 — Class B3",
-    "isin": "INF0R4I22066",
-    "assetClass": "AIF",
-    "quantity": 1416918.692,
-    "faceValue": 100,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 records 1416918.692 unit(s) at their face value of 100, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/1"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "absl-bal-adv-growth",
-    "security": "ABSL BAL ADV-GROWTH",
-    "isin": "INF084M01AB8",
-    "assetClass": "Mutual Fund",
-    "quantity": 393095.951,
-    "faceValue": null,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
       "pointer": "/holdings/2"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "axis-bank",
-    "security": "AXIS BANK EQ",
-    "isin": "INE238A01034",
-    "assetClass": "Equity",
-    "quantity": 7300,
-    "faceValue": null,
-    "lastMovementRate": 1368.25,
-    "lastMovementValue": 2133101.75,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹1,368.25 a unit, on a receipt of 1,559 unit(s) on 2026-07-02 — not a valuation of the 7,300 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/4"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "bharat-parenteral",
-    "security": "BHARAT PARENTERAL-EQ",
-    "isin": "INE365Y01019",
-    "assetClass": "Equity",
-    "quantity": 603,
-    "faceValue": null,
-    "lastMovementRate": 1604.2,
-    "lastMovementValue": 24063,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹1,604.2 a unit — not a valuation of the 603 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/5"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "bndh-l-and-mcf-dp-gr",
-    "security": "BNDH L&MCF DP GR",
-    "isin": "INF194K01V89",
-    "assetClass": "Mutual Fund",
-    "quantity": 24406.691,
-    "faceValue": null,
-    "lastMovementRate": 160.874,
-    "lastMovementValue": 3926402.01,
-    "lastMovementDate": "2026-04-20",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹160.874 a unit, on a receipt of 24,406.691 unit(s) on 2026-04-20 — not a valuation of the 24,406.691 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/6"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -47594,14 +48718,14 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": "buoyant-capital-103472",
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 records 1918953.2 unit(s) at their face value of 100, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 records 1918953.2 unit(s) at their face value of 100, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/8"
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/4"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -47615,266 +48739,14 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": "carnelian-bharat-amritkaal-fund-4551",
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 records 12993094.825 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 records 12993094.825 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/10"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "city-union",
-    "security": "CITY UNION -EQ RE1/",
-    "isin": "INE491A01021",
-    "assetClass": "Equity",
-    "quantity": 34500,
-    "faceValue": null,
-    "lastMovementRate": 216.15,
-    "lastMovementValue": 6213231.75,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹216.15 a unit, on a receipt of 28,745 unit(s) on 2026-07-02 — not a valuation of the 34,500 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/11"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "clean-max-enviro-energy-solutions",
-    "security": "CLEAN MAX ENV-EQ 1/",
-    "isin": "INE647U01026",
-    "assetClass": "Equity",
-    "quantity": 94967,
-    "faceValue": null,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/12"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "dsp-gold-etf",
-    "security": "DSP GOLD ETF",
-    "isin": "INF740KA1SW3",
-    "assetClass": "ETF",
-    "quantity": 205000,
-    "faceValue": null,
-    "lastMovementRate": 151.1,
-    "lastMovementValue": 545319.9,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹151.1 a unit — not a valuation of the 2,05,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/13"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "dsp-silver-etf",
-    "security": "DSP SILVER ETF",
-    "isin": "INF740KA1RE3",
-    "assetClass": "ETF",
-    "quantity": 123000,
-    "faceValue": null,
-    "lastMovementRate": 276.82,
-    "lastMovementValue": 29619740,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹276.82 a unit — not a valuation of the 1,23,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
       "pointer": "/holdings/16"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "federal-bank",
-    "security": "FEDERAL BANK EQ 2/",
-    "isin": "INE171A01029",
-    "assetClass": "Equity",
-    "quantity": 30000,
-    "faceValue": null,
-    "lastMovementRate": 331.3,
-    "lastMovementValue": 8084382.6,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹331.3 a unit, on a receipt of 24,402 unit(s) on 2026-07-02 — not a valuation of the 30,000 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/17"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "hdfc-baf-r-grow",
-    "security": "HDFC BAF R-GROW",
-    "isin": "INF179K01830",
-    "assetClass": "Mutual Fund",
-    "quantity": 37755.485,
-    "faceValue": null,
-    "lastMovementRate": 517.054,
-    "lastMovementValue": 4347000.17,
-    "lastMovementDate": "2026-07-27",
-    "lastMovementSide": "delivery",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹517.054 a unit, on a delivery of 8,407.246 unit(s) on 2026-07-27 — not a valuation of the 37,755.485 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/18"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "helios-fcf-d-grow",
-    "security": "HELIOS FCF D-GROW",
-    "isin": "INF0R8701046",
-    "assetClass": "Mutual Fund",
-    "quantity": 5100984.835,
-    "faceValue": null,
-    "lastMovementRate": 14.18,
-    "lastMovementValue": 42397880.11,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹14.18 a unit — not a valuation of the 51,00,984.835 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/19"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "icici-bank",
-    "security": "ICICI BANK-EQ",
-    "isin": "INE090A01021",
-    "assetClass": "Equity",
-    "quantity": 14500,
-    "faceValue": null,
-    "lastMovementRate": 1379.1,
-    "lastMovementValue": 7365773.1,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹1,379.1 a unit, on a receipt of 5,341 unit(s) on 2026-07-02 — not a valuation of the 14,500 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/20"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "icici-ioppf-d-grw",
-    "security": "ICICI IOPPF D-GRW",
-    "isin": "INF109KC1RH9",
-    "assetClass": "Mutual Fund",
-    "quantity": 993739.133,
-    "faceValue": null,
-    "lastMovementRate": 40.25,
-    "lastMovementValue": 39998000.1,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹40.25 a unit — not a valuation of the 9,93,739.133 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/21"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "indian-bank",
-    "security": "INDIAN BANK - EQ",
-    "isin": "INE562A01011",
-    "assetClass": "Equity",
-    "quantity": 9000,
-    "faceValue": null,
-    "lastMovementRate": 820.95,
-    "lastMovementValue": 550857.45,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹820.95 a unit, on a receipt of 671 unit(s) on 2026-07-02 — not a valuation of the 9,000 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/22"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "indusind-bank",
-    "security": "INDUSIND BANK EQUITY",
-    "isin": "INE095A01012",
-    "assetClass": "Equity",
-    "quantity": 5250,
-    "faceValue": null,
-    "lastMovementRate": 941.15,
-    "lastMovementValue": 4065768,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹941.15 a unit, on a receipt of 4,320 unit(s) on 2026-07-02 — not a valuation of the 5,250 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/23"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "infinium-pharma",
-    "security": "INFINIUM PHARMA-EQ",
-    "isin": "INE0MRE01011",
-    "assetClass": "Equity",
-    "quantity": 8000,
-    "faceValue": null,
-    "lastMovementRate": 236.25,
-    "lastMovementValue": 236250,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹236.25 a unit — not a valuation of the 8,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/25"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -47888,77 +48760,14 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints no rate for this holding, so it carries a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/35"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "karur-vysya-bank",
-    "security": "THE KARUR VYS-EQ",
-    "isin": "INE036D01028",
-    "assetClass": "Equity",
-    "quantity": 16250,
-    "faceValue": null,
-    "lastMovementRate": 300.15,
-    "lastMovementValue": 4877437.5,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹300.15 a unit, on a receipt of 16,250 unit(s) on 2026-07-02 — not a valuation of the 16,250 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/26"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "kaynes-technology",
-    "security": "KAYNES TECHNOLOGY-EQ",
-    "isin": "INE918Z01012",
-    "assetClass": "Equity",
-    "quantity": 4875,
-    "faceValue": null,
-    "lastMovementRate": 3358.7,
-    "lastMovementValue": 16373662.5,
-    "lastMovementDate": "2026-07-07",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹3,358.7 a unit, on a receipt of 4,875 unit(s) on 2026-07-07 — not a valuation of the 4,875 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/27"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "mirae-lcf-d-grow",
-    "security": "MIRAE LCF D-GROW",
-    "isin": "INF769K01AX2",
-    "assetClass": "Mutual Fund",
-    "quantity": 0.003,
-    "faceValue": null,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/28"
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/17"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -47967,61 +48776,19 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "isin": "INF0RRH22DW6",
     "assetClass": "AIF",
     "quantity": 9514997.798,
-    "faceValue": null,
+    "faceValue": 10,
     "lastMovementRate": null,
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": "motilal-oswal-founders-fund-90410016093",
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 records 9514997.798 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/30"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "nip-etnf1d-rtliqbees",
-    "security": "NIP ETNF1D RTLIQBEES",
-    "isin": "INF732E01037",
-    "assetClass": "ETF",
-    "quantity": 257.411,
-    "faceValue": null,
-    "lastMovementRate": 999.99,
-    "lastMovementValue": 197,
-    "lastMovementDate": "2026-07-27",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹999.99 a unit, on a receipt of 0.197 unit(s) on 2026-07-27 — not a valuation of the 257.411 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/32"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "rbl-bnk",
-    "security": "RBL BNK-EQ RE 10",
-    "isin": "INE976G01028",
-    "assetClass": "Equity",
-    "quantity": 13500,
-    "faceValue": null,
-    "lastMovementRate": 361.75,
-    "lastMovementValue": 4883625,
-    "lastMovementDate": "2026-07-02",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹361.75 a unit, on a receipt of 13,500 unit(s) on 2026-07-02 — not a valuation of the 13,500 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/33"
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/22"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -48035,35 +48802,14 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": "sanshi-fund-9069671554",
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints no rate for this holding, so it carries a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/34"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "state-bank-of-india",
-    "security": "SBI - EQ",
-    "isin": "INE062A01020",
-    "assetClass": "Equity",
-    "quantity": 27750,
-    "faceValue": null,
-    "lastMovementRate": 1044.25,
-    "lastMovementValue": 2284819,
-    "lastMovementDate": "2026-07-22",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹1,044.25 a unit, on a receipt of 2,188 unit(s) on 2026-07-22 — not a valuation of the 27,750 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/38"
+      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+      "pointer": "/holdings/26"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
     "ownerId": "ankita-jaisinghani",
@@ -48077,492 +48823,9 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-07-31",
+    "asOf": "2026-10-31",
     "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/39"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "woc-maaf-d-grow",
-    "security": "WOC MAAF D-GROW",
-    "isin": "INF03VN01761",
-    "assetClass": "Mutual Fund",
-    "quantity": 3915742.08,
-    "faceValue": null,
-    "lastMovementRate": 15.336,
-    "lastMovementValue": 60051820.54,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹15.336 a unit — not a valuation of the 39,15,742.08 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-      "pointer": "/holdings/40"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "ownerId": "ankita-jaisinghani",
-    "securityKey": "zaggle-prepaid",
-    "security": "ZAGGLE PREPAID-EQ1/",
-    "isin": "INE07K301024",
-    "assetClass": "Equity",
-    "quantity": 12000,
-    "faceValue": null,
-    "lastMovementRate": 420.35,
-    "lastMovementValue": 5044200,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹420.35 a unit — not a valuation of the 12,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/0"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "absl-bal-adv-growth",
-    "security": "ABSL BAL ADV-GROWTH",
-    "isin": "INF084M01AB8",
-    "assetClass": "Mutual Fund",
-    "quantity": 183499.511,
-    "faceValue": null,
-    "lastMovementRate": 108.65,
-    "lastMovementValue": 19937221.76,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹108.65 a unit — not a valuation of the 1,83,499.511 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/1"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "absl-liqf-d-growth",
-    "security": "ABSL LIQF D-GROWTH",
-    "isin": "INF209K01VA3",
-    "assetClass": "Mutual Fund",
-    "quantity": 264720.521,
-    "faceValue": null,
-    "lastMovementRate": 454.566,
-    "lastMovementValue": 120332948.35,
-    "lastMovementDate": "2026-07-01",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹454.566 a unit, on a receipt of 2,64,720.521 unit(s) on 2026-07-01 — not a valuation of the 2,64,720.521 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/2"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "birla-cable",
-    "security": "BIRLA CABLE LTD-EQ",
-    "isin": "INE800A01015",
-    "assetClass": "Equity",
-    "quantity": 11900,
-    "faceValue": null,
-    "lastMovementRate": 170.6,
-    "lastMovementValue": 34120,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹170.6 a unit — not a valuation of the 11,900 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/3"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "hdfc-baf-d-grow",
-    "security": "HDFC BAF D-GROW",
-    "isin": "INF179K01WA6",
-    "assetClass": "Mutual Fund",
-    "quantity": 1469.627,
-    "faceValue": null,
-    "lastMovementRate": 570.133,
-    "lastMovementValue": 15000000.25,
-    "lastMovementDate": "2026-07-13",
-    "lastMovementSide": "delivery",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹570.133 a unit, on a delivery of 26,309.651 unit(s) on 2026-07-13 — not a valuation of the 1,469.627 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/4"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "helios-fcf-d-grow",
-    "security": "HELIOS FCF D-GROW",
-    "isin": "INF0R8701046",
-    "assetClass": "Mutual Fund",
-    "quantity": 2407981.455,
-    "faceValue": null,
-    "lastMovementRate": 15.74,
-    "lastMovementValue": 10071654.85,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹15.74 a unit — not a valuation of the 24,07,981.455 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/5"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "icici-ioppf-d-grw",
-    "security": "ICICI IOPPF D-GRW",
-    "isin": "INF109KC1RH9",
-    "assetClass": "Mutual Fund",
-    "quantity": 602441.424,
-    "faceValue": null,
-    "lastMovementRate": 39.29,
-    "lastMovementValue": 23669923.55,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹39.29 a unit — not a valuation of the 6,02,441.424 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/6"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "icici-nft-nt-50-dp-g",
-    "security": "ICICI NFT NT 50 DP G",
-    "isin": "INF109K01Y80",
-    "assetClass": "Mutual Fund",
-    "quantity": 0.048,
-    "faceValue": null,
-    "lastMovementRate": 60.4,
-    "lastMovementValue": 28985295.6,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹60.4 a unit — not a valuation of the 0.048 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/7"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "icici-nft-nx-50-r-gr",
-    "security": "ICICI NFT NX 50 R GR",
-    "isin": "INF109K01IF1",
-    "assetClass": "Mutual Fund",
-    "quantity": 0.629,
-    "faceValue": null,
-    "lastMovementRate": 57.356,
-    "lastMovementValue": 2413311.06,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹57.356 a unit — not a valuation of the 0.629 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/8"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "icici-nift50ind-dp-g",
-    "security": "ICICI NIFT50IND DP G",
-    "isin": "INF109K012M7",
-    "assetClass": "Mutual Fund",
-    "quantity": 0.43,
-    "faceValue": null,
-    "lastMovementRate": 268.815,
-    "lastMovementValue": 115.59,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹268.815 a unit — not a valuation of the 0.43 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/9"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "icici-pru-baf-dp-grw",
-    "security": "ICICI PRU BAF DP GRW",
-    "isin": "INF109K012B0",
-    "assetClass": "Mutual Fund",
-    "quantity": 146856.943,
-    "faceValue": null,
-    "lastMovementRate": 86.47,
-    "lastMovementValue": 9999999.98,
-    "lastMovementDate": "2026-06-22",
-    "lastMovementSide": "delivery",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹86.47 a unit, on a delivery of 1,15,647.045 unit(s) on 2026-06-22 — not a valuation of the 1,46,856.943 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/10"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "inves-con-r-growth",
-    "security": "INVES CON R GROWTH",
-    "isin": "INF205K01189",
-    "assetClass": "Mutual Fund",
-    "quantity": 0.39,
-    "faceValue": null,
-    "lastMovementRate": 137.62,
-    "lastMovementValue": 53.67,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹137.62 a unit — not a valuation of the 0.39 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/11"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "nip-etnf1d-rtliqbees",
-    "security": "NIP ETNF1D RTLIQBEES",
-    "isin": "INF732E01037",
-    "assetClass": "ETF",
-    "quantity": 3828.05,
-    "faceValue": null,
-    "lastMovementRate": 999.99,
-    "lastMovementValue": 2924.97,
-    "lastMovementDate": "2026-07-27",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹999.99 a unit, on a receipt of 2.925 unit(s) on 2026-07-27 — not a valuation of the 3,828.05 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/12"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "onesource-special",
-    "security": "ONESOURCE SPECIAL-EQ",
-    "isin": "INE013P01021",
-    "assetClass": "Equity",
-    "quantity": 48000,
-    "faceValue": null,
-    "lastMovementRate": 1792.85,
-    "lastMovementValue": 22028747.95,
-    "lastMovementDate": "2026-05-29",
-    "lastMovementSide": "delivery",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹1,792.85 a unit, on a delivery of 12,287 unit(s) on 2026-05-29 — not a valuation of the 48,000 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings",
-      "pointer": "/holdings/13"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "woc-maaf-d-grow",
-    "security": "WOC MAAF D-GROW",
-    "isin": "INF03VN01761",
-    "assetClass": "Mutual Fund",
-    "quantity": 1366820.78,
-    "faceValue": null,
-    "lastMovementRate": 15.336,
-    "lastMovementValue": 20961563.48,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹15.336 a unit — not a valuation of the 13,66,820.78 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/0"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "absl-bal-adv-growth",
-    "security": "ABSL BAL ADV-GROWTH",
-    "isin": "INF084M01AB8",
-    "assetClass": "Mutual Fund",
-    "quantity": 242412.122,
-    "faceValue": null,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints no rate for this holding, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/1"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "bndh-l-and-mcf-dp-gr",
-    "security": "BNDH L&MCF DP GR",
-    "isin": "INF194K01V89",
-    "assetClass": "Mutual Fund",
-    "quantity": 132634.709,
-    "faceValue": null,
-    "lastMovementRate": 160.874,
-    "lastMovementValue": 21337476.18,
-    "lastMovementDate": "2026-04-20",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹160.874 a unit, on a receipt of 1,32,634.709 unit(s) on 2026-04-20 — not a valuation of the 1,32,634.709 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/2"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "dsp-gold-etf",
-    "security": "DSP GOLD ETF",
-    "isin": "INF740KA1SW3",
-    "assetClass": "ETF",
-    "quantity": 1195000,
-    "faceValue": null,
-    "lastMovementRate": 141.24,
-    "lastMovementValue": 19562022.48,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹141.24 a unit — not a valuation of the 11,95,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/3"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "icici-liqf-d-growth",
-    "security": "ICICI LIQF D-GROWTH",
-    "isin": "INF109K01Q49",
-    "assetClass": "Mutual Fund",
-    "quantity": 21012.887,
-    "faceValue": null,
-    "lastMovementRate": 409.572,
-    "lastMovementValue": 12726630.76,
-    "lastMovementDate": "2026-04-16",
-    "lastMovementSide": "delivery",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹409.572 a unit, on a delivery of 31,073 unit(s) on 2026-04-16 — not a valuation of the 21,012.887 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/4"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "kotak-mtcf-d-grow",
-    "security": "KOTAK MTCF D-GROW",
-    "isin": "INF174KA1HV3",
-    "assetClass": "Mutual Fund",
-    "quantity": 612631.862,
-    "faceValue": null,
-    "lastMovementRate": 20.77,
-    "lastMovementValue": 12724363.77,
-    "lastMovementDate": "2026-04-20",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹20.77 a unit, on a receipt of 6,12,631.862 unit(s) on 2026-04-20 — not a valuation of the 6,12,631.862 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/5"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "nip-etnf1d-rtliqbees",
-    "security": "NIP ETNF1D RTLIQBEES",
-    "isin": "INF732E01037",
-    "assetClass": "ETF",
-    "quantity": 7679.495,
-    "faceValue": null,
-    "lastMovementRate": 999.99,
-    "lastMovementValue": 5866.94,
-    "lastMovementDate": "2026-07-27",
-    "lastMovementSide": "receipt",
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement — ₹999.99 a unit, on a receipt of 5.867 unit(s) on 2026-07-27 — not a valuation of the 7,679.495 unit(s) held, so it carries a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings",
-      "pointer": "/holdings/6"
-    },
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "ownerId": "aarti-jaisinghani",
-    "securityKey": "pg-electro",
-    "security": "PG ELECTRO-EQ1/",
-    "isin": "INE457L01029",
-    "assetClass": "Equity",
-    "quantity": 180000,
-    "faceValue": null,
-    "lastMovementRate": 502.2,
-    "lastMovementValue": 2259900,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-07-31",
-    "sameUnitsReportedBy": null,
-    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-07-31 prints the price of this holding's last depository movement, ₹502.2 a unit — not a valuation of the 1,80,000 unit(s) held. This account's transaction statement, from 2026-04-01, does not move it, so that price is older still. It carries a quantity and no value"
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints no rate for this holding, so it carries a quantity and no value"
   },
   {
     "statementRecord": {
@@ -48698,7 +48961,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "reviewLine": "Everest Fleet Private Ltd",
     "security": "EFPL PREF 18042043",
     "quantity": 60,
-    "marketValue": null
+    "marketValue": 60
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
@@ -48707,7 +48970,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "reviewLine": "Everest Fleet Private Ltd - SIDDHARTH LADSARIYA",
     "security": "EVEREST FLEET-EQ1/",
     "quantity": 580,
-    "marketValue": null
+    "marketValue": 580
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
@@ -48716,7 +48979,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "reviewLine": "National Stock Exchange",
     "security": "NATIONAL STOCK EX-EQ",
     "quantity": 75000,
-    "marketValue": null
+    "marketValue": 133657500
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
@@ -48724,7 +48987,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "kind": "unvalued",
     "reviewLine": "Transition Venture Capital fund I",
     "security": "Transition Venture Capital Fund I — Class A1",
-    "quantity": 2500,
+    "quantity": 7500,
     "marketValue": null
   },
   {
@@ -48733,7 +48996,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "kind": "unvalued",
     "reviewLine": "Baring PE India Fund 6",
     "security": "Baring Private Equity India Fund 6 — Class A1",
-    "quantity": 252.5,
+    "quantity": 302.5,
     "marketValue": null
   },
   {
@@ -48742,7 +49005,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "kind": "unvalued",
     "reviewLine": "India SME",
     "security": "India SME Investments Fund II — Class A2",
-    "quantity": 27000,
+    "quantity": 32500,
     "marketValue": null
   },
   {
@@ -48751,7 +49014,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "kind": "unvalued",
     "reviewLine": "The OAKS Consumer Fund I - SANTOSH PARAB",
     "security": "TOCF-I — Class A2",
-    "quantity": 12899.355,
+    "quantity": 15499.225,
     "marketValue": null
   },
   {
@@ -52312,6 +52575,27 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "bookValue": 111287535.35
     },
     {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+      "provider": "Motilal Oswal Financial Services (demat)",
+      "accountNo": "1201090012838316",
+      "date": "2026-10-31",
+      "bookValue": 206390706.07
+    },
+    {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+      "provider": "Motilal Oswal Financial Services (demat)",
+      "accountNo": "1201090012838320",
+      "date": "2026-10-31",
+      "bookValue": 82662320.12
+    },
+    {
+      "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+      "provider": "Motilal Oswal Financial Services (demat)",
+      "accountNo": "1201090012838335",
+      "date": "2026-10-31",
+      "bookValue": 103515386.55
+    },
+    {
       "accountId": "motilal-oswal-hedged-equity-multi-factor-strategy-90410014574",
       "provider": "Motilal Oswal Hedged Equity Multi Factor Strategy",
       "accountNo": "90410014574",
@@ -52473,24 +52757,6 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "bookValue": 0
     },
     {
-      "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838316",
-      "bookValue": 0
-    },
-    {
-      "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838320",
-      "bookValue": 0
-    },
-    {
-      "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838335",
-      "bookValue": 0
-    },
-    {
       "accountId": "motilal-oswal-financial-services-demat-1201090032387399",
       "provider": "Motilal Oswal Financial Services (demat)",
       "accountNo": "1201090032387399",
@@ -52543,7 +52809,7 @@ export const BOOK_ATTRIBUTION: Attribution = {
   "enteredValue": 173996473.56,
   "exitedValue": 99872612.94,
   "undecomposedValue": -41152671.82,
-  "bookValue": 10925186878.34,
+  "bookValue": 11317755291.08,
   "coveredBookValue": 5601199509.66,
   "accounts": [
     {
@@ -60484,11 +60750,12 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10034025",
     "entity": "Ajay Jaisinghani · ASK 10034025",
     "assetClass": "Equity",
-    "lots": 840,
-    "realisedST": 2525818.33,
-    "realisedLT": 47501849.29,
+    "lots": 929,
+    "realisedST": 6667896.43,
+    "realisedLT": 51688161.09,
     "securities": [
       "AARTI INDUSTRIES LTD",
+      "AARTI PHARMALABS LIMITED",
       "APL APOLLO TUBES LTD",
       "ASIAN PAINTS LTD",
       "ASTRAL POLY TECHNIK LTD",
@@ -60496,6 +60763,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "AVENUE SUPERMARTS LTD",
       "BAJAJ FINANCE LTD",
       "BAJAJ FINSERV LTD",
+      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD",
       "DABUR INDIA LTD",
       "DALMIA BHARAT LTD",
@@ -60504,6 +60772,8 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "EICHER MOTORS LTD",
       "HAVELLS INDIA LTD",
       "INDUSIND BANK LTD",
+      "INTERGLOBE AVIATION LTD",
+      "Jio Financial Services Limited",
       "KEI INDUSTRIES LTD",
       "KOTAK MAHINDRA BANK LTD",
       "M R F LTD",
@@ -60515,6 +60785,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "RELIANCE INDUSTRIES LTD",
       "SHREE CEMENTS LTD",
       "SONA BLW PRECISION FORGINGS LTD",
+      "SUN PHARMACEUTICAL INDUSTRIES LTD",
       "TATA CONSULTANCY SERVICES LTD",
       "TITAN COMPANY LTD",
       "TORRENT PHARMACEUTICALS LTD",
@@ -60665,12 +60936,13 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10032723",
     "entity": "Ankita Jaisinghani · ASK 10032723",
     "assetClass": "Equity",
-    "lots": 889,
-    "realisedST": 1413459.05,
-    "realisedLT": 28928123.73,
+    "lots": 981,
+    "realisedST": 3720290.83,
+    "realisedLT": 31266856.81,
     "securities": [
       "8%Britannia Industries Ltd NCD",
       "AARTI INDUSTRIES LTD",
+      "AARTI PHARMALABS LIMITED",
       "APL APOLLO TUBES LTD",
       "ASIAN PAINTS LTD",
       "ASTRAL POLY TECHNIK LTD",
@@ -60678,6 +60950,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "AVENUE SUPERMARTS LTD",
       "BAJAJ FINANCE LTD",
       "BAJAJ FINSERV LTD",
+      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD",
       "DABUR INDIA LTD",
       "DALMIA BHARAT LTD",
@@ -60686,6 +60959,8 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "EICHER MOTORS LTD",
       "HAVELLS INDIA LTD",
       "INDUSIND BANK LTD",
+      "INTERGLOBE AVIATION LTD",
+      "Jio Financial Services Limited",
       "KEI INDUSTRIES LTD",
       "KOTAK MAHINDRA BANK LTD",
       "M R F LTD",
@@ -60697,6 +60972,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "RELIANCE INDUSTRIES LTD",
       "SHREE CEMENTS LTD",
       "SONA BLW PRECISION FORGINGS LTD",
+      "SUN PHARMACEUTICAL INDUSTRIES LTD",
       "TATA CONSULTANCY SERVICES LTD",
       "TITAN COMPANY LTD",
       "TORRENT PHARMACEUTICALS LTD",
@@ -60846,23 +61122,18 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10034025",
     "entity": "Ajay Jaisinghani · ASK 10034025",
     "assetClass": null,
-    "lots": 201,
-    "realisedST": 7480602.79,
-    "realisedLT": 15136147.8,
+    "lots": 112,
+    "realisedST": 3338524.69,
+    "realisedLT": 10949836,
     "securities": [
-      "AARTI PHARMALABS LIMITED",
       "ADANI PORTS & SPECIAL ECONOMIC",
       "AFFLE INDIA LTD",
-      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD UNSEC RED",
       "Bharti Airtel Ltd PP",
       "CARBORUNDUM UNIVERSAL LTD",
       "CHOLAMANDALAM INVESTMENT AND",
       "DR REDDYS LABORATORIES LTD",
-      "INTERGLOBE AVIATION LTD",
-      "JSW Infrastructure Limited",
-      "Jio Financial Services Limited",
-      "SUN PHARMACEUTICAL INDUSTRIES LTD"
+      "JSW Infrastructure Limited"
     ]
   },
   {
@@ -60892,23 +61163,18 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10032723",
     "entity": "Ankita Jaisinghani · ASK 10032723",
     "assetClass": null,
-    "lots": 212,
-    "realisedST": 4130072.68,
-    "realisedLT": 8646417.96,
+    "lots": 120,
+    "realisedST": 1823240.9,
+    "realisedLT": 6307684.88,
     "securities": [
-      "AARTI PHARMALABS LIMITED",
       "ADANI PORTS & SPECIAL ECONOMIC",
       "AFFLE INDIA LTD",
-      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD UNSEC RED",
       "Bharti Airtel Ltd PP",
       "CARBORUNDUM UNIVERSAL LTD",
       "CHOLAMANDALAM INVESTMENT AND",
       "DR REDDYS LABORATORIES LTD",
-      "INTERGLOBE AVIATION LTD",
-      "JSW Infrastructure Limited",
-      "Jio Financial Services Limited",
-      "SUN PHARMACEUTICAL INDUSTRIES LTD"
+      "JSW Infrastructure Limited"
     ]
   },
   {
@@ -63025,19 +63291,19 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
     "gap": "No complete valued portfolio for a return"
   },
   "motilal-oswal-financial-services-demat-1201090012838316": {
-    "latestValuationDate": "2026-07-31",
+    "latestValuationDate": "2026-10-31",
     "record": null,
-    "gap": "No complete valued portfolio for a return"
+    "gap": "Opening valuation and complete dated cash flows are missing"
   },
   "motilal-oswal-financial-services-demat-1201090012838320": {
-    "latestValuationDate": "2026-07-31",
+    "latestValuationDate": "2026-10-31",
     "record": null,
-    "gap": "No complete valued portfolio for a return"
+    "gap": "Opening valuation and complete dated cash flows are missing"
   },
   "motilal-oswal-financial-services-demat-1201090012838335": {
-    "latestValuationDate": "2026-07-31",
+    "latestValuationDate": "2026-10-31",
     "record": null,
-    "gap": "No complete valued portfolio for a return"
+    "gap": "Opening valuation and complete dated cash flows are missing"
   },
   "motilal-oswal-financial-services-demat-1201090032387399": {
     "latestValuationDate": "2026-07-31",
@@ -63050,7 +63316,7 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
     "gap": "No complete valued portfolio for a return"
   },
   "motilal-oswal-financial-services-demat-1201090037436848": {
-    "latestValuationDate": "2026-07-31",
+    "latestValuationDate": "2026-10-31",
     "record": null,
     "gap": "No complete valued portfolio for a return"
   },
@@ -84029,6 +84295,141 @@ export const BOOK_HOLDING_TRADES: Record<string, HoldingTrade[]> = {
       "amount": 761266.53
     }
   ],
+  "motilal-oswal-financial-services-demat-1201090012838316|city-union": [
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 34500,
+      "price": 217.76,
+      "amount": 7512720
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|dsp-silver-etf": [
+    {
+      "date": "2025-09-30",
+      "side": "buy",
+      "quantity": 230000,
+      "price": 140.02,
+      "amount": 32204600
+    },
+    {
+      "date": "2026-01-22",
+      "side": "sell",
+      "quantity": 107000,
+      "price": 277.1,
+      "amount": 29649700
+    },
+    {
+      "date": "2026-08-28",
+      "side": "buy",
+      "quantity": 1230000,
+      "price": 14,
+      "amount": 17220000
+    },
+    {
+      "date": "2026-08-28",
+      "side": "sell",
+      "quantity": 123000,
+      "price": 140.02,
+      "amount": 17222460
+    },
+    {
+      "date": "2026-10-13",
+      "side": "sell",
+      "quantity": 1230000,
+      "price": 20.85,
+      "amount": 25645500
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|federal-bank": [
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 30000,
+      "price": 332.14,
+      "amount": 9964200
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|indian-bank": [
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 9000,
+      "price": 823.26,
+      "amount": 7409340
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|indusind-bank": [
+    {
+      "date": "2020-03-24",
+      "side": "buy",
+      "quantity": 4500,
+      "price": 327.62,
+      "amount": 1474290
+    },
+    {
+      "date": "2021-02-11",
+      "side": "sell",
+      "quantity": 4500,
+      "price": 1018.2,
+      "amount": 4581900
+    },
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 5250,
+      "price": 943.76,
+      "amount": 4954740
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|karur-vysya-bank": [
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 16250,
+      "price": 301.53,
+      "amount": 4899862.5
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838316|rbl-bnk": [
+    {
+      "date": "2026-07-01",
+      "side": "buy",
+      "quantity": 13500,
+      "price": 362.21,
+      "amount": 4889835
+    }
+  ],
+  "motilal-oswal-financial-services-demat-1201090012838320|birla-cable": [
+    {
+      "date": "2023-08-11",
+      "side": "buy",
+      "quantity": 16500,
+      "price": 240.67,
+      "amount": 3971055
+    },
+    {
+      "date": "2025-07-23",
+      "side": "sell",
+      "quantity": 4176,
+      "price": 175.68,
+      "amount": 733639.68
+    },
+    {
+      "date": "2025-07-24",
+      "side": "sell",
+      "quantity": 224,
+      "price": 175.68,
+      "amount": 39352.32
+    },
+    {
+      "date": "2025-07-30",
+      "side": "sell",
+      "quantity": 200,
+      "price": 170.69,
+      "amount": 34138
+    }
+  ],
   "svan-investment-managers-llp-8710067|apollo-pipes": [
     {
       "date": "2026-08-20",
@@ -92995,9 +93396,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|icici-ioppf-d-grw": {
+  "motilal-oswal-financial-services-demat-1201090012539150|icici-pru-amc-ltd-icici-pru-mf-icici-pru-india-opportunities-fund-direct-plan-growth": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "icici-ioppf-d-grw",
+    "securityKey": "icici-pru-amc-ltd-icici-pru-mf-icici-pru-india-opportunities-fund-direct-plan-growth",
     "security": "ICICI PRU AMC LTD#ICICI PRU MF-ICICI PRU INDIA OPPORTUNITIES FUND-DIRECT PLAN-GROWTH",
     "isin": "INF109KC1RH9",
     "periodFrom": "2026-04-01",
@@ -93067,9 +93468,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|ifb-industries-limited-equity-shares": {
+  "motilal-oswal-financial-services-demat-1201090012539150|ifb-industries": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "ifb-industries-limited-equity-shares",
+    "securityKey": "ifb-industries",
     "security": "IFB INDUSTRIES LIMITED EQUITY SHARES",
     "isin": "INE559A01017",
     "periodFrom": "2026-04-01",
@@ -93103,9 +93504,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|kaynes-technology": {
+  "motilal-oswal-financial-services-demat-1201090012539150|kaynes-technology-india-limited-equity-shares": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "kaynes-technology",
+    "securityKey": "kaynes-technology-india-limited-equity-shares",
     "security": "KAYNES TECHNOLOGY INDIA LIMITED # EQUITY SHARES",
     "isin": "INE918Z01012",
     "periodFrom": "2026-04-01",
@@ -93229,9 +93630,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|motilal-oswal-financial-services-limited-equity-shares-of-re-1-after-split": {
+  "motilal-oswal-financial-services-demat-1201090012539150|motilal-oswal-financial-services": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "motilal-oswal-financial-services-limited-equity-shares-of-re-1-after-split",
+    "securityKey": "motilal-oswal-financial-services",
     "security": "MOTILAL OSWAL FINANCIAL SERVICES LIMITED - EQUITY SHARES OF RE. 1/- AFTER SPLIT",
     "isin": "INE338I01027",
     "periodFrom": "2026-04-01",
@@ -93373,9 +93774,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|vedanta-aluminium-metal-limited-equity-shares": {
+  "motilal-oswal-financial-services-demat-1201090012539150|vedanta-aluminium-metal": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "vedanta-aluminium-metal-limited-equity-shares",
+    "securityKey": "vedanta-aluminium-metal",
     "security": "VEDANTA ALUMINIUM METAL LIMITED # EQUITY SHARES",
     "isin": "INE1CDF01017",
     "periodFrom": "2026-04-01",
@@ -93535,9 +93936,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838316|axis-bank": {
+  "motilal-oswal-financial-services-demat-1201090012838316|axis-bank-limited-new-equity-shares-of-rs-2-after-subdivision": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "securityKey": "axis-bank",
+    "securityKey": "axis-bank-limited-new-equity-shares-of-rs-2-after-subdivision",
     "security": "AXIS BANK LIMITED # NEW EQUITY SHARES OF RS.2/- AFTER SUBDIVISION",
     "isin": "INE238A01034",
     "periodFrom": "2026-04-01",
@@ -93643,9 +94044,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838316|hdfc-baf-r-grow": {
+  "motilal-oswal-financial-services-demat-1201090012838316|hdfc-balanced-advantage-fund-regular-plan-growth": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "securityKey": "hdfc-baf-r-grow",
+    "securityKey": "hdfc-balanced-advantage-fund-regular-plan-growth",
     "security": "HDFC AMC LTD#HDFC MF-HDFC BALANCED ADVANTAGE FUND-REGULAR-GROWTH",
     "isin": "INF179K01830",
     "periodFrom": "2026-04-01",
@@ -93841,9 +94242,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838316|kaynes-technology": {
+  "motilal-oswal-financial-services-demat-1201090012838316|kaynes-technology-india-limited-equity-shares": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "securityKey": "kaynes-technology",
+    "securityKey": "kaynes-technology-india-limited-equity-shares",
     "security": "KAYNES TECHNOLOGY INDIA LIMITED # EQUITY SHARES",
     "isin": "INE918Z01012",
     "periodFrom": "2026-04-01",
@@ -93985,9 +94386,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838320|absl-liqf-d-growth": {
+  "motilal-oswal-financial-services-demat-1201090012838320|aditya-birla-sun-life-amc-ltd-absl-mf-absl-liquid-fund-diran-growth": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "securityKey": "absl-liqf-d-growth",
+    "securityKey": "aditya-birla-sun-life-amc-ltd-absl-mf-absl-liquid-fund-diran-growth",
     "security": "ADITYA BIRLA SUN LIFE AMC LTD#ABSL MF-ABSL LIQUID FUND DIRAN-GROWTH",
     "isin": "INF209K01VA3",
     "periodFrom": "2026-04-01",
@@ -94021,9 +94422,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838320|hdfc-baf-d-grow": {
+  "motilal-oswal-financial-services-demat-1201090012838320|hdfc-amc-ltd-hdfc-mf-hdfc-balanced-advantage-fund-direct-growth": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "securityKey": "hdfc-baf-d-grow",
+    "securityKey": "hdfc-amc-ltd-hdfc-mf-hdfc-balanced-advantage-fund-direct-growth",
     "security": "HDFC AMC LTD#HDFC MF-HDFC BALANCED ADVANTAGE FUND-DIRECT-GROWTH",
     "isin": "INF179K01WA6",
     "periodFrom": "2026-04-01",
@@ -94075,9 +94476,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838320|icici-pru-baf-dp-grw": {
+  "motilal-oswal-financial-services-demat-1201090012838320|icici-pru-amc-ltd-icicipru-mf-icici-pru-balance-advantage-fund-dir-pl-growth": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "securityKey": "icici-pru-baf-dp-grw",
+    "securityKey": "icici-pru-amc-ltd-icicipru-mf-icici-pru-balance-advantage-fund-dir-pl-growth",
     "security": "ICICI PRU AMC LTD#ICICIPRU MF-ICICI PRU BALANCE ADVANTAGE FUND-DIR PL-GROWTH",
     "isin": "INF109K012B0",
     "periodFrom": "2026-04-01",
@@ -94875,6 +95276,7 @@ export const BOOK_TAPE_ROWS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Unclassified",
@@ -95110,6 +95512,7 @@ export const BOOK_TAPE_ROWS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Unclassified",
@@ -95372,48 +95775,6 @@ export const BOOK_ADVISED_BALANCES: AdvisedBalance[] = [
     "quantity": 8986.08,
     "on": "2026-10-21",
     "amount": 8986080,
-    "nav": 1000,
-    "source": "the family's note of its demat and physical liquid holdings, valued at AMFI's NAV of 21 Oct 2026"
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "isin": "INF732E01037",
-    "security": "Nippon India ETF Nifty 1D Rate Liquid BeES",
-    "mode": "demat",
-    "recordQuantity": 257.411,
-    "recordAsOf": "2026-07-31",
-    "recordKind": "holding statement",
-    "quantity": 25775.416,
-    "on": "2026-10-21",
-    "amount": 25775416,
-    "nav": 1000,
-    "source": "the family's note of its demat and physical liquid holdings, valued at AMFI's NAV of 21 Oct 2026"
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
-    "isin": "INF732E01037",
-    "security": "Nippon India ETF Nifty 1D Rate Liquid BeES",
-    "mode": "demat",
-    "recordQuantity": 3828.05,
-    "recordAsOf": "2026-07-31",
-    "recordKind": "holding statement",
-    "quantity": 3862.532,
-    "on": "2026-10-21",
-    "amount": 3862532,
-    "nav": 1000,
-    "source": "the family's note of its demat and physical liquid holdings, valued at AMFI's NAV of 21 Oct 2026"
-  },
-  {
-    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
-    "isin": "INF732E01037",
-    "security": "Nippon India ETF Nifty 1D Rate Liquid BeES",
-    "mode": "demat",
-    "recordQuantity": 7679.495,
-    "recordAsOf": "2026-07-31",
-    "recordKind": "holding statement",
-    "quantity": 7748.67,
-    "on": "2026-10-21",
-    "amount": 7748670,
     "nav": 1000,
     "source": "the family's note of its demat and physical liquid holdings, valued at AMFI's NAV of 21 Oct 2026"
   }
@@ -95825,6 +96186,158 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
     "asOf": "2026-07-31",
     "quantity": 100,
     "docKey": "molecule-ventures-llp-7810404-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "bharat-parenteral",
+    "isin": "INE365Y01019",
+    "asOf": "2026-07-31",
+    "quantity": 603,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "city-union",
+    "isin": "INE491A01021",
+    "asOf": "2026-07-31",
+    "quantity": 34500,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "clean-max-enviro-energy-solutions",
+    "isin": "INE647U01026",
+    "asOf": "2026-07-31",
+    "quantity": 94967,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "dsp-silver-etf",
+    "isin": "INF740KA1RE3",
+    "asOf": "2026-07-31",
+    "quantity": 123000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "federal-bank",
+    "isin": "INE171A01029",
+    "asOf": "2026-07-31",
+    "quantity": 30000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "indian-bank",
+    "isin": "INE562A01011",
+    "asOf": "2026-07-31",
+    "quantity": 9000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "indusind-bank",
+    "isin": "INE095A01012",
+    "asOf": "2026-07-31",
+    "quantity": 5250,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "infinium-pharma",
+    "isin": "INE0MRE01011",
+    "asOf": "2026-07-31",
+    "quantity": 8000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "karur-vysya-bank",
+    "isin": "INE036D01028",
+    "asOf": "2026-07-31",
+    "quantity": 16250,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "isin": "INF732E01037",
+    "asOf": "2026-07-31",
+    "quantity": 257.411,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "rbl-bnk",
+    "isin": "INE976G01028",
+    "asOf": "2026-07-31",
+    "quantity": 13500,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
+    "securityKey": "zaggle-prepaid",
+    "isin": "INE07K301024",
+    "asOf": "2026-07-31",
+    "quantity": 12000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "securityKey": "birla-cable",
+    "isin": "INE800A01015",
+    "asOf": "2026-07-31",
+    "quantity": 11900,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "securityKey": "icici-nft-nt-50-dp-g",
+    "isin": "INF109K01Y80",
+    "asOf": "2026-07-31",
+    "quantity": 0.048,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "securityKey": "icici-nft-nx-50-r-gr",
+    "isin": "INF109K01IF1",
+    "asOf": "2026-07-31",
+    "quantity": 0.629,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "isin": "INF732E01037",
+    "asOf": "2026-07-31",
+    "quantity": 3828.05,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838320",
+    "securityKey": "onesource-special",
+    "isin": "INE013P01021",
+    "asOf": "2026-07-31",
+    "quantity": 48000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+    "securityKey": "nip-etnf1d-rtliqbees",
+    "isin": "INF732E01037",
+    "asOf": "2026-07-31",
+    "quantity": 7679.495,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings"
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012838335",
+    "securityKey": "pg-electro",
+    "isin": "INE457L01029",
+    "asOf": "2026-07-31",
+    "quantity": 180000,
+    "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-07-31-holdings"
   },
   {
     "accountId": "motilal-oswal-founders-fund-90410016093",

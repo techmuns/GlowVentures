@@ -63,6 +63,19 @@ export const STATEMENT_NOTES = Object.freeze(new Set([
   "depository-movements-are-not-trades",
   "tds-transfers-are-not-trades",
   "unit-movements-are-not-trades",
+  // A Motilal CDSL holding statement that is a MARK-TO-MARKET valuation — every
+  // priced non-AIF row prints `value == rate × the whole balance` — so its rows
+  // are carried at the statement's own mark (Stage 10qc). The statement is fully
+  // read; the note records WHY the rate is believed here and not on the July
+  // statements (`rate-is-last-movement-price`).
+  "holdings-valued-at-statement-mark",
+  // The Motilal portal's since-inception transaction exports (Stage 10qc). Each
+  // is fully read; these note what a row IS, not a gap: a commodity future with
+  // no ISIN and no holding, a mutual-fund row held at the AMC (read from the
+  // AMC's own statement), or an export whose every fund is held at the AMC.
+  "commodity-futures-no-holding",
+  "amc-folio-rows",
+  "read-in-full-off-account",
   "payment-receipt-not-a-statement",
   // The issuer's own figures disagreeing with each other, retained as printed.
   "nav-does-not-reproduce-valuation",

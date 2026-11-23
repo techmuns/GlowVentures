@@ -15164,7 +15164,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 3,
+  "warnings": 2,
   "fileKey": "icici-bank-nsdl-demat-49794950-2026-03-10-transaction-statement",
   "label": "ICICI Bank (NSDL demat) · 49794950 · transaction-statement",
   "fy": "2026-03-10",
@@ -15323,6 +15323,426 @@
   "label": "ICICI Bank (NSDL demat) · 36773776 · holdings",
   "fy": "2026-11-17",
   "source": "source/november-2026-k/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement-bonds",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838316",
+  "owner": "Ankita Jaisinghani",
+  "ownerId": "ankita-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-bonds",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Bonds -h19191.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement-bonds",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838316 · transaction-statement-bonds",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Bonds -h19191.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement-commodity",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012539150",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-commodity",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Commodity - h19119.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement-commodity",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012539150 · transaction-statement-commodity",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Commodity - h19119.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012539150",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity - h19119.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012539150 · transaction-statement",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity - h19119.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-transaction-statement",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838320",
+  "owner": "Bharat Jaisinghani",
+  "ownerId": "bharat-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity -H19189.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-transaction-statement",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838320 · transaction-statement",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity -H19189.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-transaction-statement",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838335",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity -h46082.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-transaction-statement",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838335 · transaction-statement",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity -h46082.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838316",
+  "owner": "Ankita Jaisinghani",
+  "ownerId": "ankita-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity- h19191.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838316 · transaction-statement",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Equity- h19191.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838320",
+  "owner": "Bharat Jaisinghani",
+  "ownerId": "bharat-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/H19189 - 1.pdf",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838320 · holdings",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/H19189 - 1.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090037436848-2026-10-31-holdings",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090037436848",
+  "owner": "Bharat Jaisinghani",
+  "ownerId": "bharat-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/H19189.pdf",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090037436848-2026-10-31-holdings",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090037436848 · holdings",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/H19189.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838316",
+  "owner": "Ankita Jaisinghani",
+  "ownerId": "ankita-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/H19191.pdf",
+  "pages": 2,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838316 · holdings",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/H19191.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 2,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838335",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/H46082.pdf",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838335 · holdings",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/H46082.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement-mf",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012539150",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-mf",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds - h19119.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-transaction-statement-mf",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012539150 · transaction-statement-mf",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds - h19119.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-transaction-statement-mf",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838335",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-mf",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds - h46085.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-transaction-statement-mf",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838335 · transaction-statement-mf",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds - h46085.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement-mf",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838316",
+  "owner": "Ankita Jaisinghani",
+  "ownerId": "ankita-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-mf",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds -h19191.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-transaction-statement-mf",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838316 · transaction-statement-mf",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds -h19191.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-transaction-statement-mf",
+  "provider": "Motilal Oswal Financial Services (demat)",
+  "accountNo": "1201090012838320",
+  "owner": "Bharat Jaisinghani",
+  "ownerId": "bharat-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-10-31",
+  "reportType": "transaction-statement-mf",
+  "sourcePath": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds h19189.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "fileKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-transaction-statement-mf",
+  "label": "Motilal Oswal Financial Services (demat) · 1201090012838320 · transaction-statement-mf",
+  "fy": "2026-10-31",
+  "source": "source/november-2026-l/MOTILAL TRANSACTIONS/Mutual Funds h19189.xlsx",
   "sheets": [
    {
     "key": "pages",

@@ -510,20 +510,36 @@ export function extract({ grid, meta = {} }) {
     warnings,
   };
 
-  if (reportType === "holdings") return { ...base, ...readHoldings(pages, text, meta, warnings) };
+  if (reportType === "holdings") return { ...base, ...readHoldings(pages, text, meta, warnings, id.clientId) };
   return { ...base, periodFrom, periodTo, ...readTransactions(pages, warnings) };
 }
 
-function readHoldings(pages, text, meta, warnings) {
+/**
+ * ONE ACCOUNT IS NEVER VALUED HERE, EVEN ON A MARK-TO-MARKET STATEMENT. Ajay's
+ * demat 1201090012539150 is kept on its 31 Jul transaction tape by `build-book`
+ * (`familyDematShares`, Stage 10ps–10qa): on 1 Oct 2026 ~Rs 50 Cr of its fund
+ * units transferred OFF it to AMC folios whose own statements are not yet in the
+ * book, so making its 31 Oct statement the account's authoritative snapshot would
+ * drop them. Its listed shares are already valued at the live quote (the harvest)
+ * and its KRBL/TAAL/etc. carry cost from the MOPWM roll, so nothing is lost by
+ * leaving its holding statement a quantity-only reading here. The OTHER demats
+ * (838316/320/335) have no such transfer and are valued at the statement's mark.
+ */
+const TAPE_ONLY_ACCOUNTS = new Set(["1201090012539150"]);
+
+function readHoldings(pages, text, meta, warnings, clientId = null) {
   const source = meta.docKey ?? null;
   const holdings = [];
   const unpriced = [];
   const faceValued = [];
   const lastMoved = [];
+  const marked = [];
   // Every figure the value column prints, AIF rows and all — the completeness
   // witness below, and nothing else.
   const valueColumn = [];
 
+  // ── PASS 1: read every row's primitives, before deciding what the rate is ──
+  const rowData = [];
   for (const page of pages) {
     for (const row of page.rows ?? []) {
       const cells = cellsOf(row);
@@ -535,51 +551,81 @@ function readHoldings(pages, text, meta, warnings) {
       const printedValue = n(inBand(cells, BAND.value));
       if (quantity == null) continue;
       if (printedValue != null) valueColumn.push(printedValue);
-
-      const aif = AIF_UNITS[isin] ?? null;
-      /**
-       * A DEPOSITORY PRINTS A FUND'S FACE VALUE, NOT ITS NAV.
-       *
-       * Every AIF row on these statements carries a rate of exactly 100.000 or
-       * 10.000 — the price the unit was ISSUED at, which is also the price its
-       * last credit went through at, because an AIF's units are allotted at
-       * face. It is not a mark, and multiplying by it produces a valuation
-       * nobody struck: 3P's units come to ₹34.71 Cr at face against the
-       * ₹52.12 Cr the family's own review carries them at, and Buoyant's to
-       * ₹34.17 Cr against a folio the fund itself values at ₹49.30 Cr.
-       *
-       * So an AIF row from this issuer carries its UNITS and no price. Where the
-       * fund's own statement is in this book the position comes from there and
-       * this row is dropped as a duplicate; where it is not, the units are in the
-       * archive and the account says what is missing.
-       */
-      const priceIsFaceValue = Boolean(aif);
-      holdings.push(makeHolding({
-        security: aif?.name ?? name,
-        isin,
-        assetClass: assetClassOf(isin, name, Boolean(aif)),
-        quantity,
-        /**
-         * NEVER A MARKET PRICE, AND NEVER A MARKET VALUE — see the header. The
-         * rate is the price of the holding's last movement and the value is that
-         * price times the movement's own quantity, so neither describes the
-         * balance on the statement's date. `deriveHolding` would adopt a printed
-         * value as the market value of a row with no price, which is why the
-         * printed figure is not passed as `marketValue` either: it goes where it
-         * belongs, `lastMovementValue`, and values nothing.
-         */
-        marketPrice: null,
-        marketValue: null,
-        /** What the depository DID print, so the archive shows the document. */
-        faceValue: priceIsFaceValue ? rate : null,
-        lastMovementRate: priceIsFaceValue ? null : rate,
-        lastMovementValue: priceIsFaceValue || rate == null ? null : printedValue,
-        source,
-      }));
-      if (priceIsFaceValue) faceValued.push(`${aif.name} (${quantity} units at a face value of ${rate ?? "—"})`);
-      else if (rate == null) unpriced.push(`${name} (${isin})`);
-      else lastMoved.push({ name, quantity, rate, value: printedValue });
+      rowData.push({ isin, name, quantity, rate, printedValue, aif: AIF_UNITS[isin] ?? null });
     }
+  }
+
+  /**
+   * IS THIS A MARK-TO-MARKET VALUATION, OR A LAST-MOVEMENT STATEMENT? (Stage 10qc)
+   *
+   * Stage 10cz proved the 31 JULY statements' rate is the price of each holding's
+   * LAST DEPOSITORY MOVEMENT: there, `value = rate × the units that last moved`,
+   * NOT `rate × the balance`, so a holding whose last movement was a part of its
+   * balance (Axis Bank: 1,559 of 7,300) prints a value that is not its worth.
+   *
+   * The 31 OCTOBER statements are a DIFFERENT, PROPER valuation, and the
+   * statement proves it ON ITS OWN FACE: every priced non-AIF row has
+   * `value == rate × the TOTAL balance` to the rupee — a thing that can only be
+   * true if the rate is a mark on the whole holding, not the price of a partial
+   * movement. Measured across all four 31 Oct statements: 72 of 72 priced
+   * equity/ETF rows reconcile, 0 fail; across all five 31 Jul statements at
+   * least one equity row on each fails (22 on Ankita's alone). The rate also
+   * MOVES between the two dates for holdings that did not trade (City Union
+   * 216.15 → 214.75, Zaggle 420.35 → 154.20), which a frozen last-movement price
+   * cannot do. So the test is the statement's own internal arithmetic, and it is
+   * exactly the one Stage 10cz used to reject the July rate — applied the other
+   * way. A statement that passes it carries real marks; one that fails stays
+   * exactly as Stage 10cz left it (units only).
+   *
+   * AIF/fund rows are excluded from the test and never valued here: their rate
+   * is the face value the units were allotted at (100.000 / 10.000), which
+   * reconciles `value == rate × balance` at face on BOTH dates and is still not a
+   * NAV. They defer to the fund's own statement (`AIF_UNITS`) exactly as before.
+   */
+  const reconciles = (r) => r.rate != null && r.rate > 0 && r.printedValue != null
+    && Math.abs(r.printedValue - r.rate * r.quantity) <= Math.max(1, 0.005 * r.printedValue);
+  const marketRows = rowData.filter((r) => !r.aif && r.rate != null && r.rate > 0);
+  const isMarkToMarket = !TAPE_ONLY_ACCOUNTS.has(clientId)
+    && marketRows.length > 0 && marketRows.every(reconciles);
+
+  // ── PASS 2: emit each holding, valued only where the statement marks it ────
+  for (const r of rowData) {
+    const { isin, name, quantity, rate, printedValue, aif } = r;
+    /**
+     * A DEPOSITORY PRINTS A FUND'S FACE VALUE, NOT ITS NAV. Every AIF row carries
+     * a rate of 100.000 / 10.000 — the issue price — so it is never valued here;
+     * where the fund's own statement is in the book the position comes from there
+     * (`AIF_UNITS` → `dropDepositoryDuplicates`), and where it is not the units
+     * are in the archive and the account says what is missing.
+     */
+    const priceIsFaceValue = Boolean(aif);
+    // A real mark: an equity/ETF/MF row on a statement whose every such row
+    // reconciles `value == rate × balance`. Never an AIF (face value) or an
+    // unpriced (rate 0.000) row.
+    const valued = isMarkToMarket && !aif && rate != null && reconciles(r);
+    holdings.push(makeHolding({
+      security: aif?.name ?? name,
+      isin,
+      assetClass: assetClassOf(isin, name, Boolean(aif)),
+      quantity,
+      /**
+       * VALUED ONLY ON A MARK-TO-MARKET STATEMENT (Stage 10qc). On a
+       * last-movement statement (Stage 10cz) the rate is the price of the last
+       * movement and goes to `lastMovementRate`, valuing nothing — the reading
+       * this reader was built on, kept for the July statements it was built from.
+       */
+      marketPrice: valued ? rate : null,
+      marketValue: valued ? printedValue : null,
+      /** What the depository DID print, so the archive shows the document. */
+      faceValue: priceIsFaceValue ? rate : null,
+      lastMovementRate: valued || priceIsFaceValue ? null : rate,
+      lastMovementValue: valued || priceIsFaceValue || rate == null ? null : printedValue,
+      source,
+    }));
+    if (valued) marked.push({ name, quantity, rate, value: printedValue });
+    else if (priceIsFaceValue) faceValued.push(`${aif.name} (${quantity} units at a face value of ${rate ?? "—"})`);
+    else if (rate == null) unpriced.push(`${name} (${isin})`);
+    else lastMoved.push({ name, quantity, rate, value: printedValue });
   }
 
   if (!holdings.length) {
@@ -620,11 +666,17 @@ function readHoldings(pages, text, meta, warnings) {
     warn(warnings, "no-rate-published",
       `the depository prints no rate for ${unpriced.length} holding(s) — ${unpriced.slice(0, 4).join(", ")}${unpriced.length > 4 ? ", …" : ""}. A rate of 0.000 is read as NOT PRICED, never as a price of zero, so these carry units and no market value.`);
   }
+  if (marked.length) {
+    const mv = sum(marked.map((m) => m.value));
+    warn(warnings, "holdings-valued-at-statement-mark",
+      `${marked.length} equity/ETF/fund holding(s) are carried at the statement's printed MARK, Σ Rs ${mv.toFixed(2)}, because this statement is a mark-to-market valuation: every priced non-AIF row prints \`value == rate × the whole balance\` (e.g. ${marked[0].name}: ${marked[0].quantity} × ${marked[0].rate} = ${marked[0].value}), which a last-movement price cannot produce (Stage 10cz's own test, applied the other way; Stage 10qc). AIF units at face value and rows with no rate stay unvalued.`);
+  }
 
   return {
     holdings,
-    // No market value: nothing this statement prints values a balance.
-    totals: makeTotals({ totalMarketValue: null, positionCount: holdings.length, source }),
+    // The statement's own marks where it is a mark-to-market valuation (Stage
+    // 10qc); null where it prints only last-movement prices (Stage 10cz).
+    totals: makeTotals({ totalMarketValue: marked.length ? sum(marked.map((m) => m.value)) : null, positionCount: holdings.length, source }),
   };
 }
 

@@ -143,13 +143,23 @@ export function reviewBookLayer({ root = ".", positions, unvalued, reviewWorkboo
       superseded.push(entry);
       continue;
     }
-    const pool = s.kind === "position" ? positions : unvalued;
-    const hits = pool.filter((p) => p.accountId === s.accountId && p.securityKey === s.securityKey);
+    // A superseded holding is removed from WHEREVER it actually sits, not from
+    // the pool its entry names. A row the review supersedes as `unvalued` may now
+    // carry a MARK of its own — the 31 Oct Motilal CDSL statements value what the
+    // 31 Jul ones left as units (Stage 10qc) — so it is found among `positions`
+    // instead of `unvalued`. The review is still its source (a depository's mark
+    // on a private pref at its face value, or Motilal's own mark on the unlisted
+    // NSE, is not the review's independent valuation), so it is removed there and
+    // the review's figure stands. Still exactly once across both pools, or fail.
+    const inPositions = positions.filter((p) => p.accountId === s.accountId && p.securityKey === s.securityKey);
+    const inUnvalued = unvalued.filter((p) => p.accountId === s.accountId && p.securityKey === s.securityKey);
+    const hits = [...inPositions, ...inUnvalued];
     if (hits.length !== 1) fail(`superseded ${s.kind} ${id} is in the book ${hits.length} times, not once`);
     const h = hits[0];
+    const foundInPositions = inPositions.length === 1;
     if (h.isin && !isinOf.has(h.securityKey)) isinOf.set(h.securityKey, h.isin);
-    (s.kind === "position" ? removePositions : removeUnvalued).add(id);
-    superseded.push({ ...base, security: h.security, quantity: h.quantity ?? null, marketValue: s.kind === "position" ? r2(h.marketValue) : null });
+    (foundInPositions ? removePositions : removeUnvalued).add(id);
+    superseded.push({ ...base, security: h.security, quantity: h.quantity ?? null, marketValue: foundInPositions ? r2(h.marketValue) : null });
   }
 
   // ── 1b. The joins the family's documents refuse ─────────────────────────────

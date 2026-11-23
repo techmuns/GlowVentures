@@ -295,9 +295,16 @@ export function readXlsx(buf) {
   const wp = prefixOf(workbook, "workbook");
   const names = [...workbook.matchAll(new RegExp(`<${wp}sheet[^>]*name="([^"]*)"`, "g"))].map((m) => unescapeHtml(m[1]));
 
+  // `sheet\d*` not `sheet\d+`: Motilal Oswal's portal transaction exports write
+  // their single worksheet as `xl/worksheets/sheet.xml` with NO index, so a
+  // pattern requiring a digit found no worksheet and read the whole file as zero
+  // sheets — a readable workbook reported as empty. A workbook with numbered
+  // sheets is matched and ordered exactly as before; an unnumbered one has no
+  // digit to sort on and sorts first (there is only ever the one).
+  const sheetNo = (n) => Number(/sheet(\d+)\.xml$/.exec(n)?.[1] ?? 0);
   const sheetFiles = [...byName.keys()]
-    .filter((n) => /^xl\/worksheets\/sheet\d+\.xml$/.test(n))
-    .sort((a, b) => Number(/(\d+)/.exec(a)[1]) - Number(/(\d+)/.exec(b)[1]));
+    .filter((n) => /^xl\/worksheets\/sheet\d*\.xml$/.test(n))
+    .sort((a, b) => sheetNo(a) - sheetNo(b));
 
   const sheets = [];
   sheetFiles.forEach((file, idx) => {
@@ -442,7 +449,7 @@ export function readXlsxFormats(buf) {
   const xfs = /<cellXfs\b[^>]*>([\s\S]*?)<\/cellXfs>/.exec(styles)?.[1] ?? "";
   const indexed = [...xfs.matchAll(/<xf\b[^>]*>/g)].map((match) => formats.get(Number(attr(match[0], "numFmtId"))) ?? "General");
   const names = [...read("xl/workbook.xml").matchAll(/<sheet\b[^>]*name="([^"]*)"/g)].map((m) => unescapeHtml(m[1]).trim());
-  const files = entries.filter((e) => /^xl\/worksheets\/sheet\d+\.xml$/.test(e.name)).sort((a, b) => Number(/sheet(\d+)/.exec(a.name)[1]) - Number(/sheet(\d+)/.exec(b.name)[1]));
+  const files = entries.filter((e) => /^xl\/worksheets\/sheet\d*\.xml$/.test(e.name)).sort((a, b) => Number(/sheet(\d+)/.exec(a.name)?.[1] ?? 0) - Number(/sheet(\d+)/.exec(b.name)?.[1] ?? 0));
   return Object.fromEntries(files.map((entry, i) => [names[i], Object.fromEntries([...readEntry(buf, entry).toString("utf8").matchAll(/<c\b([^>]*?)(?:\/>|>)/g)].map((m) => [attr(m[1], "r"), indexed[Number(attr(m[1], "s") ?? 0)] ?? "General"]))]));
 }
 

@@ -49,6 +49,7 @@ import * as schemePortfolio from "./providers/schemePortfolio.mjs";
 import * as nsdlScan from "./providers/nsdlScan.mjs";
 import * as hdfcSecurities from "./providers/hdfcSecurities.mjs";
 import * as equityOrderBook from "./providers/equityOrderBook.mjs";
+import * as motilalTransactions from "./providers/motilalTransactions.mjs";
 import { openScan, scanOcrAvailable, SCAN_ENGINE } from "./lib/scan.mjs";
 import { isRemovalNotice } from "../../shared/statementBytes.mjs";
 import { reconcile, writeReports } from "./reconcile.mjs";
@@ -101,7 +102,17 @@ const EXTRACTORS = Object.fromEntries([
   // their gold and silver ETFs and their arbitrage and hybrid funds. Keyed on
   // the Client ID the page prints: three of the twelve file names name the
   // wrong member.
-  [motilalDemat.PROVIDER, motilalDemat],
+  // The same provider's two document shapes go to one combined reader: the
+  // Motilal portal's since-inception TRANSACTION export (Equity/Bonds/MF/Commodity
+  // `.xlsx`, Stage 10qc) reads off the spreadsheet grid (`motilalTransactions`),
+  // and its PDF holding and demat-transaction statements read off the page grid
+  // (`motilalDemat`). The transaction reader returns null on a PDF (no sheet), so
+  // the PDF falls through to `motilalDemat`, and `motilalDemat` returns null on a
+  // spreadsheet, so the order is safe either way.
+  [motilalDemat.PROVIDER, {
+    PROVIDER: "motilalTransactions / motilalDemat",
+    extract: (args) => motilalTransactions.extract(args) ?? motilalDemat.extract(args),
+  }],
   // ...and the family's NSDL account at ICICI Bank, which is a different
   // depository, a different layout and NO RATE COLUMN — quantity and value are
   // its primitives where the CDSL statement's are quantity and rate. It is the
