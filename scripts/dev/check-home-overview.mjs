@@ -197,7 +197,11 @@ try {
       assert.ok(gains.rows.length > 0 && Math.abs(gains.rows.reduce((sum, n) => sum + n, 0) - gains.total) < 1, `gains by ${by} add up to the YTD gain`);
     }
     // Every ⓘ opens a popover with its explanation, and Escape closes it.
+    // The widget-add sequence above leaves the page scrolled far down, so this hint
+    // sits well above the viewport; bring it into view before the click (a real
+    // reader looks at it first) so its popover opens and is visible.
     const hint = page.locator('[data-home-widget="cash"] .home-hint').first();
+    await hint.scrollIntoViewIfNeeded();
     await hint.click();
     const popover = page.locator('[data-home-hint-popover]:popover-open');
     await popover.waitFor();
