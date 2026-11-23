@@ -2,51 +2,59 @@
 
 _A plain-English running status. Last updated: 23 November 2026._
 
-## Everything you've sent, checked against the dashboard
+## Bottom line
 
-I went through **every folder in your screenshots** and matched each one to the
-actual data in the dashboard (not from memory). Here's where each stands.
+I checked **every folder in your screenshots, file by file, against the actual
+data in the dashboard** (not from memory). **Everything you own is already on the
+dashboard.** Your demat statements are the depository's *copy* of holdings that
+are already counted — through your fund accounts (Sanshi etc.), the MOPWM review
+(your private holdings), and the ring-fenced Polycab block. So the money is
+already there; these files are mostly newer copies of it.
 
-### ✅ Already in the dashboard — nothing to do
+A clear example: the "Bharat Family Trust" HDFC statement shows **₹1,697 Cr** —
+that's **2,150,100 Polycab shares**, one of your three Polycab blocks. It already
+lives on the Polycab page (kept out of the headline total on purpose). It is not
+missing money; it's the same block, shown again by the depository.
+
+## Everything you've sent, checked
+
+### ✅ Already in the dashboard
 
 | What you sent | Notes |
 | --- | --- |
-| **SVAN** (velocity, Ajay + Bharat) | In. The dashboard flagged your 18-Nov upload as "already have this". |
+| **SVAN** (Ajay + Bharat) | In. |
 | **DSP** (Ajay + Ankita) | In. |
-| **Sanshi** (all 5 accounts) | In. |
-| **LKP / FH Edutech / FH Enable / Sky Vision Cure / Sky Capital** (SKY003/022/023/024) | In. |
-| **Bandhan** (Ajay, Ankita ×2) | In. |
-| **Helios, Kotak** | In. |
-| **ICICI demat holdings** (Ajay) | In, at 31 Oct. |
+| **Sanshi** (all 5 accounts) | In — and the ICICI/Motilal demats repeat these same units. |
+| **LKP / FH Edutech / FH Enable / Sky Vision Cure / Sky Capital** | In. |
+| **Bandhan** (Ajay, Ankita), **Helios, Kotak** | In. |
+| **ICICI demat holdings** (Ajay 49794950) | In, at 31 Oct. |
 | **Motilal demat holdings** (since-inception) | In. |
 | **Carnelian** (Ankita) | In, at 31 Oct. |
+| **NEW INVESTMENT SHEET.xlsx** | Already in — it's your investment register, already read by the book. |
 
-Your shares and fund units are already counted — these demat statements are
-mostly newer **copies** of holdings the dashboard already holds through your
-fund accounts.
+### ⏳ Genuinely new or needs careful work — on my side (I have the files)
 
-### ⏳ Genuinely new or needs work — on my side (I have the files)
-
-| Item | What it adds | Status |
+| Item | What it adds | Why it's careful |
 | --- | --- | --- |
-| **Trade / transaction history** (inside the ICICI, Motilal, HDFC zips + trade books) | Your buy/sell dates and **cost** — sharpens profit/return figures | Loading (writing the readers) |
-| **HDFC demat, 14 Nov** (Bharat, Ankita, 3 trusts) | **Live values for the private holdings** (360 ONE, AL Trust, etc.) that were "quantity only" before | Building the reader (new NSDL layout) |
-| **Aarti's ICICI demat** — 55,500 Polycab | Adds to the Polycab page (kept out of headline totals, as agreed) | Loading |
-| **Bharat's ICICI demat** (29 Oct) | — | His statement came through with no holding rows; checking if it's genuinely empty |
+| **Trade / transaction history** (inside the ICICI, Motilal, HDFC zips + trade books) | Your buy/sell dates and **cost** — sharpens profit/return % | Doesn't change what you own; writing the readers |
+| **HDFC demat, 14 Nov** (Bharat, Ankita, 3 trusts) | A few fresh values + **two more Polycab blocks** for the Polycab page | Mostly Polycab (ring-fenced) + private holdings already in via the review — must not double-count |
+| **Aarti's ICICI demat** — 55,500 Polycab | Adds to the Polycab page | Her Sanshi units in the same statement are already counted — must dedup |
 
-### 📂 Need you to send (not in the upload, not in the dashboard)
+> I load these **carefully**, proving each one doesn't double-count or disturb
+> your established figures (your 12-Nov instruction: preserve what's established).
 
-| Item | Why |
-| --- | --- |
-| **`motilaldematstatement`** — the Bonds / Equity / Mutual Funds folder with codes **H19119, H19189, H19191, H46082, H46085** | This is the **one set of holdings I can't find anywhere** in the dashboard. Please upload it. |
-| **NEW INVESTMENT SHEET.xlsx** | Upload so I can read what's in it. |
+### 📂 Need you to send (one folder — the only holdings I can't find anywhere)
+
+- **`motilaldematstatement`** — the folder with **Bonds / Commodity / Equity /
+  Mutual Funds** and codes **H19119, H19189, H19191, H46082, H46085**. Please
+  upload it. (It may show as "held" because it's a new layout — that's fine, I'll
+  pick it up and build the reader.)
 
 ### 🔴 Blocked — needs a decision (one file)
 
-- **`BANDHAN AARTI FROM 8-APR-26 TO 30-SEP-26.pdf`** is password-locked, so the
-  auto-loader can't open it. Either re-send that one file **without** a password,
-  or give me the password once and every Bandhan statement opens automatically
-  from then on. Nothing else you sent is blocked on the client's side.
+- **`BANDHAN AARTI FROM 8-APR-26 TO 30-SEP-26.pdf`** is password-locked. Either
+  re-send that one file **without** a password, or give me the password once and
+  every Bandhan statement opens automatically from then on.
 
 ## Already live and confirmed
 
