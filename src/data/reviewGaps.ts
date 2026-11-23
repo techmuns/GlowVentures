@@ -59,15 +59,6 @@ export const REVIEW_GAPS: ReviewGap[] = [
     "ask": "Motilal Oswal holding statements for the demat and PWM accounts not in the drop"
   },
   {
-    "name": "BSE Ltd.",
-    "aliases": [
-      "Bombay Stock Exchange"
-    ],
-    "custodian": "MOPWM",
-    "why": "held at Motilal Oswal; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat",
-    "ask": "Motilal Oswal holding statements for the demat and PWM accounts not in the drop"
-  },
-  {
     "name": "HDFC Liquid Fund -Direct(G)",
     "aliases": [],
     "custodian": "Cash tab",
@@ -187,13 +178,6 @@ export const REVIEW_GAPS: ReviewGap[] = [
     "ask": "AMC folio statements or a CAS for the mutual-fund and liquid holdings on the Debt / Cash / Alternate tabs"
   },
   {
-    "name": "Neuland Labs.",
-    "aliases": [],
-    "custodian": "MOPWM",
-    "why": "held at Motilal Oswal; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat",
-    "ask": "Motilal Oswal holding statements for the demat and PWM accounts not in the drop"
-  },
-  {
     "name": "Nippon India ETF Nifty 1D Rate Liquid Bees-IDCW",
     "aliases": [],
     "custodian": "Cash tab",
@@ -220,13 +204,6 @@ export const REVIEW_GAPS: ReviewGap[] = [
     "custodian": "HDFC Bank",
     "why": "held at HDFC Bank — no holding statement for Ajay's HDFC Bank demat is in the drop (Bharat's is a SCAN)",
     "ask": "HDFC Bank demat holding statements — Ajay's (none in the drop) and Bharat's as a text PDF, not a scan"
-  },
-  {
-    "name": "Tatva Chintan Pharma Chem Limi",
-    "aliases": [],
-    "custodian": "MOPWM",
-    "why": "held at Motilal Oswal; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat",
-    "ask": "Motilal Oswal holding statements for the demat and PWM accounts not in the drop"
   },
   {
     "name": "Vedanta Iron & Steel Ltd",

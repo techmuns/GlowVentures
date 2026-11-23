@@ -553,6 +553,12 @@ const SECURITY_ALIASES = new Map([
   ["jaro-education", "jaro-institute-of-technology-management-and-research"],
   ["parth-electrical-and-engineering", "parth-electricals-and-engineering"],
   ["m-s-grand-continent-hotels", "grand-continent-hotels"],
+  // Tatva Chintan Pharma Chem: the review clips it to "…Pharma Chem Limi"; the
+  // Motilal demat prints "TATVA CHINTAN-EQ" (→ `tatva-chintan`). Same company
+  // (both ISIN INE0GK401011), now harvested from the 31 Oct holding statement
+  // (Stage 10qa). Here the REVIEW name is the longer one, so it never prefixes
+  // the book key — a committed alias bridges them, as BSE/Neuland match exactly.
+  ["tatva-chintan-pharma-chem-limi", "tatva-chintan"],
 ]);
 
 /**

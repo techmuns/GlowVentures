@@ -9,9 +9,15 @@
 //
 // They are right that they hold it and wrong that a statement carries it: BSE
 // Ltd. is 40,000 shares on their own consolidated review and NO document in
-// `source/` reports it — 251 PDFs, 7 spreadsheets and the whole audit archive
-// were searched. So the book is right to carry nothing, and the DEFECT was
-// that the screen could not say so.
+// `source/` reported it when this was written — 251 PDFs, 7 spreadsheets and the
+// whole audit archive were searched. So the book was right to carry nothing, and
+// the DEFECT was that the screen could not say so.
+//
+// RESOLVED at Stage 10qa: the family's Motilal holding statement arrived (the
+// 31 Oct 2026 DP Holdings statement) and reports BSE's 40,000 shares, so the book
+// now carries it (harvested, live-priced) and BSE has left the gap list. The gap
+// mechanism this suite guards is unchanged and still proven below on the gaps that
+// remain; §5 now asserts BSE's absence is closed, as it was always written to.
 //
 // The failures worth catching here are the ones that render perfectly:
 //
@@ -116,22 +122,23 @@ const REPORT = readFileSync("docs/REVIEW-RECONCILIATION.md", "utf8");
   ok("every gap appears in the report", missing.length === 0, missing.join(", "));
 }
 
-// ── 5. THE FAMILY'S OWN QUESTION, ANSWERED ──────────────────────────────────
+// ── 5. THE FAMILY'S OWN QUESTION, NOW CLOSED ────────────────────────────────
 //
-// Anchored on the name they asked about. If a future drop brings the Motilal
-// holding statement, BSE leaves this list and these three flip — which is the
-// point: the suite then says the absence has been closed rather than passing
-// over a sentence that has quietly become false.
+// Anchored on the name they asked about. When this was written BSE was a gap and
+// these assertions said so; the comment promised that "if a future drop brings the
+// Motilal holding statement, BSE leaves this list and these flip … the suite then
+// says the absence has been closed." That drop arrived — the 31 Oct 2026 Motilal
+// DP Holdings statement reports BSE's 40,000 shares (Stage 10qa) — so BSE is now a
+// harvested, live-priced holding, not a gap, and the flip is made here.
 {
-  const bse = REVIEW_GAPS.find((g) => /^BSE\b/i.test(g.name));
-  ok("BSE Ltd. is a named gap", !!bse, bse?.name);
-  ok("searching BSE finds it", reviewGapsFor("BSE").some((g) => g === bse));
-  // The family named it twice in one sentence — "It is named either Bombay
-  // Stock Exchange or BSE" — and the review prints only the short form.
-  ok("searching Bombay Stock Exchange finds it too",
-    reviewGapsFor("Bombay Stock Exchange").some((g) => g === bse));
-  ok("it names Motilal Oswal as the custodian to ask",
-    !!bse && /Motilal/i.test(bse.why) && /Motilal/i.test(bse.ask));
+  ok("BSE is no longer a named gap — its Motilal statement arrived",
+    !REVIEW_GAPS.some((g) => /^BSE\b/i.test(g.name)));
+  // The family named it twice in one sentence — "It is named either Bombay Stock
+  // Exchange or BSE"; a search for either now finds no absence, because there is none.
+  ok("searching the gaps for BSE now finds nothing", reviewGapsFor("BSE").length === 0);
+  ok("…nor for Bombay Stock Exchange", reviewGapsFor("Bombay Stock Exchange").length === 0);
+  ok("BSE is the book's own holding now — its 40,000 shares, from the 31 Oct statement",
+    BOOK_UNVALUED_HOLDINGS.some((h) => h.isin === "INE118H01025" && h.quantity === 40000));
 }
 
 // ── 6. THE MATCHER HAS NO FUZZY TIER ────────────────────────────────────────
@@ -210,8 +217,13 @@ const REPORT = readFileSync("docs/REVIEW-RECONCILIATION.md", "utf8");
   // it at ₹8.15 Cr, and a search for the review's spelling must not deny it.
   ok("Onesource is never claimed absent",
     reviewGapsFor("Onesource Specialty Pharma").length === 0);
-  ok("…and BSE, which the book really does not hold, still is",
-    reviewGapsFor("BSE").length === 1);
+  // The positive control, DERIVED so it cannot go stale as gaps resolve: BSE was
+  // this example until its 31 Oct statement arrived (Stage 10qa), so a hand-named
+  // case would now fail. A genuine claimable gap the book does not hold is still
+  // returned by a search for its own name.
+  const genuineGap = claimableGaps()[0];
+  ok("…and a gap the book really does not hold still is",
+    !!genuineGap && reviewGapsFor(genuineGap.name).some((g) => g.name === genuineGap.name), genuineGap?.name);
 }
 
 // ── 6c. …NOR ONE A STATEMENT REPORTS, WHETHER OR NOT THIS BOOK VALUES IT ────
@@ -465,7 +477,7 @@ const REPORT = readFileSync("docs/REVIEW-RECONCILIATION.md", "utf8");
 // check that agreed with `schemeStem` by construction is not what passes. And
 // the whole claimable list is compared as a SET, in both directions — a rule
 // that withheld too little leaves a held fund denied, and one that withheld too
-// much swallows a genuine gap such as BSE.
+// much swallows a genuine gap such as an unlisted equity the review names.
 {
   type SchemeRec = { name: string; amfiName: string };
   const schemes = SCHEME_NAMES as Record<string, SchemeRec>;
@@ -515,7 +527,13 @@ const REPORT = readFileSync("docs/REVIEW-RECONCILIATION.md", "utf8");
     bySchemeOnly.length > 0, `${bySchemeOnly.length}: ${bySchemeOnly.slice(0, 4).map((g) => g.name).join("; ")}`);
   const denied = bySchemeOnly.filter((g) => reviewGapsFor(g.name).length > 0).map((g) => g.name);
   ok("…and not one of them is answered with \"no statement reports it\"", denied.length === 0, denied.join(", "));
-  ok("…while BSE, which no statement reports, still is", reviewGapsFor("BSE Ltd.").some((g) => g.name === "BSE Ltd."));
+  // The positive control: a NON-scheme gap no statement reports still answers a
+  // search. DERIVED — BSE was this example until its statement arrived (Stage 10qa).
+  // claimableGaps are exactly the non-held, non-scheme, non-statement-reported lines
+  // (the equality above), so the first is such a gap and must be findable.
+  const reportedGap = claimableGaps()[0];
+  ok("…while a gap no statement reports still is",
+    !!reportedGap && reviewGapsFor(reportedGap.name).some((g) => g.name === reportedGap.name), reportedGap?.name);
 }
 
 // ── 7. EVERY SEARCH A READER CAN RUN OVER HOLDINGS IS WIRED TO IT ───────────

@@ -16,8 +16,8 @@ or a name, so a security reaches the APIs if and only if a symbol resolved:
 | `/api/research` — `/financials` | `<SYMBOL>.NS` | NSE symbol |
 | `/api/ratios` | `tickers` | NSE symbol |
 
-**226 reachable · 140 not reachable · 13 not securities at all**
-(cash and receivables) — 226 + 140 + 13 = 379, every distinct
+**240 reachable · 143 not reachable · 13 not securities at all**
+(cash and receivables) — 240 + 143 + 13 = 396, every distinct
 security the archive carries.
 
 Of those, **31 are companies no statement of this family's reports** —
@@ -54,6 +54,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | BLS International Services Ltd | `BLS` | — | override | statement |
 | Blue Jet Healthcare Ltd. | `BLUEJET` | — | name | statement |
 | BOROSIL RENEWABLES LTD | `BORORENEW` | — | name | statement |
+| BSE LIMITED | `BSE` | `INE118H01025` | ISIN (mainboard) | statement |
 | Caliber Mining and Logistics Limited | `CMLL` | — | name | statement |
 | CAMPUS ACTIVEWEAR LTD | `CAMPUS` | — | name | fund disclosure |
 | Can Fin Homes Ltd. | `CANFINHOME` | — | override | statement |
@@ -72,8 +73,10 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | DCW LIMITED | `DCW` | — | name | statement |
 | Deep Industries Ltd. | `DEEPINDS` | — | name | statement |
 | DEEPAK FERTILISERS AND PETROCHEMICALS CORPORATION LTD | `DEEPAKFERT` | — | override | statement |
+| DEEPAK FERTS_ CHM | `DEEPAKFERT` | `INE501A01019` | ISIN (mainboard) | statement |
 | Diffusion Engineers Ltd | `DIFFNKG` | — | name | statement |
 | Dilip Buildcon Ltd | `DBL` | — | name | statement |
+| DSP SILVER ETF | `SILVERADD` | `INF740KA1ZQ0` | ISIN (etf) | statement |
 | eClerx Services Ltd. | `ECLERX` | — | name | statement |
 | Edelweiss Financial Services Ltd | `EDELWEISS` | — | name | statement |
 | EIH Ltd. | `EIHOTEL` | — | override | statement |
@@ -127,6 +130,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | INFINIUM PHARMA | `INFINIUM` | `INE0MRE01011` | ISIN (sme) | statement |
 | Ingersollrand India Ltd | `INGERRAND` | — | override | statement |
 | INSOLATION ENERGY LIMITED | `INA` | `INE0LGX01024` | ISIN (mainboard) | statement |
+| INSOLATION | `INA` | `INE0LGX01024` | ISIN (mainboard) | statement |
 | Intellect Design Arena Ltd | `INTELLECT` | — | name | statement |
 | INTERGLOBE AVIATION LTD | `INDIGO` | — | name | fund disclosure |
 | Isgec Heavy Engineering Ltd | `ISGEC` | — | name | statement |
@@ -145,10 +149,12 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | KAYNES TECHNOLOGY INDIA LTD | `KAYNES` | — | name | fund disclosure |
 | KAYNES TECHNOLOGY | `KAYNES` | `INE918Z01012` | ISIN (mainboard) | statement |
 | KEI INDUSTRIES LTD. | `KEI` | `INE878B01027` | ISIN (mainboard) | statement |
+| KINGFA SCIENCE | `KINGFA` | `INE473D01015` | ISIN (mainboard) | statement |
 | KINGFA SCIENCE&TECHNOLOGY (INDIA) LIMITED | `KINGFA` | — | name | statement |
 | KIRLOSKAR FERROUS INDUSTRIES LTD. | `KIRLFER` | — | name | statement |
 | Kovai Medical Center & Hospital Ltd. | `KOVAI` | — | override | statement |
 | KPIT Technologies Ltd | `KPITTECH` | — | name | statement |
+| KRBL LTD | `KRBL` | `INE001B01026` | ISIN (mainboard) | statement |
 | KSB Ltd | `KSB` | — | name | statement |
 | LARSEN and TOUBRO LTD | `LT` | — | name | fund disclosure |
 | LASER POWER and INFRA LTD | `LASERPOWER` | — | name | fund disclosure |
@@ -160,19 +166,22 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | MAN INDUSTRIES (INDIA) LIMITED | `MANINDS` | — | name | statement |
 | MANAPPURAM FINANCE LTD | `MANAPPURAM` | — | name | fund disclosure |
 | MANGALAM CEMENT LTD | `MANGLMCEM` | — | name | fund disclosure |
+| MANORAMA IND | `MANORAMA` | `INE00VM01036` | ISIN (mainboard) | statement |
 | MANORAMA INDUSTRIES LIMITED | `MANORAMA` | — | name | statement |
 | MARATHON NEXTGEN REALTY LTD | `MARATHON` | — | name | fund disclosure |
 | Mastek Ltd | `MASTEK` | — | name | statement |
 | MAX FINANCIAL SERVICES LTD | `MFSL` | — | name | fund disclosure |
 | Mishra Dhatu Nigam Ltd | `MIDHANI` | — | override | statement |
 | Motilal Oswal Financial Services Ltd. | `MOTILALOFS` | — | name | statement |
-| MPS Ltd | `MPSLTD` | — | override | statement |
+| MPS Ltd | `MPSLTD` | `INE943D01017` | override | statement |
 | Mrs. Bectors Food Specialities | `BECTORFOOD` | `INE495P01020` | ISIN (mainboard) | statement |
 | Navneet Education Ltd | `NAVNETEDUL` | — | name | statement |
 | Neuland Laboratories Ltd | `NEULANDLAB` | — | name | statement |
+| NEULAND LABS | `NEULANDLAB` | `INE794A01010` | ISIN (mainboard) | statement |
 | NIP ETNF1D RTLIQBEES | `LIQUIDBEES` | `INF732E01037` | ISIN (etf) | statement |
 | NITIN SPINNERS LIMITED | `NITINSPIN` | — | name | statement |
 | Nuvama Wealth Management Ltd | `NUVAMA` | — | name | statement |
+| NUVAMA WEALTH | `NUVAMA` | `INE531F01023` | ISIN (mainboard) | statement |
 | Oberoi Realty Ltd. | `OBEROIRLTY` | — | name | statement |
 | ONE 97 COMMUNICATIONS LTD | `PAYTM` | — | name | fund disclosure |
 | ONESOURCE SPECIAL | `ONESOURCE` | `INE013P01021` | ISIN (mainboard) | statement |
@@ -221,8 +230,11 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | SURANA TELECOM AND POWER LIMITED EQ NEW FV | `SURANAT&P` | `INE130B01031` | ISIN (mainboard) | statement |
 | Surya Roshni Ltd | `SURYAROSNI` | — | name | statement |
 | Syrma SGS Technology Limited | `SYRMA` | — | name | statement |
+| TAAL TECH | `TAALTECH` | `INE524T01029` | ISIN (mainboard) | statement |
 | TATA TECHNOLOGIES LIMITED | `TATATECH` | — | name | statement |
+| TATVA CHINTAN | `TATVA` | `INE0GK401011` | ISIN (mainboard) | statement |
 | Tech Mahindra Ltd | `TECHM` | — | name | statement |
+| TEGA INDUSTRIES | `TEGA` | `INE011K01018` | ISIN (mainboard) | statement |
 | Tejas Networks Limited | `TEJASNET` | — | name | statement |
 | Tenneco Clean Air India Ltd. | `TENNIND` | — | name | statement |
 | The Anup Engineering Ltd | `ANUP` | — | override | statement |
@@ -241,6 +253,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | Vaibhav Global Ltd | `VAIBHAVGBL` | — | name | statement |
 | Varroc Engineering Limited | `VARROC` | — | name | statement |
 | Varun Beverages Limited | `VBL` | `INE200M01039` | ISIN (mainboard) | statement |
+| VEDANTA ALUMINI | `VAML` | `INE1CDF01017` | ISIN (mainboard) | statement |
 | Vedanta Aluminium Metal Limited | `VAML` | — | name | statement |
 | Vedanta Ltd | `VEDL` | — | name | statement |
 | VINDHYA TELELINKS LIMITED | `VINDHYATEL` | `INE707A01012` | ISIN (mainboard) | statement |
@@ -253,6 +266,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | ZAGGLE PREPAID | `ZAGGLE` | `INE07K301024` | ISIN (mainboard) | statement |
 | Zensar Technologies Ltd | `ZENSARTECH` | — | name | statement |
 | ZF Commercial Vehicle Control Systems India Ltd | `ZFCVINDIA` | — | name | statement |
+| ZOTA HEALTH CARE | `ZOTA` | `INE358U01012` | ISIN (mainboard) | statement |
 | Zydus Lifesciences Ltd. | `ZYDUSLIFE` | — | override | statement |
 
 ## Not reachable — no symbol, so no API can answer for it
@@ -261,6 +275,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | --- | --- | --- | --- |
 | 360 ONE PRIVATE EQUITY FUND SPL OPP FD - SR 8 CL A3 - Restricted Transferability | `INF0RO522964` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | 360 ONE SPECIAL OPPORTUNITIES FUND -SERIES 8 - CLASS A3 (AIF CATEGORY II) | — | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
+| 360OSOF-8 CLASS A3 | `INF0RO522964` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | 3P India Equity Fund 1 - Class B1 | — | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | 3P India Equity Fund 1 - Class B2 | — | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | 3P India Equity Fund 1 - Class B3 | `INF0R4I22066` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
@@ -292,7 +307,6 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | Cosmo Films Ltd | — | statement | **No ISIN printed and no NSE name match.** This is a company, so a symbol should exist. Fix: ask the issuer for a statement carrying the ISIN, or add a hand-checked `OVERRIDES` entry. |
 | Credit Access Grameen Limited | — | statement | **No ISIN printed and no NSE name match.** This is a company, so a symbol should exist. Fix: ask the issuer for a statement carrying the ISIN, or add a hand-checked `OVERRIDES` entry. |
 | DSP GOLD ETF | `INF740KA1SW3` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
-| DSP SILVER ETF | `INF740KA1RE3` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | EFPL PREF 18042043 | `INE0LTR03090` | statement | **ISIN `INE0LTR03090` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | ELECTROMECH INFRAPROJECTS LIMITED | `INE1B3701036` | statement | **ISIN `INE1B3701036` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | EVEREST FLEET PRIVATE LIMITED - 0.001% SERIES B NEW PREF 18AP43 | `INE0LTR03090` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
@@ -346,6 +360,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | MANALI PETROCHEMICAL LTD. | — | statement | **No ISIN printed and no NSE name match.** This is a company, so a symbol should exist. Fix: ask the issuer for a statement carrying the ISIN, or add a hand-checked `OVERRIDES` entry. |
 | MATRIX GAS AND RENEWABLES LIMITED | `INE0PO201010` | statement | **ISIN `INE0PO201010` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | MIRAE LCF D-GROW | `INF769K01AX2` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
+| MOMF ARBTF D-GROW | `INF247L01ED1` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | Motilal Oswal Active Momentum Fund - Direct Plan Growth Option | `INF247L01EP5` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | Motilal Oswal Arbitrage Fund - Direct Plan Growth | `INF247L01ED1` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | Motilal Oswal Founders Fund Series II — Class G1 | `INF0RRH22DW6` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
@@ -357,6 +372,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | NATIONAL STOCK EXCHANGE OF INDIA LTD | `INE721I01024` | statement | **ISIN `INE721I01024` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | Neo Infra Income Opportunities Fund I — Class A5 | — | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | NICCO CORPORATION LIMITED | `INE241C01026` | statement | **ISIN `INE241C01026` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
+| NIIOF CAT-II CL-A5 | `INF0QS022178` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | NZURI PUNE KNOWLEDGE PARK PRIVATE LIMITED | `INE0TBU01016` | statement | **ISIN `INE0TBU01016` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | NZURI PUNE KNOWLEDGE PARK PRIVATE LIMITED - PREF 24SP46 | `INE0TBU03020` | statement | **ISIN `INE0TBU03020` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | OILMAX ENERGY PRIVATE LIMITED | `INE069601016` | statement | **ISIN `INE069601016` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
@@ -395,6 +411,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | WOC MAAF D-GROW | `INF03VN01761` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | YASH HIGHVOLTAGE LIMITED | `INE00GK01023` | statement | **ISIN `INE00GK01023` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | ZENITH LEISURE HOLIDAYS LIMITED | `INE0ETS01014` | statement | **ISIN `INE0ETS01014` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
+| ZEPTO LTD | `INE143401029` | statement | **ISIN `INE143401029` is on no NSE master** (mainboard, SME or ETF). Unlisted, delisted, or a warrant / preference line rather than the equity. Fix: nothing until it lists. |
 | ZF Commercial Vehicle Control | — | statement | **No ISIN printed and no NSE name match.** This is a company, so a symbol should exist. Fix: ask the issuer for a statement carrying the ISIN, or add a hand-checked `OVERRIDES` entry. |
 | ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 2 PREF | `INE0X3603063` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |
 | ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 4 PREF 27AG44 | `INE0X3603022` | statement | **A fund, not a company.** An AIF / PMS / mutual-fund unit is one purchase of a manager's portfolio. NSE lists no equity symbol for it, so no research endpoint can ever answer — this is a permanent absence, not a missing identifier. Look through to the underlying only if the manager publishes a scheme portfolio. |

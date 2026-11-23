@@ -100,10 +100,13 @@ Full HPR is withheld on 1 recovered-cost record(s) with unverified sale proceeds
 | Hope India Trust | 4295974 | Kotak Liquid Fund Direct Plan Daily - IDCW # | INF174K01NH1 | 641.954 | 0 review folio blocks match 641.954 units; recorded closings: 632.5; MOPWM transaction report: FIFO holds 541.289 units; custodian records 641.954 |
 | Bharat Jaisinghani | 98245 | NIP ETNF1D RTLIQBEES | INF732E01037 | 17.111 | 0 review folio blocks match 17.111 units; recorded closings: 3816.251 |
 | Ajay Jaisinghani | 1201090012539150 | MANORAMA IND-EQ2/ | INE00VM01036 | 73770 | No quantity-matched owner-specific acquisition record in the saved workbooks |
+| Ajay Jaisinghani | 1201090012539150 | TATVA CHINTAN-EQ | INE0GK401011 | 21185 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 1201090012539150 | INSOLATION ENERGY LIMITED#NEW EQUITY SHARES WITH FACE VALUE RE. 1/- AFTER SUB-DIVISION | INE0LGX01024 | 110000 | FIFO holds 212000 units; custodian records 110000; MOPWM transaction report: row 414 (2025-01-24) is a SPLIT entry, not a trade; its original lots are not mapped |
+| Ajay Jaisinghani | 1201090012539150 | BSE LIMITED-EQ 2/ | INE118H01025 | 40000 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 1201090012539150 | VEDANTA ALUMINIUM METAL LIMITED # EQUITY SHARES | INE1CDF01017 | 281000 | 5 later custodian movements need priced trade/transfer evidence after 2026-06-30; MOPWM transaction report: row 902 (2026-04-30) is a DMERG entry, not a trade; its original lots are not mapped |
 | Ajay Jaisinghani | 1201090012539150 | KINGFA SCIENCE-EQ | INE473D01015 | 17675 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 1201090012539150 | DEEPAK FERTS_ CHM | INE501A01019 | 15000 | No quantity-matched owner-specific acquisition record in the saved workbooks |
+| Ajay Jaisinghani | 1201090012539150 | NEULAND LABS EQUITY | INE794A01010 | 4625 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 1201090012539150 | NEO CREDIT ALTERNATIVES INVESTMENT TRUST#NEO INFRA INCOME OPPORTUNITIES FUND-CAT II AIF-CLASS A5 | INF0QS022178 | 485837.2 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 1201090012539150 | NIPPON LIFE INDIA AM LTD#NIPPON INDIA MF-NIPPON INDIA ETF NIFTY 1D RATE LIQUID BEES | INF732E01037 | 49.071 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ankita Jaisinghani | 1201090012838316 | HDFC BAF R-GROW | INF179K01830 | 37755.485 | 1 later custodian movements need priced trade/transfer evidence after 2026-06-30 |
