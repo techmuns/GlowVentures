@@ -47299,6 +47299,27 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
   {
     "statementRecord": {
       "document": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings",
+      "pointer": "/holdings/1"
+    },
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "ownerId": "ajay-jaisinghani",
+    "securityKey": "bse",
+    "security": "BSE LIMITED-EQ 2/",
+    "isin": "INE118H01025",
+    "assetClass": "Equity",
+    "quantity": 40000,
+    "faceValue": null,
+    "lastMovementRate": 3510.4,
+    "lastMovementValue": 140416000,
+    "lastMovementDate": null,
+    "lastMovementSide": null,
+    "asOf": "2026-10-31",
+    "sameUnitsReportedBy": null,
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints the price of this holding's last depository movement — ₹3,510.4 a unit — not a valuation of the 40,000 unit(s) held, so it carries a quantity and no value"
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings",
       "pointer": "/holdings/2"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
@@ -47362,6 +47383,27 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
   {
     "statementRecord": {
       "document": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings",
+      "pointer": "/holdings/11"
+    },
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "ownerId": "ajay-jaisinghani",
+    "securityKey": "neuland-labs",
+    "security": "NEULAND LABS EQUITY",
+    "isin": "INE794A01010",
+    "assetClass": "Equity",
+    "quantity": 4625,
+    "faceValue": null,
+    "lastMovementRate": 19701.1,
+    "lastMovementValue": 91117587.5,
+    "lastMovementDate": null,
+    "lastMovementSide": null,
+    "asOf": "2026-10-31",
+    "sameUnitsReportedBy": null,
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints the price of this holding's last depository movement — ₹19,701.1 a unit — not a valuation of the 4,625 unit(s) held, so it carries a quantity and no value"
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings",
       "pointer": "/holdings/14"
     },
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
@@ -47379,6 +47421,27 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "asOf": "2026-10-31",
     "sameUnitsReportedBy": null,
     "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints the price of this holding's last depository movement — ₹1,746.1 a unit — not a valuation of the 9,500 unit(s) held, so it carries a quantity and no value"
+  },
+  {
+    "statementRecord": {
+      "document": "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings",
+      "pointer": "/holdings/17"
+    },
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "ownerId": "ajay-jaisinghani",
+    "securityKey": "tatva-chintan",
+    "security": "TATVA CHINTAN-EQ",
+    "isin": "INE0GK401011",
+    "assetClass": "Equity",
+    "quantity": 21185,
+    "faceValue": null,
+    "lastMovementRate": 1645.45,
+    "lastMovementValue": 34858858.25,
+    "lastMovementDate": null,
+    "lastMovementSide": null,
+    "asOf": "2026-10-31",
+    "sameUnitsReportedBy": null,
+    "reason": "the Motilal Oswal Financial Services (demat) statement of 2026-10-31 prints the price of this holding's last depository movement — ₹1,645.45 a unit — not a valuation of the 21,185 unit(s) held, so it carries a quantity and no value"
   },
   {
     "statementRecord": {

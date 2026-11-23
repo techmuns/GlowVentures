@@ -43,11 +43,13 @@
 // (the tape — their `positionsAsOf` equals this statement); KRBL, TAAL Tech, Tega, Zota
 // (MOPWM rolls, with cost); Motilal Arbitrage, Liquid BeES (advised balances); Motilal
 // Founders Fund (acct 90410016104); DSP Silver, 360 ONE SOF-8, NIIOF, Zepto (fund/ETF
-// records, the tape and the review). NOT harvested YET: BSE (40,000), Tatva Chintan
-// (21,185) — on the statement but their symbols are not in the capture, so a harvest adds
-// an uncovered, unpriced row; they land once the capture names them. Neuland (4,625) — a
-// review gap whose resolution re-runs reconcile:review (which also drops BSE), so the two
-// go together in a reviewGaps pass. NUVAMA (INE531F01023) IS harvested below: its 31 Jul
+// records, the tape and the review). BSE (INE118H01025, 40,000), Tatva Chintan (INE0GK401011,
+// 21,185) and Neuland (INE794A01010, 4,625) are harvested since Stage 10qa: their NSE symbols
+// BSE / TATVA / NEULANDLAB resolve ISIN-matched on the NSE master (`build-symbols`) and the
+// corporate-action capture names them (`import-corporate-actions`), so each is priced live. None
+// is in the 31 Jul tape, so none needs a `positionsAsOf` skip; Neuland groups by ISIN under
+// SVAN's `neuland-laboratories`. Harvesting BSE and Neuland lets `reconcile:review` drop their
+// review gaps (the pass 10px/10pz deferred). NUVAMA (INE531F01023) IS harvested below: its 31 Jul
 // tape closing was 3,695, but this 31 Oct statement — the authoritative depository unit
 // count — holds 9,500 (a later purchase; both post the Rs-2 sub-division), so the newer
 // count supersedes the stale tape. It is the one harvested ISIN also present in
@@ -59,11 +61,14 @@ export const DEMAT_SHARES_ACCOUNT = "motilal-oswal-financial-services-demat-1201
 
 /** The ISINs harvested — see the WHICH ROWS note above; each verified against the tape, the
  * rolls, the advised balances and other accounts, and named by the corporate-action capture.
- * Kingfa/Manorama/Deepak were ABSENT from the 31 Jul tape; Nuvama SUPERSEDES its own stale tape
- * row (3,695 → the 31 Oct statement's 9,500), which `build-book` skips in `positionsAsOf`. */
+ * Kingfa/Manorama/Deepak/BSE/Tatva/Neuland were ABSENT from the 31 Jul tape; Nuvama SUPERSEDES
+ * its own stale tape row (3,695 → the 31 Oct statement's 9,500), which `build-book` skips in
+ * `positionsAsOf` (it alone is in both). */
 export const HARVEST_ISINS = new Set([
   "INE473D01015" /* Kingfa */, "INE00VM01036" /* Manorama */, "INE501A01019" /* Deepak Fertilisers */,
   "INE531F01023" /* Nuvama Wealth (31 Oct 9,500 supersedes the 31 Jul tape's 3,695) */,
+  "INE118H01025" /* BSE Ltd */, "INE0GK401011" /* Tatva Chintan Pharma Chem */,
+  "INE794A01010" /* Neuland Laboratories (groups by ISIN under SVAN's neuland-laboratories) */,
 ]);
 
 /**
