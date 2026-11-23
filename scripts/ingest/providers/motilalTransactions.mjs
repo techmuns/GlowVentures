@@ -21,6 +21,8 @@
 // cost to, so it is read to nothing.
 import { makeTransaction } from "../lib/document.mjs";
 import { parseNum } from "../lib/parseNum.mjs";
+import { isinValid } from "../lib/isin.mjs";
+import { MOTILAL_TAPE_KEYS } from "./motilalTapeKeys.mjs";
 
 export const REPORT_TYPE = "transaction-statement";
 
@@ -121,7 +123,7 @@ export function extract({ grid, meta = {} }) {
   if (/commodity/i.test(asset)) {
     warn("commodity-futures-no-holding",
       "this export is NSE commodity FUTURES (gold), which carry no ISIN and attach to no demat holding, so no cost or trade is read from them. The positions are derivative contracts, not units this book holds.");
-    return { reportType: reportTypeFor(asset), provider: "Motilal Oswal Financial Services (demat)", accountNo: hcode ? ACCOUNT_BY_HCODE[hcode] ?? null : null, asOf: printedPeriod?.to ?? null, periodFrom: printedPeriod?.from ?? null, periodTo: printedPeriod?.to ?? null, transactions: [], warnings };
+    return { reportType: reportTypeFor(asset), provider: "Motilal Oswal Financial Services (demat)", accountNo: hcode ? ACCOUNT_BY_HCODE[hcode] ?? null : null, asOf: printedPeriod?.to ?? null, periodFrom: printedPeriod?.from ?? null, periodTo: printedPeriod?.to ?? null, transactions: [], totals: { marketValue: 0 }, warnings };
   }
 
   // Header row + column positions (by header text, never index).
@@ -152,7 +154,7 @@ export function extract({ grid, meta = {} }) {
     const r = rows[i];
     if (/^total/i.test(String(r[0] ?? "").trim())) continue;
     const isin = String(r[ci.isin] ?? "").trim();
-    if (!/^IN[EF][0-9A-Z]{8}[0-9]$/.test(isin)) continue;              // only real ISINs
+    if (!isinValid(isin)) continue;        // real ISINs only — includes IN9 partly-paid, check-digit verified (lib/isin.mjs)
 
     const folio = ci.folio >= 0 ? String(r[ci.folio] ?? "").trim() : null;
     // MF export: the Folio IS a depository Client ID — read only the book's own
@@ -175,6 +177,10 @@ export function extract({ grid, meta = {} }) {
     transactions.push(makeTransaction({
       date, settlementDate: null, side,
       security: String(r[ci.name] ?? "").trim() || isin,
+      // Join by EXACT ISIN to the key the book already carries, so the tape's
+      // abbreviated depository name does not file one ISIN under a second key
+      // (SECURITY_SPLIT) — `motilalTapeKeys.mjs`. Undefined → the name's own slug.
+      securityKey: MOTILAL_TAPE_KEYS[isin],
       isin, exchange: null, assetClass,
       description: `${t.trim()} — Motilal portal ${asset} tape${hcode ? ` (${hcode})` : ""}`,
       quantity, unitPrice: price ?? value / quantity,
@@ -194,7 +200,13 @@ export function extract({ grid, meta = {} }) {
     // than a read gap: the rows are read and attributed elsewhere, not missed.
     const acct = hcode ? ACCOUNT_BY_HCODE[hcode] ?? null : null;
     warn("read-in-full-off-account", `this ${asset} export holds no row on a Motilal demat account the book carries — every fund on it is held directly at the AMC and read from the AMC's own statement. It is archived for provenance and contributes no transaction here.`);
-    return { reportType: reportTypeFor(asset), provider: "Motilal Oswal Financial Services (demat)", accountNo: acct, asOf: printedPeriod?.to ?? null, periodFrom: printedPeriod?.from ?? null, periodTo: printedPeriod?.to ?? null, transactions: [], status: "ok", warnings };
+    // A MEASURED ZERO for this demat's mutual funds: the export was read in full
+    // and holds no row on this demat account — every fund on it is held directly
+    // at the AMC — so the demat's own mutual-fund position is nil, not absent
+    // (`totals.marketValue: 0` clears the publication EMPTY_EXTRACTION check; the
+    // account's real holdings come from its other statements and are untouched —
+    // build-book reads `totals.totalMarketValue`, not this field).
+    return { reportType: reportTypeFor(asset), provider: "Motilal Oswal Financial Services (demat)", accountNo: acct, asOf: printedPeriod?.to ?? null, periodFrom: printedPeriod?.from ?? null, periodTo: printedPeriod?.to ?? null, transactions: [], totals: { marketValue: 0 }, status: "ok", warnings };
   }
   if (accounts.size !== 1) {
     warn("one-document-one-account", `this export's trades name ${accounts.size} demat account(s) (${[...accounts].join(", ")}); a transaction tape is filed under ONE account, so it is held for splitting.`);

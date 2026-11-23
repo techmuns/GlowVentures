@@ -29,7 +29,9 @@
   }
  ],
  "holdings": [],
- "totals": null,
+ "totals": {
+  "marketValue": 0
+ },
  "returns": [],
  "flows": null,
  "cashFlows": [],

@@ -98,7 +98,7 @@ const ITEMS = [
     check: () => bareClosing(MO_AJAY, "vedanta-aluminium-metal", 281000) },
   ...[["Power Grid Corporation of India", "power-grid-corporation-of-india", 177], ["Sterlite Technologies", "sterlite-technologies", 25],
     ["Havells India", "havells-india", 20], ["KEI Industries", "kei-industries", 5], ["Vindhya Telelinks", "vindhya-telelinks", 5],
-    ["Universal Cables", "universal-cables", 5], ["Finolex Cables", "finolex-cables-limited-new", 5]].map(([what, key, units]) => ({
+    ["Universal Cables", "universal-cables", 5], ["Finolex Cables", "finolex-cables", 5]].map(([what, key, units]) => ({
     holder: "Bharat Jaisinghani", account: "HDFC NSDL 22025655", what, units, from: "HDFC or the earlier broker", send: SAME_HISTORY,
     check: () => bareUnits(HDFC_BHARAT, key, units) && asOf(HDFC_BHARAT) === "2026-03-31" })),
   { holder: "Ajay Jaisinghani", account: "ICICI NSDL 49794950", what: "Indian Bank, IndusInd Bank, Karur Vysya Bank and RBL Bank",

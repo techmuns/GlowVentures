@@ -1322,7 +1322,7 @@
    "settlementDate": null,
    "side": "sell",
    "security": "HDFCBANK",
-   "securityKey": "hdfcbank",
+   "securityKey": "hdfc-bank",
    "isin": "INE040A01034",
    "exchange": "NSE",
    "assetClass": "Equity",

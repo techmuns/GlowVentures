@@ -76,6 +76,12 @@ export const STATEMENT_NOTES = Object.freeze(new Set([
   "commodity-futures-no-holding",
   "amc-folio-rows",
   "read-in-full-off-account",
+  // The same tape's non-trade lines: a "Total:" row and zero-value / dateless
+  // corporate-action markers carry no ISIN, date, Buy/Sell side, quantity OR
+  // value, so they are not trades and are not read as such. The export is fully
+  // accounted for — every priced, dated buy/sell is read (IN9 partly-paid shares
+  // included); these rows are the statement's own furniture, not a read gap.
+  "rows-skipped",
   "payment-receipt-not-a-statement",
   // The issuer's own figures disagreeing with each other, retained as printed.
   "nav-does-not-reproduce-valuation",

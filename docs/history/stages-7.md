@@ -356,3 +356,34 @@ keep their 31 Jul snapshots, so every record stands and `BOOK_SHARE_ROLLS` stays
 (₹4.17 Cr realized P&L). The listed-share valuation is left for the live-quote
 overlay — which values a held share without dropping a departed one — together with
 loading the AMC accounts the funds moved to. Total ₹1,092.52 Cr.
+
+### Stage 10qd — the tape's securities join the book by exact ISIN; the publication contract goes green
+
+Stage 10qc stored and read the tape, but its securities collided with the book's
+own: the depository prints a share under several names across the family's
+statements — `HDFC Bank Ltd`, `HDFCBANK`, `HDFC BANK LIMITED-NEW EQUITY SHARES…` —
+each slugging to a different `securityKey`, so one ISIN ended up filed under several
+keys. `verify-publication` (CI's `build` gate, against `main`) refused 67 such
+SECURITY_SPLIT / SECURITY_CONFLICT / EMPTY_EXTRACTION / READ_GAP findings. The fix,
+all of it preserving the book (total unchanged at ₹1,092.52 Cr, every figure intact):
+
+- **Join by exact ISIN, not by name** (CLAUDE.md rule 1, "fix the EXTRACTOR").
+  `scripts/ingest/providers/motilalTapeKeys.mjs` maps each tape ISIN to the key the
+  verified book already carries; the reader passes it to `makeTransaction`. The join
+  is account-scoped (`BOOK_HOLDING_TRADES` is keyed `accountId|securityKey`), so a
+  demat tape row can only ever date a holding on that same demat account.
+- **`KEY_ALIASES`** (`shared/securityKey.mjs`) unifies the verbose depository and
+  short-broker spellings of HDFC Bank, IFB, KRBL, MPS, Finolex and Paramount to one
+  clean key — exact ISIN matches, the same mechanism the Bandhan/Kotak folios use.
+- **`isinSuccessors`** records the DSP Gold (INF740KA1SW3→ZP2) and DSP Silver
+  (INF740KA1RE3→ZQ0) ETF ISIN revisions: the July holdings snapshot prints the old
+  ISIN, the November tape reprints the whole history under the new one; one ETF, not two.
+- **`isinValid`** (lib/isin.mjs, check-digit) replaces the reader's `IN[EF]` regex, so
+  the `IN9…` partly-paid Bharti Airtel rows the reader was silently dropping are now read.
+- **Measured zero, not absent:** a Mutual-Fund / Commodity export holding no row on
+  this demat (all AMC-folio, or gold futures) carries `totals.marketValue: 0`, and
+  `rows-skipped` (a Total row / zero-value corporate-action line) is a statement NOTE,
+  not a read gap. EMPTY_EXTRACTION and READ_GAP clear without hiding anything.
+
+`statements:verify` is 0 findings; `check:reads`, `test:ingest` (golden 162), `test:family`,
+`check:financial-integrity` and the byte-identical rebuild all pass.
