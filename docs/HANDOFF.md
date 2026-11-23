@@ -35,7 +35,10 @@ was the cost on 9 holdings. So I **kept the fuller version you already have.**
 ## Genuinely new / still to do
 
 - **2 Polycab blocks** — Aarti's 55,500 + the trust's 21,50,100 shares — belong
-  on your **Polycab page** (ring-fenced, out of the headline total). Loading these.
+  on your **Polycab page** (ring-fenced, so they do **not** change your headline
+  net worth). These need a focused fix: the trust's statement is a scanned PDF
+  that needs OCR tooling installed, and Aarti's hits a pipeline quirk. Lowest-
+  impact item, so I'll do it as dedicated work rather than rush it.
 - **HDFC Securities trade tape** — can't use it: it only covers Apr 2025–Mar 2026
   and omits the opening positions, so it produces wrong (negative) cost. Would
   need the full since-inception history.
