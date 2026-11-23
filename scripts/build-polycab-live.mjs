@@ -204,6 +204,17 @@ function offline() {
     process.exit(1);
   }
   const out = migrate(prev);
+  // `bookShares` / `bookIsin` describe the FAMILY's own ring-fenced holding, read
+  // from BOOK_POLYCAB — not anything the exchange said — so they track the book
+  // even on an offline re-render (Aarti's 55,500 of Stage 10qb join the total
+  // here without a networked run). Every FETCHED BSE figure in `out` is left
+  // exactly as stored; only these book-derived fields are refreshed.
+  const fenced = ringFenced();
+  if (fenced?.length) {
+    const shares = fenced.reduce((a, p) => a + (typeof p.quantity === "number" ? p.quantity : 0), 0);
+    out.bookShares = shares > 0 ? shares : null;
+    out.bookIsin = String(fenced[0].isin || "").toUpperCase();
+  }
   const text = render(out);
   const report = renderReport(out);
   const sameOut = existsSync(OUT) && readFileSync(OUT, "utf8") === text;

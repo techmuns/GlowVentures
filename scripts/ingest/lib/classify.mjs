@@ -830,6 +830,15 @@ const ISSUER_PROVIDER_RULES = [
    */
   [/CDSL\s+AND\s+NSDL\s*:\s*IN-DP-/i, "Motilal Oswal Financial Services (demat)"],
   /**
+   * ...and the Motilal portal's since-inception TRANSACTION export (Stage 10qc),
+   * a spreadsheet with no letterhead: its own `Client Equity Code/UCID/Name`
+   * header row is the DP's, printed on nothing else in this drop. The reader
+   * (`motilalTransactions`) keys each row on the demat Client ID the file prints
+   * (the MF export's `Folio No`) or the H-code it maps, so the account and date
+   * come off the page, not the file name.
+   */
+  [/Client\s+Equity\s+Code\s*\/\s*UCID\s*\/\s*Name/i, "Motilal Oswal Financial Services (demat)"],
+  /**
    * ...and the NSDL one beside it, for exactly the same reason and with the same
    * hazard proved on the document itself.
    *

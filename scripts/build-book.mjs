@@ -5223,6 +5223,31 @@ function build(archived, archiveCount = archived.length, references = {}) {
       + "build-book.mjs to fold it back into the book.");
   }
 
+  /**
+   * AN ACCOUNT THE RING-FENCE LEAVES EMPTY. Where the only holdings an account
+   * records are the ring-fenced Polycab block (spliced above) and depository
+   * copies of fund units deduped onto the owner's own fund account, it carries
+   * no position in the book — and `accounts-table` refuses a 0-position account
+   * whose `noPositionsReason` routes to no words. Aarti's ICICI 36773776 is the
+   * first: 55,500 Polycab (ring-fenced) and her Sanshi Fund units (the
+   * depository copy of her Sanshi folio). Named here, never left blank.
+   */
+  {
+    const fenced = new Set(polycab.map((p) => p.accountId));
+    for (const a of accounts) {
+      if (!fenced.has(a.accountId) || a.noPositionsReason) continue;
+      if (positions.some((p) => p.accountId === a.accountId)) continue;
+      if (unvaluedHoldings.some((u) => u.accountId === a.accountId)) continue;
+      // The reason must not NAME the ring-fenced stock: it is printed on account
+      // rows in the consolidated sheet and other routes, and the fence keeps that
+      // name off every route (`consolidatedSheet.test.ts`). The `/polycab` page is
+      // the one place it appears; `accounts-table` names it in CLAUDE.md, a doc.
+      a.noPositionsReason = "this account's holdings are the family's ring-fenced promoter block — carried "
+        + "apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are "
+        + "the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here";
+    }
+  }
+
   if (review) {
     accounts.push(...review.accounts);
     const reviewHeld = new Set(review.positions.map((p) => p.accountId));

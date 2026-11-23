@@ -33,11 +33,11 @@
   },
   {
    "code": "security-name-from-isin",
-   "detail": "a scan's security names are OCR'd and cannot be checked; 15 holding(s) take the name a statement read from a text layer prints against the same (check-digit-verified) ISIN — the NSDL depository's own name where one of its statements prints it — and the scan's own words are kept in `printedSecurity`."
+   "detail": "a scan's security names are OCR'd and cannot be checked; 19 holding(s) take the name a statement read from a text layer prints against the same (check-digit-verified) ISIN — the NSDL depository's own name where one of its statements prints it — and the scan's own words are kept in `printedSecurity`."
   },
   {
    "code": "security-name-from-scan",
-   "detail": "23 holding(s) carry the name as OCR read it; no other statement in this book prints the ISIN of 360 ONE PRIVATE EQUITY FUND SPL OPP FD - SR 8 CL A3 - Restricted Transferability (INF0RO522964); AL TRUST Forbidden Foods - Restricted Transferability (INF0RLL22CH4); AL TRUST Karban Envirotech (RUV) - Restricted Transferability (INF0RLLH2YN9); AL TRUST Tamasha -FC - Restricted Transferability (INF0RLL22PC7); BHAGYANAGAR INDIA LIMITED EQ NEW RV RS. 2/ (INE458B01036); FINOLEX CABLES LIMITED NEW EQ RS. 2/ (INE235A01022); HEAD DIGITAL WORKS PRIVATE LIMITED EQ (INE07LN01014); HIGHER ORBIT AGRITECH PRIVATE LIMITED 0.001% SERIES SEED PREF 28MY43 (INE2KRU03039); NICCO CORPORATION LIMITED EQ NEW FV RS. 2/ (INE241C01026); PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS. (INE074B01023); POWER GRID CORPORATION OF INDIA LIMITED EQ (INE752E01010); PROCYON STAR PRIVATE LIMITED EQ (INE29A501017); RELIANCE POWER LIMITED EQ. NEW RS. 10 (INE614G01033); STAY VISTA PRIVATE LIMITED 0.001% SERIES 2 PREF 02NV36 (INE0GD403024); STERLITE ELECTRIC LIMITED EQ (INE110V01015); STERLITE GRID LIMITED EQ NEW FV RS 2/ (INE03QT01027); STL NETWORKS LIMITED EQ (INE1VXE01018); SURANA TELECOM AND POWER LIMITED EQ NEW FV (INE130B01031); UNIVERSAL CABLES LIMITED . (INE279A01012); VINDHYA TELELINKS LIMITED EQ (INE707A01012); ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 2 PREF (INE0X3603063); ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 4 PREF 27AG44 (INE0X3603022); ZIPPMAT PRIVATE LIMITED EQ (INE0X3601018). The ISIN and the quantity are checked; the spelling of the name is not."
+   "detail": "19 holding(s) carry the name as OCR read it; no other statement in this book prints the ISIN of 360 ONE PRIVATE EQUITY FUND SPL OPP FD - SR 8 CL A3 - Restricted Transferability (INF0RO522964); AL TRUST Forbidden Foods - Restricted Transferability (INF0RLL22CH4); AL TRUST Karban Envirotech (RUV) - Restricted Transferability (INF0RLLH2YN9); AL TRUST Tamasha -FC - Restricted Transferability (INF0RLL22PC7); BHAGYANAGAR INDIA LIMITED EQ NEW RV RS. 2/ (INE458B01036); HEAD DIGITAL WORKS PRIVATE LIMITED EQ (INE07LN01014); HIGHER ORBIT AGRITECH PRIVATE LIMITED 0.001% SERIES SEED PREF 28MY43 (INE2KRU03039); NICCO CORPORATION LIMITED EQ NEW FV RS. 2/ (INE241C01026); POWER GRID CORPORATION OF INDIA LIMITED EQ (INE752E01010); PROCYON STAR PRIVATE LIMITED EQ (INE29A501017); RELIANCE POWER LIMITED EQ. NEW RS. 10 (INE614G01033); STAY VISTA PRIVATE LIMITED 0.001% SERIES 2 PREF 02NV36 (INE0GD403024); STERLITE ELECTRIC LIMITED EQ (INE110V01015); STERLITE GRID LIMITED EQ NEW FV RS 2/ (INE03QT01027); STL NETWORKS LIMITED EQ (INE1VXE01018); SURANA TELECOM AND POWER LIMITED EQ NEW FV (INE130B01031); ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 2 PREF (INE0X3603063); ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 4 PREF 27AG44 (INE0X3603022); ZIPPMAT PRIVATE LIMITED EQ (INE0X3601018). The ISIN and the quantity are checked; the spelling of the name is not."
   }
  ],
  "holdings": [
@@ -378,11 +378,11 @@
    "source": null
   },
   {
-   "security": "FINOLEX CABLES LIMITED NEW EQ RS. 2/",
-   "securityKey": "finolex-cables-limited-new",
+   "security": "Finolex Cables Ltd",
+   "securityKey": "finolex-cables",
    "isin": "INE235A01022",
    "symbol": null,
-   "printedSecurity": null,
+   "printedSecurity": "FINOLEX CABLES LIMITED NEW EQ RS. 2/",
    "assetClass": "Equity",
    "providerSector": null,
    "manager": null,
@@ -420,7 +420,7 @@
    "source": null
   },
   {
-   "security": "HAVELLS INDIA LTD",
+   "security": "Havells India Ltd",
    "securityKey": "havells-india",
    "isin": "INE176B01034",
    "symbol": null,
@@ -840,11 +840,11 @@
    "source": null
   },
   {
-   "security": "PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS.",
-   "securityKey": "paramount-communications-limited-neweqrs",
+   "security": "Paramount Communications Ltd",
+   "securityKey": "paramount-communications",
    "isin": "INE074B01023",
    "symbol": null,
-   "printedSecurity": null,
+   "printedSecurity": "PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS.",
    "assetClass": "Equity",
    "providerSector": null,
    "manager": null,
@@ -1428,11 +1428,11 @@
    "source": null
   },
   {
-   "security": "UNIVERSAL CABLES LIMITED .",
+   "security": "Universal Cables Ltd",
    "securityKey": "universal-cables",
    "isin": "INE279A01012",
    "symbol": null,
-   "printedSecurity": null,
+   "printedSecurity": "UNIVERSAL CABLES LIMITED .",
    "assetClass": "Equity",
    "providerSector": null,
    "manager": null,
@@ -1470,11 +1470,11 @@
    "source": null
   },
   {
-   "security": "VINDHYA TELELINKS LIMITED EQ",
+   "security": "Vindhya Telelinks Ltd",
    "securityKey": "vindhya-telelinks",
    "isin": "INE707A01012",
    "symbol": null,
-   "printedSecurity": null,
+   "printedSecurity": "VINDHYA TELELINKS LIMITED EQ",
    "assetClass": "Equity",
    "providerSector": null,
    "manager": null,

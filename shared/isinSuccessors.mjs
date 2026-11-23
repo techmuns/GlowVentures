@@ -19,6 +19,15 @@ export const ISIN_SUCCESSORS = Object.freeze({
   // notice, reported by Kotak Neo on 22 Sep 2026); Upstox lists JSWDULUX under
   // INE133A01029 only.
   INE133A01011: "INE133A01029",
+  // DSP Gold ETF and DSP Silver ETF ISIN revisions (Stage 10qc). The Motilal
+  // 31-Jul demat holdings snapshot prints the ISIN current on its date
+  // (INF740KA1SW3 gold, INF740KA1RE3 silver); the since-inception transaction
+  // tape, generated in November, reprints the same ETF's whole history under the
+  // ISIN current then (INF740KA1ZP2 gold, INF740KA1ZQ0 silver). Each pair is the
+  // one ETF (same issuer and class, INF740KA1), so the two are one security, not
+  // two under one `dsp-gold-etf` / `dsp-silver-etf` key (publication SECURITY_CONFLICT).
+  INF740KA1SW3: "INF740KA1ZP2",
+  INF740KA1RE3: "INF740KA1ZQ0",
 });
 for (const [from, to] of Object.entries(ISIN_SUCCESSORS)) {
   if (from.slice(0, 9) !== to.slice(0, 9)) throw new Error(`isinSuccessors: ${from} -> ${to} is not the same issuer and class`);

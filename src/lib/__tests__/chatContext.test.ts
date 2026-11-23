@@ -453,7 +453,10 @@ ok("the context is a non-empty set of named blocks",
     f.valueBasis);
   // One date where every demat's statement shares it, else each date — since
   // Stage 10kn Ajay's ICICI statement is of 31 Oct and Bharat's HDFC one of 31 Mar.
-  const fencedDates = [...new Set(fencedAccts.map((a) => a.asOf))];
+  // Chronological, as `chatContext` sorts them (its `fencedAsOf`): the demats'
+  // statement dates are not in the accounts' BOOK_POLYCAB order once Aarti's
+  // 36773776 (11-17) sits between Bharat's 03-31 and Ajay's 10-31 (Stage 10qb).
+  const fencedDates = [...new Set(fencedAccts.map((a) => a.asOf))].sort();
   ok("...with its share count, its statement's date and the account it covers",
     f.shares === add(BOOK_POLYCAB.map((p) => p.quantity!))
       && f.heldIn.length === fencedAccts.length && f.heldIn.every((h, i) => h.accountNo === fencedAccts[i].accountNo && h.statementAsOf === fencedAccts[i].asOf)

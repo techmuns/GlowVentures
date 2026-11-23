@@ -91,7 +91,7 @@ export const POLYCAB_LIVE: PolycabLive = {
   "scripCode": "542652",
   "nseSymbol": "POLYCAB",
   "bookIsin": "INE455K01017",
-  "bookShares": 19010140,
+  "bookShares": 19065640,
   "identity": null,
   "quote": {
     "ltp": 7747,

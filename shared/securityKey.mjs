@@ -312,6 +312,29 @@ const KEY_ALIASES = Object.freeze({
   // SPLIT`; SVAN's 4 Nov 2026 capital gain statements print the same ISIN as
   // `Vedanta Ltd`, the key the book already carries for the company.
   "vedanta-limited-equity-shares-of-re-1-after-split": "vedanta",
+  // Exact ISIN matches across the family's demat sources (Stage 10qc). One company
+  // is printed under its verbose depository name on a Motilal 31-Jul holdings
+  // statement or the since-inception transaction tape ("…LIMITED-NEW EQUITY SHARES
+  // OF RE 1/- AFTER SUB DIVISION"), under a short broker code on the ICICI NSDL
+  // statement ("IFBIND", "HDFCBANK"), and under its clean name elsewhere; all are
+  // the one security the book already carries, kept under the clean key so one
+  // ISIN is not filed under several keys (publication SECURITY_SPLIT).
+  "hdfcbank": "hdfc-bank",                                                             // INE040A01034
+  "hdfc-bank-limited-new-equity-shares-with-face-value-re-1-after-subdivision": "hdfc-bank",
+  "ifbind": "ifb-industries",                                                          // INE559A01017
+  "ifb-industries-limited-equity-shares": "ifb-industries",
+  "krbl-limited-new-equity-shares-of-re-1-after-sub-division": "krbl",                 // INE001B01026
+  "mps-limited-equity-shares": "mps",                                                  // INE943D01017
+  // Bharat's scanned HDFC NSDL statement reads these two under their clean names;
+  // the book already files the same ISIN under the verbose depository key the scan
+  // once read (INE235A01022 Finolex, INE074B01023 Paramount), so both spellings are
+  // the one security kept under the clean key.
+  "finolex-cables-limited-new": "finolex-cables",                                      // INE235A01022
+  "paramount-communications-limited-neweqrs": "paramount-communications",              // INE074B01023
+  // Zepto's two demat lines (the 0.01% pref INE143403066 and the equity INE143401029)
+  // are a reviewed pairing the book already carries under their verbose depository
+  // keys (`shared/reviewHolders.mjs`); the tape joins the equity to that same key by
+  // ISIN (`motilalTapeKeys.mjs`) rather than re-keying the established pairing here.
 });
 
 /**

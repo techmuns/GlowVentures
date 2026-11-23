@@ -14,10 +14,10 @@ import type {
 } from "@/lib/types";
 
 /** Newest report date across all accounts. Individual accounts can be older. */
-export const BOOK_AS_OF = "2026-11-04";
+export const BOOK_AS_OF = "2026-11-17";
 
 export const BOOK_SUMMARY: BookSummary = {
-  "asOf": "2026-11-04",
+  "asOf": "2026-11-17",
   "listedValue": 8125910119.53,
   "privateValue": 2799276758.81,
   "unplacedValue": 0,
@@ -25,7 +25,7 @@ export const BOOK_SUMMARY: BookSummary = {
   "positionsCount": 507,
   "entitiesCount": 11,
   "startupsCount": 0,
-  "accountsCount": 95
+  "accountsCount": 96
 };
 
 /** Account registry — one row per (provider, account no). Positions join on accountId. */
@@ -991,6 +991,35 @@ export const BOOK_ACCOUNTS: Account[] = [
     }
   },
   {
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "provider": "ICICI Bank (NSDL demat)",
+    "accountNo": "36773776",
+    "ownerId": "aarti-jaisinghani",
+    "owner": "Aarti Jaisinghani",
+    "strategy": null,
+    "engagement": "Direct",
+    "providerEngagement": "NSDL depository account at IN302679 — Non House Beneficiary, Resident Ordinary",
+    "members": [],
+    "asOf": "2026-11-17",
+    "inceptionDate": null,
+    "capitalRecordTo": null,
+    "custodian": "ICICI Bank (NSDL demat)",
+    "noPositionsReason": "this account's holdings are the family's ring-fenced promoter block — carried apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here",
+    "demat": {
+      "printed": {
+        "depository": "NSDL",
+        "dpId": "IN302679",
+        "clientId": "36773776",
+        "participant": "ICICI Bank",
+        "accountId": "icici-bank-nsdl-demat-36773776",
+        "asOf": "2026-11-17",
+        "documents": [
+          "icici-bank-nsdl-demat-36773776-2026-11-17-holdings"
+        ]
+      }
+    }
+  },
+  {
     "accountId": "icici-bank-nsdl-demat-49794950",
     "provider": "ICICI Bank (NSDL demat)",
     "accountNo": "49794950",
@@ -1502,7 +1531,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "Motilal Oswal Financial Services (demat)",
-    "noPositionsReason": "no HOLDING statement for this account is in the drop — only its demat-transactions statement(s). The tape's closing balances are in the archive as quantities at 2026-07-31 and carry no rate, so nothing here can be valued. What would fill it is that account's own holding statement from its custodian",
+    "noPositionsReason": "no HOLDING statement for this account is in the drop — only its demat-transactions, transaction-statement, transaction-statement-commodity, transaction-statement-mf statement(s). The tape's closing balances are in the archive as quantities at 2026-10-31 and carry no rate, so nothing here can be valued. What would fill it is that account's own holding statement from its custodian",
     "transactionsOnly": true,
     "demat": {
       "printed": {
@@ -3849,6 +3878,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "biocon",
     "security": "Biocon Ltd",
     "symbol": "BIOCON",
+    "isin": "INE376G01013",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Health Care",
@@ -4133,6 +4163,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Health Care",
@@ -4280,6 +4311,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "kalpataru-projects-international",
     "security": "Kalpataru Projects International Ltd",
     "symbol": "KPIL",
+    "isin": "INE220B01022",
     "accountId": "carnelian-asset-management-and-advisors-pvt-ltd-3517383",
     "memberId": null,
     "sector": "Industrials",
@@ -5721,6 +5753,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd.",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "goldstandard-wealth-private-limited-100022",
     "memberId": null,
     "sector": "Financials",
@@ -8121,6 +8154,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd.",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "goldstandard-wealth-private-limited-100023",
     "memberId": null,
     "sector": "Financials",
@@ -10516,6 +10550,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "glenmark-pharmaceuticals",
     "security": "Glenmark Pharmaceuticals Ltd",
     "symbol": "GLENMARK",
+    "isin": "INE935A01035",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Health Care",
@@ -11576,6 +11611,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "power-finance",
     "security": "Power Finance Corporation Ltd",
     "symbol": "PFC",
+    "isin": "INE134E01011",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Financials",
@@ -12019,6 +12055,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tech-mahindra",
     "security": "Tech Mahindra Ltd",
     "symbol": "TECHM",
+    "isin": "INE669C01036",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Information Technology",
@@ -13539,6 +13576,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "glenmark-pharmaceuticals",
     "security": "Glenmark Pharmaceuticals Ltd",
     "symbol": "GLENMARK",
+    "isin": "INE935A01035",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Health Care",
@@ -14599,6 +14637,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "power-finance",
     "security": "Power Finance Corporation Ltd",
     "symbol": "PFC",
+    "isin": "INE134E01011",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Financials",
@@ -15042,6 +15081,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tech-mahindra",
     "security": "Tech Mahindra Ltd",
     "symbol": "TECHM",
+    "isin": "INE669C01036",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Information Technology",
@@ -17212,6 +17252,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "man-industries-india",
     "security": "MAN INDUSTRIES (INDIA) LIMITED EQ NEW RS. 5/",
     "symbol": "MANINDS",
+    "isin": "INE993A01026",
     "accountId": "hdfc-securities-3110320",
     "memberId": null,
     "sector": "Unclassified",
@@ -25206,6 +25247,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "kirloskar-ferrous-industries",
     "security": "KIRLOSKAR FERROUS INDUSTRIES LTD.",
     "symbol": "KIRLFER",
+    "isin": "INE884B01025",
     "accountId": "molecule-ventures-llp-7810404",
     "memberId": null,
     "sector": "Unclassified",
@@ -25570,6 +25612,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "v-mart-retail",
     "security": "V MART RETAIL LIMITED",
     "symbol": "VMART",
+    "isin": "INE665J01013",
     "accountId": "molecule-ventures-llp-7810404",
     "memberId": null,
     "sector": "Unclassified",
@@ -34398,6 +34441,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -34647,6 +34691,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "ifb-industries",
     "security": "IFB Industries Ltd",
     "symbol": "IFBIND",
+    "isin": "INE559A01017",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -35024,6 +35069,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "mastek",
     "security": "Mastek Ltd",
     "symbol": "MASTEK",
+    "isin": "INE759A01021",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -36607,6 +36653,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -36682,6 +36729,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wpil",
     "security": "Wpil Ltd",
     "symbol": "WPIL",
+    "isin": "INE765D01022",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -38096,6 +38144,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "gland-pharma",
     "security": "GLAND PHARMA LIMITED",
     "symbol": "GLAND",
+    "isin": "INE068V01023",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -38337,6 +38386,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "ifb-industries",
     "security": "IFB Industries Ltd",
     "symbol": "IFBIND",
+    "isin": "INE559A01017",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -38714,6 +38764,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "mastek",
     "security": "Mastek Ltd",
     "symbol": "MASTEK",
+    "isin": "INE759A01021",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -40297,6 +40348,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -40372,6 +40424,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wpil",
     "security": "Wpil Ltd",
     "symbol": "WPIL",
+    "isin": "INE765D01022",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -41735,6 +41788,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tejas-networks",
     "security": "Tejas Networks Limited",
     "symbol": "TEJASNET",
+    "isin": "INE010J01012",
     "accountId": "v-e-c-assago-capital-management-llp-128004",
     "memberId": null,
     "sector": "Communication Services",
@@ -41811,6 +41865,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "v-e-c-assago-capital-management-llp-128004",
     "memberId": null,
     "sector": "Health Care",
@@ -43023,6 +43078,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "tejas-networks",
     "security": "Tejas Networks Limited",
     "symbol": "TEJASNET",
+    "isin": "INE010J01012",
     "accountId": "v-e-c-assago-capital-management-llp-128005",
     "memberId": null,
     "sector": "Communication Services",
@@ -43165,6 +43221,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "wockhardt",
     "security": "Wockhardt Ltd",
     "symbol": "WOCKPHARMA",
+    "isin": "INE049B01025",
     "accountId": "v-e-c-assago-capital-management-llp-128005",
     "memberId": null,
     "sector": "Health Care",
@@ -44497,7 +44554,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     ],
     "notes": [
       "MOPWM transaction report: owner, account and every unit reconcile on 2026-07-31; it reports no cash dividends",
-      "the consolidated review does not: 5 later custodian movements need priced trade/transfer evidence after 2026-06-30",
+      "the consolidated review does not: 10 later custodian movements need priced trade/transfer evidence after 2026-06-30",
       "1 sale(s) after 2026-07-31 (rows 8005); a newer holding balance is required"
     ]
   },
@@ -46715,8 +46772,8 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
-    "securityKey": "finolex-cables-limited-new",
-    "security": "FINOLEX CABLES LIMITED NEW EQ RS. 2/",
+    "securityKey": "finolex-cables",
+    "security": "Finolex Cables Ltd",
     "isin": "INE235A01022",
     "assetClass": "Equity",
     "quantity": 5,
@@ -46737,7 +46794,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "havells-india",
-    "security": "HAVELLS INDIA LTD",
+    "security": "Havells India Ltd",
     "isin": "INE176B01034",
     "assetClass": "Equity",
     "quantity": 20,
@@ -46883,8 +46940,8 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
-    "securityKey": "paramount-communications-limited-neweqrs",
-    "security": "PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS.",
+    "securityKey": "paramount-communications",
+    "security": "Paramount Communications Ltd",
     "isin": "INE074B01023",
     "assetClass": "Equity",
     "quantity": 5,
@@ -47136,7 +47193,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "universal-cables",
-    "security": "UNIVERSAL CABLES LIMITED .",
+    "security": "Universal Cables Ltd",
     "isin": "INE279A01012",
     "assetClass": "Equity",
     "quantity": 5,
@@ -47157,7 +47214,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
     "securityKey": "vindhya-telelinks",
-    "security": "VINDHYA TELELINKS LIMITED EQ",
+    "security": "Vindhya Telelinks Ltd",
     "isin": "INE707A01012",
     "assetClass": "Equity",
     "quantity": 5,
@@ -50200,6 +50257,39 @@ export const BOOK_POLYCAB: PolycabHolding[] = [
   },
   {
     "statementRecord": {
+      "document": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "polycab-india",
+    "security": "POLYCAB INDIA LIMITED - EQ",
+    "symbol": "POLYCAB",
+    "isin": "INE455K01017",
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 55500,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 441530250,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "priceAsOf": "2026-11-16",
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null
+  },
+  {
+    "statementRecord": {
       "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
       "pointer": "/holdings/27"
     },
@@ -52115,6 +52205,13 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "accountNo": "10063876",
       "date": "2026-11-03",
       "bookValue": 37660829.96
+    },
+    {
+      "accountId": "icici-bank-nsdl-demat-36773776",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "date": "2026-11-17",
+      "bookValue": 0
     },
     {
       "accountId": "icici-bank-nsdl-demat-49794950",
@@ -59552,6 +59649,20 @@ export const BOOK_CAPITAL_GAINS: EntityCG[] = [
     "absent": "no capital gain statement issued for this account in this drop"
   },
   {
+    "entity": "Aarti Jaisinghani · ICICI 36773776",
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "ownerId": "aarti-jaisinghani",
+    "realisedST": null,
+    "realisedLT": null,
+    "unrealisedST": null,
+    "unrealisedLT": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "lots": 0,
+    "source": null,
+    "absent": "no capital gain statement issued for this account in this drop"
+  },
+  {
     "entity": "Ajay Jaisinghani · ICICI 49794950",
     "accountId": "icici-bank-nsdl-demat-49794950",
     "ownerId": "ajay-jaisinghani",
@@ -60401,11 +60512,12 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10034025",
     "entity": "Ajay Jaisinghani · ASK 10034025",
     "assetClass": "Equity",
-    "lots": 840,
-    "realisedST": 2525818.33,
-    "realisedLT": 47501849.29,
+    "lots": 976,
+    "realisedST": 6667896.43,
+    "realisedLT": 54066533.29,
     "securities": [
       "AARTI INDUSTRIES LTD",
+      "AARTI PHARMALABS LIMITED",
       "APL APOLLO TUBES LTD",
       "ASIAN PAINTS LTD",
       "ASTRAL POLY TECHNIK LTD",
@@ -60413,7 +60525,9 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "AVENUE SUPERMARTS LTD",
       "BAJAJ FINANCE LTD",
       "BAJAJ FINSERV LTD",
+      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD",
+      "Bharti Airtel Ltd PP",
       "DABUR INDIA LTD",
       "DALMIA BHARAT LTD",
       "DIVIS LABORATORIES LTD",
@@ -60421,6 +60535,8 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "EICHER MOTORS LTD",
       "HAVELLS INDIA LTD",
       "INDUSIND BANK LTD",
+      "INTERGLOBE AVIATION LTD",
+      "Jio Financial Services Limited",
       "KEI INDUSTRIES LTD",
       "KOTAK MAHINDRA BANK LTD",
       "M R F LTD",
@@ -60432,6 +60548,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "RELIANCE INDUSTRIES LTD",
       "SHREE CEMENTS LTD",
       "SONA BLW PRECISION FORGINGS LTD",
+      "SUN PHARMACEUTICAL INDUSTRIES LTD",
       "TATA CONSULTANCY SERVICES LTD",
       "TITAN COMPANY LTD",
       "TORRENT PHARMACEUTICALS LTD",
@@ -60582,12 +60699,13 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10032723",
     "entity": "Ankita Jaisinghani · ASK 10032723",
     "assetClass": "Equity",
-    "lots": 889,
-    "realisedST": 1413459.05,
-    "realisedLT": 28928123.73,
+    "lots": 1029,
+    "realisedST": 3750701.7,
+    "realisedLT": 32574759.92,
     "securities": [
       "8%Britannia Industries Ltd NCD",
       "AARTI INDUSTRIES LTD",
+      "AARTI PHARMALABS LIMITED",
       "APL APOLLO TUBES LTD",
       "ASIAN PAINTS LTD",
       "ASTRAL POLY TECHNIK LTD",
@@ -60595,7 +60713,9 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "AVENUE SUPERMARTS LTD",
       "BAJAJ FINANCE LTD",
       "BAJAJ FINSERV LTD",
+      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD",
+      "Bharti Airtel Ltd PP",
       "DABUR INDIA LTD",
       "DALMIA BHARAT LTD",
       "DIVIS LABORATORIES LTD",
@@ -60603,6 +60723,8 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "EICHER MOTORS LTD",
       "HAVELLS INDIA LTD",
       "INDUSIND BANK LTD",
+      "INTERGLOBE AVIATION LTD",
+      "Jio Financial Services Limited",
       "KEI INDUSTRIES LTD",
       "KOTAK MAHINDRA BANK LTD",
       "M R F LTD",
@@ -60614,6 +60736,7 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
       "RELIANCE INDUSTRIES LTD",
       "SHREE CEMENTS LTD",
       "SONA BLW PRECISION FORGINGS LTD",
+      "SUN PHARMACEUTICAL INDUSTRIES LTD",
       "TATA CONSULTANCY SERVICES LTD",
       "TITAN COMPANY LTD",
       "TORRENT PHARMACEUTICALS LTD",
@@ -60763,23 +60886,17 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10034025",
     "entity": "Ajay Jaisinghani · ASK 10034025",
     "assetClass": null,
-    "lots": 201,
-    "realisedST": 7480602.79,
-    "realisedLT": 15136147.8,
+    "lots": 65,
+    "realisedST": 3338524.69,
+    "realisedLT": 8571463.8,
     "securities": [
-      "AARTI PHARMALABS LIMITED",
       "ADANI PORTS & SPECIAL ECONOMIC",
       "AFFLE INDIA LTD",
-      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD UNSEC RED",
-      "Bharti Airtel Ltd PP",
       "CARBORUNDUM UNIVERSAL LTD",
       "CHOLAMANDALAM INVESTMENT AND",
       "DR REDDYS LABORATORIES LTD",
-      "INTERGLOBE AVIATION LTD",
-      "JSW Infrastructure Limited",
-      "Jio Financial Services Limited",
-      "SUN PHARMACEUTICAL INDUSTRIES LTD"
+      "JSW Infrastructure Limited"
     ]
   },
   {
@@ -60809,23 +60926,17 @@ export const BOOK_REALISED_BY_CLASS: RealisedByClass[] = [
     "accountId": "ask-investment-managers-limited-10032723",
     "entity": "Ankita Jaisinghani · ASK 10032723",
     "assetClass": null,
-    "lots": 212,
-    "realisedST": 4130072.68,
-    "realisedLT": 8646417.96,
+    "lots": 72,
+    "realisedST": 1792830.03,
+    "realisedLT": 4999781.77,
     "securities": [
-      "AARTI PHARMALABS LIMITED",
       "ADANI PORTS & SPECIAL ECONOMIC",
       "AFFLE INDIA LTD",
-      "BHARTI AIRTEL LTD",
       "BRITANNIA INDUSTRIES LTD UNSEC RED",
-      "Bharti Airtel Ltd PP",
       "CARBORUNDUM UNIVERSAL LTD",
       "CHOLAMANDALAM INVESTMENT AND",
       "DR REDDYS LABORATORIES LTD",
-      "INTERGLOBE AVIATION LTD",
-      "JSW Infrastructure Limited",
-      "Jio Financial Services Limited",
-      "SUN PHARMACEUTICAL INDUSTRIES LTD"
+      "JSW Infrastructure Limited"
     ]
   },
   {
@@ -62730,6 +62841,11 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
       "capitalRecordTo": "2026-11-02"
     },
     "gap": null
+  },
+  "icici-bank-nsdl-demat-36773776": {
+    "latestValuationDate": "2026-11-16",
+    "record": null,
+    "gap": "No complete valued portfolio for a return"
   },
   "icici-bank-nsdl-demat-49794950": {
     "latestValuationDate": "2026-10-31",
@@ -92979,9 +93095,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|ifb-industries-limited-equity-shares": {
+  "motilal-oswal-financial-services-demat-1201090012539150|ifb-industries": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "ifb-industries-limited-equity-shares",
+    "securityKey": "ifb-industries",
     "security": "IFB INDUSTRIES LIMITED EQUITY SHARES",
     "isin": "INE559A01017",
     "periodFrom": "2026-04-01",
@@ -93087,9 +93203,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012539150-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012539150|krbl-limited-new-equity-shares-of-re-1-after-sub-division": {
+  "motilal-oswal-financial-services-demat-1201090012539150|krbl": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
-    "securityKey": "krbl-limited-new-equity-shares-of-re-1-after-sub-division",
+    "securityKey": "krbl",
     "security": "KRBL LIMITED-NEW EQUITY SHARES OF RE. 1/- AFTER SUB-DIVISION",
     "isin": "INE001B01026",
     "periodFrom": "2026-04-01",
@@ -93609,9 +93725,9 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-demat-transactions"
   },
-  "motilal-oswal-financial-services-demat-1201090012838316|hdfc-bank-limited-new-equity-shares-with-face-value-re-1-after-subdivision": {
+  "motilal-oswal-financial-services-demat-1201090012838316|hdfc-bank": {
     "accountId": "motilal-oswal-financial-services-demat-1201090012838316",
-    "securityKey": "hdfc-bank-limited-new-equity-shares-with-face-value-re-1-after-subdivision",
+    "securityKey": "hdfc-bank",
     "security": "HDFC BANK LIMITED#NEW EQUITY SHARES WITH FACE VALUE RE. 1/- AFTER SUBDIVISION",
     "isin": "INE040A01034",
     "periodFrom": "2026-04-01",
@@ -94787,6 +94903,7 @@ export const BOOK_TAPE_ROWS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "green-lantern-capital-llp-510854",
     "memberId": null,
     "sector": "Unclassified",
@@ -95022,6 +95139,7 @@ export const BOOK_TAPE_ROWS: Position[] = [
     "securityKey": "indian-energy-exchange",
     "security": "Indian Energy Exchange Ltd",
     "symbol": "IEX",
+    "isin": "INE022Q01020",
     "accountId": "green-lantern-capital-llp-510861",
     "memberId": null,
     "sector": "Unclassified",
@@ -96566,6 +96684,11 @@ export const BOOK_STATEMENT_UNIT_NAVS: Record<string, StatementUnitNavs> = {
         "date": "2026-10-30",
         "nav": 172.126,
         "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+      },
+      {
+        "date": "2026-11-16",
+        "nav": 172.126,
+        "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings"
       }
     ]
   }

@@ -33,7 +33,7 @@
   },
   {
    "code": "security-name-from-isin",
-   "detail": "the export names each trade by its symbol; named as a statement in this drop prints the symbol's ISIN: SMARTWORKS → SMARTWORKS COWORKING SPACES LIMITED - EQ; INA → INSOLATION ENERGY LIMITED - EQ NEW FV RE.1/; EMAIN → EMA PARTNERS INDIA LIMITED - EQ NEW FV RS 5/; AXISBANK → AXIS BANK EQ; SBIN → SBI - EQ; HDFCBANK → HDFC BANK LIMITED#NEW EQUITY SHARES WITH FACE VALUE RE. 1/- AFTER SUBDIVISION; ICICIBANK → ICICI BANK-EQ; YASHHV → YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/; CUB → CITY UNION BANK LIMITED - EQ NEW RS. 1/; FEDERALBNK → THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/"
+   "detail": "the export names each trade by its symbol; named as a statement in this drop prints the symbol's ISIN: SMARTWORKS → SMARTWORKS COWORKING SPACES LIMITED - EQ; INA → INSOLATION ENERGY LIMITED - EQ NEW FV RE.1/; EMAIN → EMA PARTNERS INDIA LIMITED - EQ NEW FV RS 5/; AXISBANK → AXIS BANK EQ; SBIN → SBI - EQ; ICICIBANK → ICICI BANK-EQ; YASHHV → YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/; CUB → CITY UNION BANK LIMITED - EQ NEW RS. 1/; FEDERALBNK → THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/"
   }
  ],
  "holdings": [],
@@ -1321,12 +1321,12 @@
    "date": "2026-09-23",
    "settlementDate": null,
    "side": "sell",
-   "security": "HDFC BANK LIMITED#NEW EQUITY SHARES WITH FACE VALUE RE. 1/- AFTER SUBDIVISION",
-   "securityKey": "hdfc-bank-limited-new-equity-shares-with-face-value-re-1-after-subdivision",
+   "security": "HDFCBANK",
+   "securityKey": "hdfc-bank",
    "isin": "INE040A01034",
    "exchange": "NSE",
    "assetClass": "Equity",
-   "description": "HDFCBANK: order 20260923N700001126 at 741.2, settlement 2026180 (Rolling T1)",
+   "description": "order 20260923N700001126 at 741.2, settlement 2026180 (Rolling T1)",
    "quantity": 56400,
    "unitPrice": 741.2,
    "brokerageRate": null,

@@ -12,7 +12,12 @@ export async function downloadWorkbook(button, label) {
   const downloadPromise = button.page().waitForEvent('download', { timeout: 180000 });
   // Observe both operations immediately. A failed click must not leave an
   // orphaned download rejection that masks its cause when cleanup closes Chrome.
-  const [download] = await Promise.all([downloadPromise, button.click()]);
+  // The click carries the SAME 3-min budget as the download, not Playwright's
+  // default 30s: a large table (the full transaction tape is many thousand rows)
+  // builds its workbook synchronously on the click thread, which can block the
+  // click's post-action wait past 30s on a slow CI runner while the download
+  // still arrives inside 3 min. The download timeout remains the real ceiling.
+  const [download] = await Promise.all([downloadPromise, button.click({ timeout: 180000 })]);
   assert.match(download.suggestedFilename(), /\.xlsx$/);
   const destination = path.join(output, `${++sequence}-${label.replace(/[^a-z0-9]+/gi,'-')}.xlsx`);
   await download.saveAs(destination);

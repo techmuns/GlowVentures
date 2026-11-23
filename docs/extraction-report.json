@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-21T10:30:16.117Z",
+  "generatedAt": "2026-11-23T13:59:25.698Z",
   "summary": {
-    "documents": 481,
-    "parsed": 471,
+    "documents": 492,
+    "parsed": 482,
     "partial": 0,
     "failed": 10,
-    "rowSumChecks": 464,
+    "rowSumChecks": 466,
     "totalMismatches": 151,
     "totalsMaterial": 1,
     "totalsExplained": 62,
-    "totalsRounding": 187,
+    "totalsRounding": 188,
     "derivedVsPrintedDeltas": 1061,
     "derivedMaterial": 8,
     "derivedExplained": 412,
@@ -23,12 +23,12 @@
     "quantityOnlyMatches": 5,
     "confirmedSeparateByFamily": 4,
     "suspectedDuplicateEarnings": 1,
-    "securitiesWithoutSymbol": 50,
+    "securitiesWithoutSymbol": 39,
     "ownerNamesUnmatched": 0,
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 471,
+    "pdfsFound": 482,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 471,
+    "parsed": 482,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -473,6 +473,26 @@
         },
         "demat-transactions": {
           "ok": 6,
+          "partial": 0,
+          "failed": 0
+        },
+        "transaction-statement-bonds": {
+          "ok": 1,
+          "partial": 0,
+          "failed": 0
+        },
+        "transaction-statement-commodity": {
+          "ok": 1,
+          "partial": 0,
+          "failed": 0
+        },
+        "transaction-statement": {
+          "ok": 4,
+          "partial": 0,
+          "failed": 0
+        },
+        "transaction-statement-mf": {
+          "ok": 4,
           "partial": 0,
           "failed": 0
         }
@@ -780,7 +800,7 @@
           "failed": 0
         },
         "holdings": {
-          "ok": 2,
+          "ok": 3,
           "partial": 0,
           "failed": 0
         }
@@ -1123,8 +1143,8 @@
     "partials": []
   },
   "consolidated": {
-    "naive": 128530786736.04,
-    "deduped": 128530786736.04,
+    "naive": 130012979505.21,
+    "deduped": 130012979505.21,
     "doubleCounted": 0
   },
   "rowSumChecks": [
@@ -8163,6 +8183,41 @@
       "cause": null,
       "accruedIncome": null,
       "outstandingDividend": null
+    },
+    {
+      "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "asOf": "2026-11-17",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 1482192769.17,
+      "printedTotal": 1482192769.17,
+      "delta": 0,
+      "rowsSummed": 2,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
+    },
+    {
+      "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "asOf": "2026-11-17",
+      "reportType": "holdings",
+      "check": "% of assets sums to 100",
+      "rowSum": 100,
+      "printedTotal": 100,
+      "delta": 0,
+      "rowsSummed": 2,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "rounding",
+      "cause": null,
+      "accruedIncome": null
     },
     {
       "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",
@@ -277461,8 +277516,22 @@
         ]
       },
       {
+        "security": "Finolex Cables Ltd",
+        "securityKey": "finolex-cables",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+        ]
+      },
+      {
         "security": "NICCO CORPORATION LIMITED EQ NEW FV RS. 2/",
         "securityKey": "nicco",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+        ]
+      },
+      {
+        "security": "Paramount Communications Ltd",
+        "securityKey": "paramount-communications",
         "docs": [
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
         ]
@@ -277482,99 +277551,8 @@
         ]
       },
       {
-        "security": "BSE LIMITED-EQ 2/",
-        "securityKey": "bse",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "DEEPAK FERTS_ CHM",
-        "securityKey": "deepak-ferts-chm",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "INSOLATION-EQ1/",
-        "securityKey": "insolation",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "KINGFA SCIENCE-EQ",
-        "securityKey": "kingfa-science",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "KRBL LTD-EQ RE.1/",
-        "securityKey": "krbl",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "MANORAMA IND-EQ2/",
-        "securityKey": "manorama-ind",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "NEULAND LABS EQUITY",
-        "securityKey": "neuland-labs",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "NUVAMA WEALTH-EQ2/",
-        "securityKey": "nuvama-wealth",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "TAAL TECH-EQ2/",
-        "securityKey": "taal-tech",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "TATVA CHINTAN-EQ",
-        "securityKey": "tatva-chintan",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "TEGA INDUSTRIES-EQ",
-        "securityKey": "tega-industries",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "VEDANTA ALUMINI - EQ",
-        "securityKey": "vedanta-alumini",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
         "security": "ZEPTO LTD-EQ5/",
         "securityKey": "zepto",
-        "docs": [
-          "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
-        ]
-      },
-      {
-        "security": "ZOTA HEALTH CARE-EQ",
-        "securityKey": "zota-health-care",
         "docs": [
           "motilal-oswal-financial-services-demat-1201090012539150-2026-10-31-holdings"
         ]

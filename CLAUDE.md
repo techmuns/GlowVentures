@@ -403,6 +403,7 @@ extraction mirrors each archive's own path under `source/`.
 | HDFC Bank (NSDL demat) | 67786137 | Bharat Jaisinghani Family Trust 3 | 2026-08-29 | — (**its private holding is counted under the review**, Stage 10dh) |
 | HDFC Bank (NSDL demat) | 67786547 | Bharat Jaisinghani Family Trust 2 | 2026-08-29 | — (**its private holding is counted under the review**, Stage 10dh) |
 | HDFC Mutual Fund | 16180583 | Bharat Jaisinghani | 2026-10-05 | ₹0 (a MEASURED zero — both schemes redeemed to nil) |
+| ICICI Bank (NSDL demat) | 36773776 | Aarti Jaisinghani | 2026-11-17 | — (**its Polycab is ring-fenced to the Polycab page; its fund units are the depository copy of a folio counted on the owner's own account**) |
 | ICICI Prudential Mutual Fund | 14320536 | Ankita Jaisinghani | 2026-10-01 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
 | Invesco Mutual Fund | 3041491081 | Bharat Jaisinghani | 2026-09-30 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
 | Invesco Mutual Fund | 3041491145 | Ajay Jaisinghani | 2026-09-30 | ₹0 (a MEASURED zero — both schemes redeemed to nil) |

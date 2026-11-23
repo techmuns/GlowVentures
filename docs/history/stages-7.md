@@ -316,3 +316,74 @@
 - **The review gaps close consistently.** BSE ("BSE Ltd."→`bse`) and Neuland ("Neuland Labs."→`neuland-labs`) slug-match their harvested demat rows and `reconcile:review` drops them automatically. Tatva did not: the review clips it to "Tatva Chintan Pharma Chem Limi" (`tatva-chintan-pharma-chem-limi`) while the demat prints "TATVA CHINTAN-EQ" (`tatva-chintan`), and the longer review name never prefixes the shorter book key. A committed `SECURITY_ALIASES` entry (`tatva-chintan-pharma-chem-limi` → `tatva-chintan`, both ISIN INE0GK401011, each read off its own document) bridges them — the designed `shared/nameMatch.mjs` mechanism — so all three leave the "records still needed" list together (`reviewGaps.ts` −3).
 - `reviewGaps.test.ts` encoded BSE as its canonical gap example and the family's verbatim words; it was **written to expect this flip** ("if a future drop brings the Motilal holding statement, BSE leaves this list … the suite then says the absence has been closed"). §5 now asserts BSE's absence is closed — not a gap, searching finds nothing, the book carries its 40,000 shares — and §6b/§6c's positive controls are re-**derived** (from `claimableGaps()`) so they cannot go stale as gaps resolve. **No check weakened**: the matcher's no-fuzzy-tier, the held-security and scheme suppression tiers and their load-bearing counters are all intact and still proven on the 30 gaps that remain.
 - `BOOK_SUMMARY` (statement basis) **unchanged at ₹1,092.52 Cr** — the harvested shares are live-only. `docs/SECURITY-IDENTIFIERS.md` reachable 226 → 240 (the 14 are the demat's abbreviated-name keys, each ISIN-matched to a symbol its full-name counterpart already uses, plus BSE/Tatva/Neuland). Green: build-symbols, build-book (byte-identical on re-run), import-corporate-actions, reconcile:review, check:reads, test:ingest (golden 162/0), coverage:source, statements:verify (0 issues), statements:verify-book, test:statements (publication 56/56), tsc, test:family, accounts-table (ties to the paisa).
+
+### Stage 10qb — Aarti's ICICI demat 36773776: her 55,500 Polycab joins the ring-fence, Sanshi deduped
+
+- Loading Aarti's ICICI NSDL demat **36773776** (17 Nov 2026 holding statement, read natively by `nsdlDemat`) adds her **55,500 POLYCAB** shares — the family's ring-fenced promoter stock gains its **third** block (`BOOK_POLYCAB` 2 → 3: Bharat 51,08,911 on HDFC 22025655, **Aarti 55,500 on ICICI 36773776**, Ajay 1,39,01,229 on ICICI 49794950). The splice is by security key (`RINGFENCED_SECURITY_KEYS`), so her Polycab lands on the Polycab page and **out of every consolidated total** automatically.
+- Her only other holding on the account, **Sanshi Fund-I units (INF1ISW22079, ~60.5 L ≈ ₹104 Cr)**, is the **depository copy of her Sanshi folio** (9039671821, already ₹106 Cr in the book) and **dedupes to zero** — `BOOK_SUMMARY` stays **₹1,092.52 Cr** to the paisa, no ₹104 Cr double-count.
+- Polycab out + Sanshi deduped leaves 36773776 with **no book position**, which `accounts-table` refuses with no routed reason. `build-book` now sets a `noPositionsReason` for any account the ring-fence and the depository dedupe empty between them (the first is this one), and `accounts-table` routes it — the row prints "— (its Polycab is ring-fenced to the Polycab page; its fund units are the depository copy of a folio counted on the owner's own account)". **96 accounts** (95 → 96), ties to the paisa.
+- **The trust's Polycab is held, not loaded.** The Bharat Jaisinghani Family Trust's HDFC demat 58094757 (14 Nov) records **21,50,100 Polycab ≈ ₹1,697 Cr** — a genuine fourth block — but its PDF is outlined-text: tesseract reads it cleanly, yet `hdfcNsdl`'s OCR path fragments the table rows and the wrapped company name ("POLYCAB" sits on the line above the ISIN), so a text-line parse would mis-key it and break the ring-fence match. A scoped reader follow-up; ring-fenced (no headline impact) until it lands.
+- Green: build-book (byte-identical on re-run), check:reads (every account at its newest date), test:ingest (golden 162/0, scanRead 32/0), accounts-table (ties to the paisa), tsc + vite build, check:pages ONLY=polycab (clean). check:columns / full check:pages run in CI (the local Playwright browser is a pinned-version mismatch).
+
+### Stage 10qc — THE MOTILAL PORTAL TRANSACTION TAPE, STORED AND READ; ITS 31 OCT HOLDINGS MARK-TO-MARKET BUILT AND REVERTED
+
+The family's `motilaldematstatement` delivery carries the Motilal portal's
+since-inception TRANSACTION export (Equity / Bonds / Mutual Funds / Commodity
+`.xlsx`). A new `providers/motilalTransactions.mjs` reads it: the Equity and Bond
+tapes date the cost (`holdingTrades`); a Mutual-Fund export keeps only the rows
+whose `Folio No` is one of the book's own demat Client IDs (the AMC-folio rows are
+funds held at the AMC, read from the AMC's own statement); Commodity is NSE gold
+futures with no ISIN and no holding. One reportType per asset class
+(`transaction-statement`, `-bonds`, `-mf`, `-commodity`) so the four files for one
+account do not collide on docKey. `lib/sheet.mjs` now reads
+`xl/worksheets/sheet.xml` (no index) — the export's own worksheet, which it had
+been reading as zero sheets. The files are stored, read into the archive (Data
+Audit + Statement Library) and traceable; `readStatus.mjs` carries their notes
+(`amc-folio-rows`, `read-in-full-off-account`, `commodity-futures-no-holding`).
+
+The delivery's 31 Oct DP Holdings statements ARE a mark-to-market valuation (every
+priced non-AIF row reconciles `value == rate × the whole balance`; the rate moves
+with the market between statements, unlike the July ones of Stage 10cz), and
+valuing 838316/320/335's listed shares from them would have lit up ~₹39 Cr that
+reads blank. It was built — and REVERTED. Loading the 31 Oct holdings SUPERSEDES
+the 31 Jul snapshot, and so DROPS the fund units that transferred off the demat to
+AMC folios between July and October (ICICI Pru INF109KC1RH9 on 838316/320) —
+records the book was carrying and the family asked not to forget
+(`check-statement-upload-e2e` guards exactly this). Those records are not worth
+losing for the valuation, so `motilalDemat` reads the demat statements as
+quantity-only again and the 31 Oct holdings PDFs are not loaded; 838316/320/335
+keep their 31 Jul snapshots, so every record stands and `BOOK_SHARE_ROLLS` stays 17
+(₹4.17 Cr realized P&L). The listed-share valuation is left for the live-quote
+overlay — which values a held share without dropping a departed one — together with
+loading the AMC accounts the funds moved to. Total ₹1,092.52 Cr.
+
+### Stage 10qd — the tape's securities join the book by exact ISIN; the publication contract goes green
+
+Stage 10qc stored and read the tape, but its securities collided with the book's
+own: the depository prints a share under several names across the family's
+statements — `HDFC Bank Ltd`, `HDFCBANK`, `HDFC BANK LIMITED-NEW EQUITY SHARES…` —
+each slugging to a different `securityKey`, so one ISIN ended up filed under several
+keys. `verify-publication` (CI's `build` gate, against `main`) refused 67 such
+SECURITY_SPLIT / SECURITY_CONFLICT / EMPTY_EXTRACTION / READ_GAP findings. The fix,
+all of it preserving the book (total unchanged at ₹1,092.52 Cr, every figure intact):
+
+- **Join by exact ISIN, not by name** (CLAUDE.md rule 1, "fix the EXTRACTOR").
+  `scripts/ingest/providers/motilalTapeKeys.mjs` maps each tape ISIN to the key the
+  verified book already carries; the reader passes it to `makeTransaction`. The join
+  is account-scoped (`BOOK_HOLDING_TRADES` is keyed `accountId|securityKey`), so a
+  demat tape row can only ever date a holding on that same demat account.
+- **`KEY_ALIASES`** (`shared/securityKey.mjs`) unifies the verbose depository and
+  short-broker spellings of HDFC Bank, IFB, KRBL, MPS, Finolex and Paramount to one
+  clean key — exact ISIN matches, the same mechanism the Bandhan/Kotak folios use.
+- **`isinSuccessors`** records the DSP Gold (INF740KA1SW3→ZP2) and DSP Silver
+  (INF740KA1RE3→ZQ0) ETF ISIN revisions: the July holdings snapshot prints the old
+  ISIN, the November tape reprints the whole history under the new one; one ETF, not two.
+- **`isinValid`** (lib/isin.mjs, check-digit) replaces the reader's `IN[EF]` regex, so
+  the `IN9…` partly-paid Bharti Airtel rows the reader was silently dropping are now read.
+- **Measured zero, not absent:** a Mutual-Fund / Commodity export holding no row on
+  this demat (all AMC-folio, or gold futures) carries `totals.marketValue: 0`, and
+  `rows-skipped` (a Total row / zero-value corporate-action line) is a statement NOTE,
+  not a read gap. EMPTY_EXTRACTION and READ_GAP clear without hiding anything.
+
+`statements:verify` is 0 findings; `check:reads`, `test:ingest` (golden 162), `test:family`,
+`check:financial-integrity` and the byte-identical rebuild all pass.
