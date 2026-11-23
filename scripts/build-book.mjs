@@ -5672,38 +5672,18 @@ function build(archived, archiveCount = archived.length, references = {}) {
   // transfer of custody, not a sale.
   const motilal = new Map(accounts.filter((a) => a.provider === MOTILAL_DEMAT).map((a) => [a.accountId, a]));
   const mopwm = references.mopwm ?? loadMopwmTransactions(ROOT);
-  // THE ROLL ROLLS EACH DEMAT'S 31 JUL SNAPSHOT FORWARD by MOPWM's 23 Oct trades
-  // — the realized P&L of what the account sold between the two. It reads that
-  // snapshot from the ARCHIVE, so that a newer, VALUED 31 Oct statement advancing
-  // the account (Stage 10qc, 838316/320/335) does not erase it: the 31 Oct
-  // statement is the account's CURRENT holdings; the roll is the gain on what it
-  // no longer holds (₹6.74 Cr across the sold lines). Snapshots after the report
-  // carry no trades to roll and are left out; an account kept on its own tape
-  // (539150) still rolls off `shareMovements`, so it is left out here too.
-  const dematSnap = new Map();   // accountId -> earliest pre-report holdings snapshot { asOf, holdings }
-  const acctIdByNo = new Map([...motilal.values()].map((a) => [String(a.accountNo), a.accountId]));
-  for (const d of archived) {
-    if (d.provider !== MOTILAL_DEMAT || d.reportType !== "holdings" || !(d.holdings ?? []).length) continue;
-    const accountId = acctIdByNo.get(String(d.accountNo));   // archived docs carry accountNo, not the id slug
-    if (!accountId || motilal.get(accountId)?.transactionsOnly || (mopwm.asOf && d.asOf > mopwm.asOf)) continue;
-    const cur = dematSnap.get(accountId);
-    if (!cur || d.asOf < cur.asOf) dematSnap.set(accountId, { asOf: d.asOf, holdings: d.holdings });
-  }
-  const rollAccounts = accounts.map((a) => (a.provider === MOTILAL_DEMAT && dematSnap.has(a.accountId))
-    ? { ...a, asOf: dematSnap.get(a.accountId).asOf } : a);
-  const dematRecords = (prefix) => [...dematSnap].flatMap(([accountId, s]) => (s.holdings ?? [])
-    .filter((h) => h.isin?.startsWith(prefix) && isNum(h.quantity))
-    .map((h) => ({ accountId, isin: h.isin, quantity: h.quantity, asOf: s.asOf })));
-  const equityRolls = rollMopwmShareTrades(mopwm, { accounts: rollAccounts, records: [
-    ...dematRecords("INE"),
+  const equityRolls = rollMopwmShareTrades(mopwm, { accounts, records: [
+    ...unvaluedHoldings.filter((u) => motilal.has(u.accountId) && u.isin?.startsWith("INE") && isNum(u.quantity))
+      .map((u) => ({ accountId: u.accountId, isin: u.isin, quantity: u.quantity, asOf: u.asOf })),
     ...Object.values(shareMovements).filter((w) => motilal.get(w.accountId)?.transactionsOnly && !w.reason && w.isin?.startsWith("INE") && isNum(w.closing))
       .map((w) => ({ accountId: w.accountId, isin: w.isin, quantity: w.closing, asOf: w.periodTo })),
   ] });
   const accountOf = new Map(accounts.map((a) => [a.accountId, a]));
   const schemeNames = Object.fromEntries(Object.values(JSON.parse(fs.readFileSync(path.join(ROOT, "src/data/schemeNames.json"), "utf8")))
     .filter((v) => v.isin && v.amfiName).map((v) => [v.isin, v.amfiName]));
-  const fundTrades = rollMopwmFundTrades(mopwm, { accounts: rollAccounts, names: schemeNames,
-    records: dematRecords("INF"),
+  const fundTrades = rollMopwmFundTrades(mopwm, { accounts, names: schemeNames,
+    records: unvaluedHoldings.filter((u) => motilal.has(u.accountId) && u.isin?.startsWith("INF") && isNum(u.quantity))
+      .map((u) => ({ accountId: u.accountId, isin: u.isin, quantity: u.quantity, asOf: u.asOf })),
     statements: [...positions, ...unvaluedHoldings].filter((p) => isNum(p.quantity) && accountOf.get(p.accountId)?.asOf)
       .map((p) => ({ ownerId: accountOf.get(p.accountId).ownerId, accountNo: accountOf.get(p.accountId).accountNo,
         quantity: p.quantity, asOf: accountOf.get(p.accountId).asOf })) });

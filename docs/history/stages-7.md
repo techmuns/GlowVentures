@@ -325,39 +325,34 @@
 - **The trust's Polycab is held, not loaded.** The Bharat Jaisinghani Family Trust's HDFC demat 58094757 (14 Nov) records **21,50,100 Polycab ≈ ₹1,697 Cr** — a genuine fourth block — but its PDF is outlined-text: tesseract reads it cleanly, yet `hdfcNsdl`'s OCR path fragments the table rows and the wrapped company name ("POLYCAB" sits on the line above the ISIN), so a text-line parse would mis-key it and break the ring-fence match. A scoped reader follow-up; ring-fenced (no headline impact) until it lands.
 - Green: build-book (byte-identical on re-run), check:reads (every account at its newest date), test:ingest (golden 162/0, scanRead 32/0), accounts-table (ties to the paisa), tsc + vite build, check:pages ONLY=polycab (clean). check:columns / full check:pages run in CI (the local Playwright browser is a pinned-version mismatch).
 
-### Stage 10qc — THE MOTILAL CDSL 31 OCT STATEMENTS ARE A MARK-TO-MARKET VALUATION, AND THEIR OWN TRANSACTION TAPE DATES THE COST
+### Stage 10qc — THE MOTILAL PORTAL TRANSACTION TAPE, STORED AND READ; ITS 31 OCT HOLDINGS MARK-TO-MARKET BUILT AND REVERTED
 
-The 31 Oct "DP Holdings" statements (`source/november-2026-f` / `-l`) are NOT the
-quantity-only July statements Stage 10cz read. The statement proves it on its own
-face: every priced non-AIF row prints `value == rate × the WHOLE balance` — 72 of
-72 across the four accounts reconcile, 0 fail, where each July statement fails at
-least one (22 on Ankita's) — and the rate MOVES with the market for a holding that
-did not trade between the two dates (City Union 216.15 → 214.75, Zaggle 420.35 →
-154.20, Clean Max 0 → 1,242.45), which a frozen last-movement price cannot do. So
-`motilalDemat.readHoldings` reads a statement where that test passes as a real mark
-(`holdings-valued-at-statement-mark`) and carries 838316/320/335's listed shares at
-the statement's close: **+₹39.26 Cr that was blank** (every one `sym=—`, so the live
-feed could not price it either). AIF rows stay at face value (deferred to the fund),
-rate-0 rows stay unpriced, and 539150 is exempt (`TAPE_ONLY_ACCOUNTS`) — its funds
-moved to AMC folios on 1 Oct, so it keeps its tape (`familyDematShares`).
+The family's `motilaldematstatement` delivery carries the Motilal portal's
+since-inception TRANSACTION export (Equity / Bonds / Mutual Funds / Commodity
+`.xlsx`). A new `providers/motilalTransactions.mjs` reads it: the Equity and Bond
+tapes date the cost (`holdingTrades`); a Mutual-Fund export keeps only the rows
+whose `Folio No` is one of the book's own demat Client IDs (the AMC-folio rows are
+funds held at the AMC, read from the AMC's own statement); Commodity is NSE gold
+futures with no ISIN and no holding. One reportType per asset class
+(`transaction-statement`, `-bonds`, `-mf`, `-commodity`) so the four files for one
+account do not collide on docKey. `lib/sheet.mjs` now reads
+`xl/worksheets/sheet.xml` (no index) — the export's own worksheet, which it had
+been reading as zero sheets. The files are stored, read into the archive (Data
+Audit + Statement Library) and traceable; `readStatus.mjs` carries their notes
+(`amc-folio-rows`, `read-in-full-off-account`, `commodity-futures-no-holding`).
 
-The Motilal portal's since-inception TRANSACTION export (Equity / Bonds / Mutual
-Funds / Commodity `.xlsx`) is read by a new `providers/motilalTransactions.mjs`:
-the Equity and Bond tapes date the cost (**13 holdings, ₹30.30 Cr**, FIFO via
-`holdingTrades`); a Mutual-Fund export keeps only the rows whose `Folio No` is one
-of the book's own demat Client IDs (the AMC-folio rows are funds held at the AMC,
-read from the AMC's own statement); Commodity is NSE gold futures with no ISIN and
-no holding. One reportType per asset class (`transaction-statement`,
-`-bonds`, `-mf`, `-commodity`) so the four files for one account do not collide on
-docKey. `lib/sheet.mjs` now accepts `xl/worksheets/sheet.xml` (no index) — the
-export's own worksheet, which it had been reading as zero sheets.
-
-The MOPWM rolls are PRESERVED through the supersession: `rollMopwmShareTrades` reads
-each demat's ARCHIVED 31 Jul snapshot (`dematSnap`), so valuing the 31 Oct statement
-does not erase the ₹6.74 Cr of realized P&L the rolls carry on what those accounts
-sold between July and October — `BOOK_SHARE_ROLLS` stays 17. Dedup holds: NSE,
-Everest Fleet and the private AIF lines defer to the review (`SUPERSEDED` now removes
-a row whether it is valued or unvalued), Clean Max is two separate holdings
-(Stage 10ky), Polycab is fenced. Green: check:reads (0 partial), test:ingest
-(golden 162/0), test:family, accounts-table (ties, delta 0), reconcile:review
-(0 unvalued direct equity), tsc + vite build. Total ₹1,131.78 Cr.
+The delivery's 31 Oct DP Holdings statements ARE a mark-to-market valuation (every
+priced non-AIF row reconciles `value == rate × the whole balance`; the rate moves
+with the market between statements, unlike the July ones of Stage 10cz), and
+valuing 838316/320/335's listed shares from them would have lit up ~₹39 Cr that
+reads blank. It was built — and REVERTED. Loading the 31 Oct holdings SUPERSEDES
+the 31 Jul snapshot, and so DROPS the fund units that transferred off the demat to
+AMC folios between July and October (ICICI Pru INF109KC1RH9 on 838316/320) —
+records the book was carrying and the family asked not to forget
+(`check-statement-upload-e2e` guards exactly this). Those records are not worth
+losing for the valuation, so `motilalDemat` reads the demat statements as
+quantity-only again and the 31 Oct holdings PDFs are not loaded; 838316/320/335
+keep their 31 Jul snapshots, so every record stands and `BOOK_SHARE_ROLLS` stays 17
+(₹4.17 Cr realized P&L). The listed-share valuation is left for the live-quote
+overlay — which values a held share without dropping a departed one — together with
+loading the AMC accounts the funds moved to. Total ₹1,092.52 Cr.

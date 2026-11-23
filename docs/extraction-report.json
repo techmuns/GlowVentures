@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-23T11:43:04.871Z",
+  "generatedAt": "2026-11-23T12:32:45.830Z",
   "summary": {
-    "documents": 496,
-    "parsed": 486,
+    "documents": 492,
+    "parsed": 482,
     "partial": 0,
     "failed": 10,
-    "rowSumChecks": 472,
+    "rowSumChecks": 466,
     "totalMismatches": 151,
     "totalsMaterial": 1,
     "totalsExplained": 62,
-    "totalsRounding": 191,
+    "totalsRounding": 188,
     "derivedVsPrintedDeltas": 1061,
     "derivedMaterial": 8,
     "derivedExplained": 412,
@@ -28,7 +28,7 @@
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 486,
+    "pdfsFound": 482,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 486,
+    "parsed": 482,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -467,7 +467,7 @@
       },
       "Motilal Oswal Financial Services (demat)": {
         "holdings": {
-          "ok": 11,
+          "ok": 7,
           "partial": 0,
           "failed": 0
         },
@@ -1143,8 +1143,8 @@
     "partials": []
   },
   "consolidated": {
-    "naive": 130539206057.95,
-    "deduped": 130539206057.95,
+    "naive": 130012979505.21,
+    "deduped": 130012979505.21,
     "doubleCounted": 0
   },
   "rowSumChecks": [
@@ -8207,111 +8207,6 @@
       "provider": "ICICI Bank (NSDL demat)",
       "accountNo": "36773776",
       "asOf": "2026-11-17",
-      "reportType": "holdings",
-      "check": "% of assets sums to 100",
-      "rowSum": 100,
-      "printedTotal": 100,
-      "delta": 0,
-      "rowsSummed": 2,
-      "rowsMissingField": 0,
-      "matches": true,
-      "severity": "rounding",
-      "cause": null,
-      "accruedIncome": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838320",
-      "asOf": "2026-10-31",
-      "reportType": "holdings",
-      "check": "total market value (incl. cash)",
-      "rowSum": 82662320.12,
-      "printedTotal": 82662320.12,
-      "delta": 0,
-      "rowsSummed": 5,
-      "rowsMissingField": 0,
-      "matches": true,
-      "severity": "ok",
-      "cause": null,
-      "accruedIncome": null,
-      "outstandingDividend": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838320-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838320",
-      "asOf": "2026-10-31",
-      "reportType": "holdings",
-      "check": "% of assets sums to 100",
-      "rowSum": 100,
-      "printedTotal": 100,
-      "delta": 0,
-      "rowsSummed": 5,
-      "rowsMissingField": 0,
-      "matches": true,
-      "severity": "rounding",
-      "cause": null,
-      "accruedIncome": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838316",
-      "asOf": "2026-10-31",
-      "reportType": "holdings",
-      "check": "total market value (incl. cash)",
-      "rowSum": 340048846.07,
-      "printedTotal": 340048846.07000005,
-      "delta": 0,
-      "rowsSummed": 15,
-      "rowsMissingField": 13,
-      "matches": true,
-      "severity": "ok",
-      "cause": null,
-      "accruedIncome": null,
-      "outstandingDividend": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838316",
-      "asOf": "2026-10-31",
-      "reportType": "holdings",
-      "check": "% of assets sums to 100",
-      "rowSum": 99.99,
-      "printedTotal": 100,
-      "delta": -0.01,
-      "rowsSummed": 15,
-      "rowsMissingField": 13,
-      "matches": true,
-      "severity": "rounding",
-      "cause": null,
-      "accruedIncome": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838335",
-      "asOf": "2026-10-31",
-      "reportType": "holdings",
-      "check": "total market value (incl. cash)",
-      "rowSum": 103515386.55,
-      "printedTotal": 103515386.55,
-      "delta": 0,
-      "rowsSummed": 2,
-      "rowsMissingField": 0,
-      "matches": true,
-      "severity": "ok",
-      "cause": null,
-      "accruedIncome": null,
-      "outstandingDividend": null
-    },
-    {
-      "docKey": "motilal-oswal-financial-services-demat-1201090012838335-2026-10-31-holdings",
-      "provider": "Motilal Oswal Financial Services (demat)",
-      "accountNo": "1201090012838335",
-      "asOf": "2026-10-31",
       "reportType": "holdings",
       "check": "% of assets sums to 100",
       "rowSum": 100,
@@ -277328,32 +277223,28 @@
         "security": "CHEELIZZA IND-EQ1/",
         "securityKey": "cheelizza-ind",
         "docs": [
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings"
+          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
         ]
       },
       {
         "security": "EFPL PREF 18042043",
         "securityKey": "efpl-pref-18042043",
         "docs": [
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings"
+          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
         ]
       },
       {
         "security": "EVEREST FLEET-EQ1/",
         "securityKey": "everest-fleet",
         "docs": [
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings"
+          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
         ]
       },
       {
         "security": "NATIONAL STOCK EX-EQ",
         "securityKey": "national-stock-ex",
         "docs": [
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings",
-          "motilal-oswal-financial-services-demat-1201090012838316-2026-10-31-holdings"
+          "motilal-oswal-financial-services-demat-1201090012838316-2026-07-31-holdings"
         ]
       },
       {
