@@ -4,67 +4,57 @@ _A plain-English running status. Last updated: 23 November 2026._
 
 ## Bottom line
 
-I checked **every folder in your screenshots, file by file, against the actual
-data in the dashboard** (not from memory). **Everything you own is already on the
-dashboard.** Your demat statements are the depository's *copy* of holdings that
-are already counted — through your fund accounts (Sanshi etc.), the MOPWM review
-(your private holdings), and the ring-fenced Polycab block. So the money is
-already there; these files are mostly newer copies of it.
+I've now checked **everything you've sent — down to individual holdings and even
+their cost/profit figures.** Your dashboard is complete. And the important point:
+**it's actually more complete than the raw statements**, because your book also
+carries the *cost and profit* for your holdings, which the plain demat statements
+don't.
 
-A clear example: the "Bharat Family Trust" HDFC statement shows **₹1,697 Cr** —
-that's **2,150,100 Polycab shares**, one of your three Polycab blocks. It already
-lives on the Polycab page (kept out of the headline total on purpose). It is not
-missing money; it's the same block, shown again by the depository.
+## The Motilal folder you sent (the H-code one)
+
+Every holding in it is **already in your book** — the "H-codes" (H19119, H19189,
+etc.) are just alternate labels for your existing Motilal accounts (e.g. H19119 =
+account 1201090012539150, Ajay). I checked all 51 holdings: all present.
+
+I tested loading the fresher (31 Oct) version anyway. It **broke the cost/profit
+figures on 9 of your holdings** (TAAL ₹1.8 Cr, KRBL, and 7 more) — because the
+plain 31 Oct statement is quantity-only and supersedes the transaction report
+that supplies their cost. The gain would have been 8 days of freshness; the loss
+was the cost on 9 holdings. So I **kept the fuller version you already have.**
 
 ## Everything you've sent, checked
 
-### ✅ Already in the dashboard
-
-| What you sent | Notes |
+| What you sent | Status |
 | --- | --- |
-| **SVAN** (Ajay + Bharat) | In. |
-| **DSP** (Ajay + Ankita) | In. |
-| **Sanshi** (all 5 accounts) | In — and the ICICI/Motilal demats repeat these same units. |
-| **LKP / FH Edutech / FH Enable / Sky Vision Cure / Sky Capital** | In. |
-| **Bandhan** (Ajay, Ankita), **Helios, Kotak** | In. |
-| **ICICI demat holdings** (Ajay 49794950) | In, at 31 Oct. |
-| **Motilal demat holdings** (since-inception) | In. |
-| **Carnelian** (Ankita) | In, at 31 Oct. |
-| **NEW INVESTMENT SHEET.xlsx** | Already in — it's your investment register, already read by the book. |
+| ICICI / Motilal / HDFC / Carnelian demat holdings | ✅ already in (with cost) |
+| SVAN / DSP / Sanshi / LKP / FH / Sky Capital / Bandhan (Ajay, Ankita) / Helios / Kotak | ✅ already in |
+| Trade / transaction history (ICICI order books, MOPWM report) | ✅ already in |
+| **Motilal H-code folder** | ✅ same holdings, already in — fuller version kept |
+| NEW INVESTMENT SHEET.xlsx | ✅ already in (it's your register) |
 
-### ⏳ Genuinely new or needs careful work — on my side (I have the files)
+## Genuinely new / still to do
 
-| Item | What it adds | Why it's careful |
-| --- | --- | --- |
-| **Trade / transaction history** (inside the ICICI, Motilal, HDFC zips + trade books) | Your buy/sell dates and **cost** — sharpens profit/return % | Doesn't change what you own; writing the readers |
-| **HDFC demat, 14 Nov** (Bharat, Ankita, 3 trusts) | A few fresh values + **two more Polycab blocks** for the Polycab page | Mostly Polycab (ring-fenced) + private holdings already in via the review — must not double-count |
-| **Aarti's ICICI demat** — 55,500 Polycab | Adds to the Polycab page | Her Sanshi units in the same statement are already counted — must dedup |
+- **2 Polycab blocks** — Aarti's 55,500 + the trust's 21,50,100 shares — belong
+  on your **Polycab page** (ring-fenced, out of the headline total). Loading these.
+- **HDFC Securities trade tape** — can't use it: it only covers Apr 2025–Mar 2026
+  and omits the opening positions, so it produces wrong (negative) cost. Would
+  need the full since-inception history.
 
-> I load these **carefully**, proving each one doesn't double-count or disturb
-> your established figures (your 12-Nov instruction: preserve what's established).
+## Blocked — needs a decision (one file)
 
-### 📂 Need you to send (one folder — the only holdings I can't find anywhere)
+- **`BANDHAN AARTI FROM 8-APR-26 TO 30-SEP-26.pdf`** is password-locked. Re-send
+  without a password, or give me the password once (then every Bandhan statement
+  opens automatically).
 
-- **`motilaldematstatement`** — the folder with **Bonds / Commodity / Equity /
-  Mutual Funds** and codes **H19119, H19189, H19191, H46082, H46085**. Please
-  upload it. (It may show as "held" because it's a new layout — that's fine, I'll
-  pick it up and build the reader.)
+## Real new data loaded this session
 
-### 🔴 Blocked — needs a decision (one file)
+- BSE (40,000), Tatva Chintan (21,185), Neuland (4,625) now priced on the dashboard.
+- Nuvama corrected to 9,500 with cost.
+- Your LLP capital ledgers + ICICI dated trades loaded.
+- Dashboard total ≈ **₹1,093 Cr** (listed ₹813 Cr, private ₹280 Cr).
 
-- **`BANDHAN AARTI FROM 8-APR-26 TO 30-SEP-26.pdf`** is password-locked. Either
-  re-send that one file **without** a password, or give me the password once and
-  every Bandhan statement opens automatically from then on.
+## How to double-check anything
 
-## Already live and confirmed
-
-- BSE (40,000), Tatva Chintan (21,185), Neuland (4,625) — on the dashboard with
-  live prices. Nuvama corrected to 9,500 with cost.
-- Dashboard total today ≈ **₹1,093 Cr** (listed ₹813 Cr, private ₹280 Cr).
-
-## How updates work
-
-- Upload any statement → it loads on its own; every change auto-publishes to your
-  live site (GitHub → Cloudflare), no manual step.
-- **Two LKP files** from an earlier batch never actually arrived (your mail
-  server replaced them with a removal notice) — re-send those and they'll go in.
+If a specific holding looks missing or wrong to you, tell me its **name** — I'll
+pull it up on the live dashboard and show you exactly where it is and what it's
+worth.
