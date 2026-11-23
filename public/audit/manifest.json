@@ -15303,6 +15303,36 @@
   ]
  },
  {
+  "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "36773776",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-11-17",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-k/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+  "label": "ICICI Bank (NSDL demat) · 36773776 · holdings",
+  "fy": "2026-11-17",
+  "source": "source/november-2026-k/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",
   "provider": "Helios Mutual Fund",
   "accountNo": "10355977",

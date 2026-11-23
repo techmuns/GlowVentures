@@ -14,10 +14,10 @@ import type {
 } from "@/lib/types";
 
 /** Newest report date across all accounts. Individual accounts can be older. */
-export const BOOK_AS_OF = "2026-11-04";
+export const BOOK_AS_OF = "2026-11-17";
 
 export const BOOK_SUMMARY: BookSummary = {
-  "asOf": "2026-11-04",
+  "asOf": "2026-11-17",
   "listedValue": 8125910119.53,
   "privateValue": 2799276758.81,
   "unplacedValue": 0,
@@ -25,7 +25,7 @@ export const BOOK_SUMMARY: BookSummary = {
   "positionsCount": 507,
   "entitiesCount": 11,
   "startupsCount": 0,
-  "accountsCount": 95
+  "accountsCount": 96
 };
 
 /** Account registry — one row per (provider, account no). Positions join on accountId. */
@@ -988,6 +988,35 @@ export const BOOK_ACCOUNTS: Account[] = [
     "demat": {
       "printed": null,
       "reason": "none of the 3 statements read for Helios Mutual Fund 10355977 prints a DP ID and Client ID"
+    }
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "provider": "ICICI Bank (NSDL demat)",
+    "accountNo": "36773776",
+    "ownerId": "aarti-jaisinghani",
+    "owner": "Aarti Jaisinghani",
+    "strategy": null,
+    "engagement": "Direct",
+    "providerEngagement": "NSDL depository account at IN302679 — Non House Beneficiary, Resident Ordinary",
+    "members": [],
+    "asOf": "2026-11-17",
+    "inceptionDate": null,
+    "capitalRecordTo": null,
+    "custodian": "ICICI Bank (NSDL demat)",
+    "noPositionsReason": "this account's holdings are the family's ring-fenced POLYCAB promoter block — carried in BOOK_POLYCAB and shown only on the Polycab page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here",
+    "demat": {
+      "printed": {
+        "depository": "NSDL",
+        "dpId": "IN302679",
+        "clientId": "36773776",
+        "participant": "ICICI Bank",
+        "accountId": "icici-bank-nsdl-demat-36773776",
+        "asOf": "2026-11-17",
+        "documents": [
+          "icici-bank-nsdl-demat-36773776-2026-11-17-holdings"
+        ]
+      }
     }
   },
   {
@@ -50200,6 +50229,39 @@ export const BOOK_POLYCAB: PolycabHolding[] = [
   },
   {
     "statementRecord": {
+      "document": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "polycab-india",
+    "security": "POLYCAB INDIA LIMITED - EQ",
+    "symbol": "POLYCAB",
+    "isin": "INE455K01017",
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 55500,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 441530250,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "priceAsOf": "2026-11-16",
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null
+  },
+  {
+    "statementRecord": {
       "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
       "pointer": "/holdings/27"
     },
@@ -52115,6 +52177,13 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "accountNo": "10063876",
       "date": "2026-11-03",
       "bookValue": 37660829.96
+    },
+    {
+      "accountId": "icici-bank-nsdl-demat-36773776",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "date": "2026-11-17",
+      "bookValue": 0
     },
     {
       "accountId": "icici-bank-nsdl-demat-49794950",
@@ -59552,6 +59621,20 @@ export const BOOK_CAPITAL_GAINS: EntityCG[] = [
     "absent": "no capital gain statement issued for this account in this drop"
   },
   {
+    "entity": "Aarti Jaisinghani · ICICI 36773776",
+    "accountId": "icici-bank-nsdl-demat-36773776",
+    "ownerId": "aarti-jaisinghani",
+    "realisedST": null,
+    "realisedLT": null,
+    "unrealisedST": null,
+    "unrealisedLT": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "lots": 0,
+    "source": null,
+    "absent": "no capital gain statement issued for this account in this drop"
+  },
+  {
     "entity": "Ajay Jaisinghani · ICICI 49794950",
     "accountId": "icici-bank-nsdl-demat-49794950",
     "ownerId": "ajay-jaisinghani",
@@ -62730,6 +62813,11 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
       "capitalRecordTo": "2026-11-02"
     },
     "gap": null
+  },
+  "icici-bank-nsdl-demat-36773776": {
+    "latestValuationDate": "2026-11-16",
+    "record": null,
+    "gap": "No complete valued portfolio for a return"
   },
   "icici-bank-nsdl-demat-49794950": {
     "latestValuationDate": "2026-10-31",
@@ -96566,6 +96654,11 @@ export const BOOK_STATEMENT_UNIT_NAVS: Record<string, StatementUnitNavs> = {
         "date": "2026-10-30",
         "nav": 172.126,
         "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+      },
+      {
+        "date": "2026-11-16",
+        "nav": 172.126,
+        "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings"
       }
     ]
   }

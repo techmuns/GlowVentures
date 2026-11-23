@@ -125,6 +125,11 @@ const emptyCell = (reason) => {
   }
   if (/only price is the FACE VALUE/.test(reason))
     return { cell: "— (**quantity only** — the rate printed is face value)" };
+  // The ring-fence (Polycab) and the depository dedupe between them leave the
+  // account with nothing to value here; its value lives on the Polycab page and
+  // on the owner's own fund folio.
+  if (/ring-fenced POLYCAB promoter block/.test(reason))
+    return { cell: "— (**its Polycab is ring-fenced to the Polycab page; its fund units are the depository copy of a folio counted on the owner's own account**)" };
   return { cell: "—", unmatched: true };
 };
 
