@@ -3,9 +3,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
 import assert from 'node:assert/strict';
+import { readViewJson } from './lib/viewJson.mjs';
 const manifest = JSON.parse(fs.readFileSync('src/data/readModels.json', 'utf8'));
 const root = `public/views/${manifest.revision}`;
-const read = file => JSON.parse(fs.readFileSync(path.join(root, file), 'utf8'));
+// A view over the size cap is stored gzip-compressed at its .json path
+// (scripts/build-read-models.mjs); readViewJson decompresses on the magic bytes.
+const read = file => readViewJson(path.join(root, file));
 const f = read('financial/integrity.json'), book = read('canonical/book.json'), publication = read('publication.json');
 assert.equal(f.readerRevision, publication.readerRevision);
 assert.equal(f.bookRevision, publication.bookRevision);

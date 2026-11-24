@@ -6,6 +6,7 @@ import http from 'node:http';
 import assert from 'node:assert/strict';
 import { once } from 'node:events';
 import { execFileSync } from 'node:child_process';
+import { readViewJson } from '../lib/viewJson.mjs';
 import { performance } from 'node:perf_hooks';
 import { chromium } from 'playwright-core';
 import { inboxService, localGit, writeControl, readControl } from './statement-e2e-git.mjs';
@@ -32,7 +33,7 @@ const remote = path.join(output, 'local-remote.git');
 assert.ok(!fs.existsSync(remote), 'Preserve prior evidence; use another scratch output for a new rehearsal');
 execFileSync('git', ['init', '--bare', remote], { stdio: 'ignore' });
 const control = path.join(output, 'control.json'); writeControl(control, { dispatches: 0 });
-const read = file => JSON.parse(fs.readFileSync(file));
+const read = file => readViewJson(file);
 const key = 'bandhan-mutual-fund-8652064-2026-10-26-holdings';
 // The drop must bring a genuinely new account, so the rehearsal's archive leaves out
 // the folio's other statements (its 14 Oct statement arrived in Stage 10kl). Every
