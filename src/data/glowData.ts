@@ -907,7 +907,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "noPositionsReason": null,
     "demat": {
       "printed": null,
-      "reason": "none of the 2 statements read for HDFC Securities 3110320 prints a DP ID and Client ID"
+      "reason": "none of the 4 statements read for HDFC Securities 3110320 prints a DP ID and Client ID"
     }
   },
   {
@@ -17172,6 +17172,15 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
+    "tradeRecord": {
+      "from": "2024-04-01",
+      "to": "2026-10-31",
+      "buys": 190,
+      "sells": 0,
+      "unaccounted": null,
+      "held": null,
+      "reason": "the transaction statements end on 2026-10-31, before this holding's own statement of 2026-11-02, so the trades between the two are not in this drop"
+    },
     "reviewPurchases": {
       "first": "2024-11-22",
       "last": "2024-11-22",
@@ -17273,9 +17282,9 @@ export const BOOK_POSITIONS: Position[] = [
     "daysToLT": null,
     "heldSince": null,
     "tradeRecord": {
-      "from": "2026-04-01",
+      "from": "2024-04-01",
       "to": "2026-10-31",
-      "buys": 0,
+      "buys": 12,
       "sells": 109,
       "unaccounted": null,
       "held": null,
@@ -17939,6 +17948,15 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
+    "tradeRecord": {
+      "from": "2024-04-01",
+      "to": "2026-10-31",
+      "buys": 48,
+      "sells": 0,
+      "unaccounted": null,
+      "held": null,
+      "reason": "the transaction statements end on 2026-10-31, before this holding's own statement of 2026-11-02, so the trades between the two are not in this drop"
+    },
     "reviewPurchases": {
       "reason": "the trade statements end on 2026-10-31, before the holding's 2026-11-02; 4000 of its units are short-term on the broker's own record, so a purchase between the two cannot be ruled out"
     },
@@ -18135,9 +18153,9 @@ export const BOOK_POSITIONS: Position[] = [
     "daysToLT": null,
     "heldSince": null,
     "tradeRecord": {
-      "from": "2026-04-01",
+      "from": "2024-04-01",
       "to": "2026-10-31",
-      "buys": 0,
+      "buys": 612,
       "sells": 330,
       "unaccounted": null,
       "held": null,
@@ -80377,7 +80395,1423 @@ export const BOOK_HOLDING_TRADES: Record<string, HoldingTrade[]> = {
       "amount": 347123.26
     }
   ],
+  "hdfc-securities-3110320|kingfa-science-and-technology-india": [
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2880,
+      "amount": 5768.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2880,
+      "amount": 5768.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2880,
+      "amount": 5768.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2880,
+      "amount": 5768.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2880,
+      "amount": 5768.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2880,
+      "amount": 8652.23
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2880,
+      "amount": 8652.23
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2880,
+      "amount": 8652.23
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 2880,
+      "amount": 14420.35
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 2880,
+      "amount": 14420.35
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2880,
+      "amount": 11536.28
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2880,
+      "amount": 11536.28
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2880,
+      "amount": 2884.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 6,
+      "price": 2890,
+      "amount": 17364.45
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 75,
+      "price": 2890,
+      "amount": 217055.68
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 14,
+      "price": 2880,
+      "amount": 40377
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 6,
+      "price": 2880,
+      "amount": 17304.43
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2863.1,
+      "amount": 28671.65
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2864.55,
+      "amount": 5737.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2865,
+      "amount": 5738.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2865,
+      "amount": 5738.14
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 30,
+      "price": 2865,
+      "amount": 86071.97
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 34,
+      "price": 2865,
+      "amount": 97548.21
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2865,
+      "amount": 11476.26
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 8,
+      "price": 2865,
+      "amount": 22952.5
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 8,
+      "price": 2878.15,
+      "amount": 23057.75
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2878.15,
+      "amount": 2882.22
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2878.15,
+      "amount": 2882.22
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2878.15,
+      "amount": 2882.22
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2878.2,
+      "amount": 5764.54
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 52,
+      "price": 2878.2,
+      "amount": 149878.05
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 8,
+      "price": 2880,
+      "amount": 23072.56
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2855.4,
+      "amount": 28594.6
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2860.95,
+      "amount": 5730.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2860.95,
+      "amount": 5730.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2860.95,
+      "amount": 5730.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2860.95,
+      "amount": 5730.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2860.95,
+      "amount": 5730.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2860.95,
+      "amount": 2865.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2860.95,
+      "amount": 2865.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2860.95,
+      "amount": 2865.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2860.95,
+      "amount": 2865.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2860.95,
+      "amount": 2865.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 7,
+      "price": 2860.95,
+      "amount": 20055.07
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2861,
+      "amount": 28650.62
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2862.6,
+      "amount": 5733.34
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2863.05,
+      "amount": 11468.46
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 6,
+      "price": 2850.9,
+      "amount": 17129.77
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 6,
+      "price": 2850.9,
+      "amount": 17129.77
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2850.9,
+      "amount": 8564.86
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2850.9,
+      "amount": 8564.86
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2850.9,
+      "amount": 8564.86
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2850.9,
+      "amount": 48534.29
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 11,
+      "price": 2850.9,
+      "amount": 31404.53
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 11,
+      "price": 2850.9,
+      "amount": 31404.53
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 11,
+      "price": 2850.9,
+      "amount": 31404.53
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 35,
+      "price": 2850.9,
+      "amount": 99923.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 41,
+      "price": 2850.9,
+      "amount": 117053.32
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 8,
+      "price": 2850.9,
+      "amount": 22839.66
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2850.9,
+      "amount": 5709.93
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2850.9,
+      "amount": 5709.93
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2850.9,
+      "amount": 5709.93
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2855.35,
+      "amount": 2859.41
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2850.9,
+      "amount": 45679.34
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2850.9,
+      "amount": 45679.34
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2850.9,
+      "amount": 45679.34
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850.9,
+      "amount": 28549.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850.9,
+      "amount": 28549.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850.9,
+      "amount": 28549.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850.9,
+      "amount": 28549.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 15,
+      "price": 2850.9,
+      "amount": 42824.37
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 15,
+      "price": 2850.9,
+      "amount": 42824.37
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 13,
+      "price": 2850.9,
+      "amount": 37114.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 13,
+      "price": 2850.9,
+      "amount": 37114.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 13,
+      "price": 2850.9,
+      "amount": 37114.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 13,
+      "price": 2850.9,
+      "amount": 37114.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 13,
+      "price": 2850.9,
+      "amount": 37114.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 2850.9,
+      "amount": 14274.8
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 14,
+      "price": 2850.9,
+      "amount": 39969.43
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 9,
+      "price": 2850.9,
+      "amount": 25694.63
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2850.9,
+      "amount": 2854.96
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 7,
+      "price": 2850.9,
+      "amount": 19984.69
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2850.9,
+      "amount": 11419.84
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 14,
+      "price": 2842.9,
+      "amount": 39857.38
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2842.9,
+      "amount": 48398.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2842.9,
+      "amount": 48398.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2842.9,
+      "amount": 48398.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2842.9,
+      "amount": 48398.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2842.9,
+      "amount": 48398.24
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2849.8,
+      "amount": 2853.86
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2849.85,
+      "amount": 48516.44
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850,
+      "amount": 28540.58
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2850.65,
+      "amount": 11418.84
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2850.7,
+      "amount": 28547.59
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.35,
+      "amount": 2846.41
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 2842.35,
+      "amount": 14232.03
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 9,
+      "price": 2842.4,
+      "amount": 25618.11
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.5,
+      "amount": 2846.56
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.6,
+      "amount": 2846.66
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.9,
+      "amount": 2846.96
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.9,
+      "amount": 2846.96
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 73,
+      "price": 2842.9,
+      "amount": 207827.78
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 28,
+      "price": 2842.9,
+      "amount": 79714.76
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 9,
+      "price": 2842.9,
+      "amount": 25622.61
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 12,
+      "price": 2842.9,
+      "amount": 34163.45
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 2842.9,
+      "amount": 14234.78
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 9,
+      "price": 2836,
+      "amount": 25560.47
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2836,
+      "amount": 48280.89
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2836,
+      "amount": 48280.89
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2836,
+      "amount": 48280.89
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 17,
+      "price": 2836,
+      "amount": 48280.89
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 7,
+      "price": 2836,
+      "amount": 19880.36
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 15,
+      "price": 2836,
+      "amount": 42600.8
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2836,
+      "amount": 45440.86
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2836,
+      "amount": 5680.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2836,
+      "amount": 5680.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2839.55,
+      "amount": 28436.04
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2841.15,
+      "amount": 5690.41
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2842.2,
+      "amount": 5692.51
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.25,
+      "amount": 2846.31
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.3,
+      "amount": 2846.36
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2842.3,
+      "amount": 2846.36
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2831,
+      "amount": 5670.1
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2831,
+      "amount": 2835.05
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2833.35,
+      "amount": 5674.8
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2833.35,
+      "amount": 5674.8
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 2835.25,
+      "amount": 2839.31
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 2,
+      "price": 2835.3,
+      "amount": 5678.7
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2835.3,
+      "amount": 28393.52
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 10,
+      "price": 2832,
+      "amount": 28360.51
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 7,
+      "price": 2834.95,
+      "amount": 19873.01
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 12,
+      "price": 2835,
+      "amount": 34068.6
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 12,
+      "price": 2835,
+      "amount": 34068.6
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2835,
+      "amount": 11356.2
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 4,
+      "price": 2835,
+      "amount": 11356.2
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 14,
+      "price": 2835,
+      "amount": 39746.72
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2831,
+      "amount": 45360.82
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 2831.05,
+      "amount": 45361.62
+    },
+    {
+      "date": "2024-11-22",
+      "side": "buy",
+      "quantity": 3,
+      "price": 2832,
+      "amount": 8508.14
+    }
+  ],
   "hdfc-securities-3110320|man-industries-india": [
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 1266,
+      "price": 320,
+      "amount": 405696.66
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 3969,
+      "price": 320,
+      "amount": 1271887.83
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 2718,
+      "price": 320,
+      "amount": 870998.02
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 14,
+      "price": 320,
+      "amount": 4486.37
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 4602,
+      "price": 320,
+      "amount": 1474736.17
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 4985,
+      "price": 320,
+      "amount": 1597470.61
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 119,
+      "price": 320,
+      "amount": 38134.22
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 2526,
+      "price": 320,
+      "amount": 809470.56
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 25,
+      "price": 320,
+      "amount": 8011.38
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 19343,
+      "price": 320,
+      "amount": 6198570.55
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 19933,
+      "price": 320,
+      "amount": 6387639.25
+    },
+    {
+      "date": "2025-01-06",
+      "side": "buy",
+      "quantity": 500,
+      "price": 320,
+      "amount": 160227.73
+    },
     {
       "date": "2026-09-23",
       "side": "sell",
@@ -81142,7 +82576,4629 @@ export const BOOK_HOLDING_TRADES: Record<string, HoldingTrade[]> = {
       "amount": 29115.31
     }
   ],
+  "hdfc-securities-3110320|manorama-industries": [
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 100,
+      "price": 1085,
+      "amount": 108654.14
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 100,
+      "price": 1085,
+      "amount": 108654.14
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 110,
+      "price": 1085,
+      "amount": 119519.55
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 110,
+      "price": 1085,
+      "amount": 119519.55
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 117,
+      "price": 1085,
+      "amount": 127125.35
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 234,
+      "price": 1085,
+      "amount": 254250.67
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 14,
+      "price": 1085,
+      "amount": 15211.58
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 215,
+      "price": 1085,
+      "amount": 233606.39
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 42,
+      "price": 1080,
+      "amount": 45424.65
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 56,
+      "price": 1080,
+      "amount": 60566.22
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 23,
+      "price": 1080,
+      "amount": 24875.41
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 27,
+      "price": 1080,
+      "amount": 29201.54
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1080,
+      "amount": 54076.95
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1080,
+      "amount": 54076.95
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1080,
+      "amount": 54076.95
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1080,
+      "amount": 54076.95
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 65,
+      "price": 1080,
+      "amount": 70300.05
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 87,
+      "price": 1080,
+      "amount": 94093.9
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1078,
+      "amount": 53976.91
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1078,
+      "amount": 53976.91
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1078,
+      "amount": 53976.91
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 50,
+      "price": 1078,
+      "amount": 53976.91
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 16,
+      "price": 1078,
+      "amount": 17272.62
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 69,
+      "price": 1078,
+      "amount": 74488.17
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 51,
+      "price": 1078,
+      "amount": 55056.45
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 93,
+      "price": 1078,
+      "amount": 100397.08
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 5,
+      "price": 1078,
+      "amount": 5397.72
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 65,
+      "price": 1078,
+      "amount": 70169.99
+    },
+    {
+      "date": "2026-01-22",
+      "side": "buy",
+      "quantity": 1,
+      "price": 1078,
+      "amount": 1079.53
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 36,
+      "price": 1113,
+      "amount": 40125.02
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 63,
+      "price": 1113,
+      "amount": 70218.8
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 13,
+      "price": 1113,
+      "amount": 14489.58
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 13,
+      "price": 1113,
+      "amount": 14489.58
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 13,
+      "price": 1113,
+      "amount": 14489.58
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 88,
+      "price": 1113,
+      "amount": 98083.41
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 288,
+      "price": 1113,
+      "amount": 321000.27
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 167,
+      "price": 1113,
+      "amount": 186135.58
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 91,
+      "price": 1113,
+      "amount": 101427.16
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 220,
+      "price": 1113,
+      "amount": 245208.54
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 57,
+      "price": 1113,
+      "amount": 63531.32
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 10,
+      "price": 1113,
+      "amount": 11145.84
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 107,
+      "price": 1113,
+      "amount": 119260.51
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 107,
+      "price": 1113,
+      "amount": 119260.51
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 300,
+      "price": 1113,
+      "amount": 334375.27
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 134,
+      "price": 1113,
+      "amount": 149354.27
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 93,
+      "price": 1113,
+      "amount": 103656.34
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 108,
+      "price": 1113,
+      "amount": 120375.08
+    },
+    {
+      "date": "2026-01-23",
+      "side": "buy",
+      "quantity": 92,
+      "price": 1113,
+      "amount": 102541.74
+    }
+  ],
   "hdfc-securities-3110320|vedanta": [
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 456,
+      "amount": 45664.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2177,
+      "price": 456,
+      "amount": 994124.42
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5000,
+      "price": 456,
+      "amount": 2283243.98
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5000,
+      "price": 456,
+      "amount": 2283243.98
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5000,
+      "price": 456,
+      "amount": 2283243.98
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5000,
+      "price": 456,
+      "amount": 2283243.98
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 104,
+      "price": 456,
+      "amount": 47491.45
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 456,
+      "amount": 7306.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 32,
+      "price": 456,
+      "amount": 14612.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 13,
+      "price": 456,
+      "amount": 5936.45
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 27,
+      "price": 456,
+      "amount": 12329.5
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2957,
+      "price": 456,
+      "amount": 1350310.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2957,
+      "price": 456,
+      "amount": 1350310.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2957,
+      "price": 456,
+      "amount": 1350310.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1816,
+      "price": 456,
+      "amount": 829274.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 68,
+      "price": 456,
+      "amount": 31052.12
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 285,
+      "price": 456,
+      "amount": 130144.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 4,
+      "price": 456,
+      "amount": 1826.59
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 4,
+      "price": 456,
+      "amount": 1826.59
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 500,
+      "price": 456,
+      "amount": 228324.39
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 50,
+      "price": 456,
+      "amount": 22832.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2,
+      "price": 456,
+      "amount": 913.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 335,
+      "price": 455.8,
+      "amount": 152910.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 90,
+      "price": 455.8,
+      "amount": 41080.36
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 319,
+      "price": 455.8,
+      "amount": 145607.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 149,
+      "price": 455.8,
+      "amount": 68010.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 432,
+      "price": 455.9,
+      "amount": 197229.07
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.9,
+      "amount": 2282.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.9,
+      "amount": 2282.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.95,
+      "amount": 45659.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.95,
+      "amount": 68489.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.95,
+      "amount": 68489.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.95,
+      "amount": 68489.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 456,
+      "amount": 68497.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 456,
+      "amount": 68497.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 456,
+      "amount": 68497.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 200,
+      "price": 456,
+      "amount": 91329.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 200,
+      "price": 456,
+      "amount": 91329.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 200,
+      "price": 456,
+      "amount": 91329.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 127,
+      "price": 456,
+      "amount": 57994.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 6402,
+      "price": 456,
+      "amount": 2923465.58
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 140,
+      "price": 456,
+      "amount": 63930.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 140,
+      "price": 456,
+      "amount": 63930.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1284,
+      "price": 456,
+      "amount": 586337.05
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2300,
+      "price": 456,
+      "amount": 1050292.23
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1276,
+      "price": 456,
+      "amount": 582683.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 4915,
+      "price": 456,
+      "amount": 2244428.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 456,
+      "amount": 38815.15
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2031,
+      "price": 456,
+      "amount": 927453.7
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2969,
+      "price": 456,
+      "amount": 1355790.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 40,
+      "price": 455.65,
+      "amount": 18251.95
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.65,
+      "amount": 45629.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.65,
+      "amount": 45629.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.65,
+      "amount": 45629.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.65,
+      "amount": 45629.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 50,
+      "price": 455.8,
+      "amount": 22822.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 192,
+      "price": 456,
+      "amount": 87676.58
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 55,
+      "price": 456,
+      "amount": 25115.68
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 456,
+      "amount": 28312.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 489,
+      "price": 456,
+      "amount": 223301.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 456,
+      "amount": 35618.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 456,
+      "amount": 35618.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 101,
+      "price": 456,
+      "amount": 46121.53
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 132,
+      "price": 456,
+      "amount": 60277.66
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 172,
+      "price": 456,
+      "amount": 78543.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 3660,
+      "price": 456,
+      "amount": 1671334.58
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1500,
+      "price": 456,
+      "amount": 684973.18
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 3815,
+      "price": 456,
+      "amount": 1742115.16
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.9,
+      "amount": 45654.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.9,
+      "amount": 45654.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.9,
+      "amount": 45654.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.9,
+      "amount": 45654.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.9,
+      "amount": 68482.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.9,
+      "amount": 68482.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.9,
+      "amount": 35610.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 344,
+      "price": 455.95,
+      "amount": 157069.97
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2300,
+      "price": 455.95,
+      "amount": 1050177.18
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 301,
+      "price": 455.95,
+      "amount": 137436.23
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 119,
+      "price": 456,
+      "amount": 54341.2
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 72,
+      "price": 456,
+      "amount": 32878.7
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 189,
+      "price": 456,
+      "amount": 86306.64
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 532,
+      "price": 455.75,
+      "amount": 242804.08
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.8,
+      "amount": 45644.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.8,
+      "amount": 45644.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.8,
+      "amount": 45644.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.8,
+      "amount": 45644.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.8,
+      "amount": 68467.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.8,
+      "amount": 68467.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 137,
+      "price": 455.8,
+      "amount": 62533.47
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 137,
+      "price": 455.8,
+      "amount": 62533.47
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 92,
+      "price": 455.8,
+      "amount": 41993.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 97,
+      "price": 455.8,
+      "amount": 44275.51
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.8,
+      "amount": 35603
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.8,
+      "amount": 35603
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.8,
+      "amount": 24648.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.8,
+      "amount": 24648.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.85,
+      "amount": 45649.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.85,
+      "amount": 45649.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.85,
+      "amount": 45649.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.85,
+      "amount": 45649.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.85,
+      "amount": 68474.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.85,
+      "amount": 68474.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 34,
+      "price": 455.85,
+      "amount": 15520.95
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.85,
+      "amount": 6847.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 306,
+      "price": 455.85,
+      "amount": 139688.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 60,
+      "price": 455.6,
+      "amount": 27374.92
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 18,
+      "price": 455.65,
+      "amount": 8213.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.65,
+      "amount": 24640.12
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 140,
+      "price": 455.65,
+      "amount": 63881.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.7,
+      "amount": 45634.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.7,
+      "amount": 68452.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.7,
+      "amount": 68452.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 72,
+      "price": 455.7,
+      "amount": 32857.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 18,
+      "price": 455.75,
+      "amount": 8215.17
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.75,
+      "amount": 24645.52
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.75,
+      "amount": 24645.52
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.75,
+      "amount": 45639.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.75,
+      "amount": 45639.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.75,
+      "amount": 45639.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.75,
+      "amount": 45639.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.75,
+      "amount": 68459.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.75,
+      "amount": 68459.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 58,
+      "price": 456,
+      "amount": 26485.63
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 456,
+      "amount": 24659.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 94,
+      "price": 456,
+      "amount": 42924.98
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 107,
+      "price": 456,
+      "amount": 48861.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 44,
+      "price": 456,
+      "amount": 20092.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 75,
+      "price": 456,
+      "amount": 34248.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 75,
+      "price": 456,
+      "amount": 34248.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 76,
+      "price": 456,
+      "amount": 34705.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1792,
+      "price": 456,
+      "amount": 818314.64
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1792,
+      "price": 456,
+      "amount": 818314.64
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1792,
+      "price": 456,
+      "amount": 818314.64
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 227,
+      "price": 456,
+      "amount": 103659.28
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 7499,
+      "price": 456,
+      "amount": 3424409.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 101,
+      "price": 455.6,
+      "amount": 46081.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.6,
+      "amount": 6843.74
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 140,
+      "price": 455.6,
+      "amount": 63874.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 198,
+      "price": 456,
+      "amount": 90416.47
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 241,
+      "price": 456,
+      "amount": 110052.35
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 456,
+      "amount": 6849.74
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 456,
+      "amount": 2283.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1,
+      "price": 456,
+      "amount": 456.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5964,
+      "price": 456,
+      "amount": 2723453.38
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 25,
+      "price": 456,
+      "amount": 11416.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 85,
+      "price": 455.9,
+      "amount": 38806.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.9,
+      "amount": 17805.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 76,
+      "price": 455.9,
+      "amount": 34697.69
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 37,
+      "price": 455.9,
+      "amount": 16892.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 163,
+      "price": 455.95,
+      "amount": 74425.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 338,
+      "price": 455.95,
+      "amount": 154330.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1466,
+      "price": 455.95,
+      "amount": 669373.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1325,
+      "price": 456,
+      "amount": 605059.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 136,
+      "price": 456,
+      "amount": 62104.24
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 121,
+      "price": 456,
+      "amount": 55254.51
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 300,
+      "price": 455.85,
+      "amount": 136949.62
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1068,
+      "price": 455.85,
+      "amount": 487540.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 50,
+      "price": 455.9,
+      "amount": 22827.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 175,
+      "price": 455.9,
+      "amount": 79896.05
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.75,
+      "amount": 23276.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.75,
+      "amount": 28296.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 48,
+      "price": 455.75,
+      "amount": 21907.12
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 126,
+      "price": 455.8,
+      "amount": 57512.54
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 193,
+      "price": 455.8,
+      "amount": 88094.59
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 231,
+      "price": 455.8,
+      "amount": 105439.66
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.7,
+      "amount": 35595.2
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 10,
+      "price": 455.75,
+      "amount": 4563.97
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.75,
+      "amount": 2282
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 719,
+      "price": 455.5,
+      "amount": 327970.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 20,
+      "price": 455.55,
+      "amount": 9123.97
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.55,
+      "amount": 45619.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.55,
+      "amount": 45619.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.6,
+      "amount": 2281.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.6,
+      "amount": 45624.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.6,
+      "amount": 45624.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.6,
+      "amount": 68437.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.65,
+      "amount": 68444.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2115,
+      "price": 455.5,
+      "amount": 964754.26
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2115,
+      "price": 455.5,
+      "amount": 964754.26
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2115,
+      "price": 455.5,
+      "amount": 964754.26
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2115,
+      "price": 455.5,
+      "amount": 964754.26
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.5,
+      "amount": 28281.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.5,
+      "amount": 28281.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.5,
+      "amount": 28281.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 102,
+      "price": 455.5,
+      "amount": 46527.16
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 102,
+      "price": 455.5,
+      "amount": 46527.16
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 102,
+      "price": 455.5,
+      "amount": 46527.16
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1630,
+      "price": 455.5,
+      "amount": 743522.17
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 564,
+      "price": 455.15,
+      "amount": 257070.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 360,
+      "price": 455.25,
+      "amount": 164123.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 163,
+      "price": 455.25,
+      "amount": 74311.47
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 432,
+      "price": 455.25,
+      "amount": 196948.14
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1228,
+      "price": 455.25,
+      "amount": 559843.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 587,
+      "price": 455.5,
+      "amount": 267759.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 105,
+      "price": 455.5,
+      "amount": 47895.59
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 90,
+      "price": 455.5,
+      "amount": 41053.36
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 90,
+      "price": 455.5,
+      "amount": 41053.36
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 953,
+      "price": 455.5,
+      "amount": 434709.59
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 502,
+      "price": 455.4,
+      "amount": 228936.35
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 75,
+      "price": 455.45,
+      "amount": 34207.36
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 619,
+      "price": 455.45,
+      "amount": 282325.01
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1023,
+      "price": 455.5,
+      "amount": 466640.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 174,
+      "price": 455.5,
+      "amount": 79369.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.5,
+      "amount": 68422.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.5,
+      "amount": 68422.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.5,
+      "amount": 45614.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.5,
+      "amount": 45614.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.5,
+      "amount": 45614.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.5,
+      "amount": 45614.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.5,
+      "amount": 45614.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 241,
+      "price": 455.5,
+      "amount": 109931.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.5,
+      "amount": 35579.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.3,
+      "amount": 24621.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 417,
+      "price": 455.3,
+      "amount": 190130.53
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.35,
+      "amount": 45599.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2,
+      "price": 455.35,
+      "amount": 912
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 75,
+      "price": 455.35,
+      "amount": 34199.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.35,
+      "amount": 68399.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.35,
+      "amount": 68399.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.35,
+      "amount": 68399.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.35,
+      "amount": 32375.89
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 387,
+      "price": 455.35,
+      "amount": 176471.43
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 161,
+      "price": 455.4,
+      "amount": 73423.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 119,
+      "price": 455.4,
+      "amount": 54269.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.4,
+      "amount": 45604.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.4,
+      "amount": 68407.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.4,
+      "amount": 68407.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.4,
+      "amount": 68407.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.4,
+      "amount": 35571.79
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 42,
+      "price": 455.25,
+      "amount": 19147.72
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 58,
+      "price": 455.25,
+      "amount": 26442.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.25,
+      "amount": 32368.78
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 44,
+      "price": 455.25,
+      "amount": 20059.51
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1,
+      "price": 455.25,
+      "amount": 455.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.25,
+      "amount": 45589.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 417,
+      "price": 455.25,
+      "amount": 190109.68
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.25,
+      "amount": 68384.79
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.25,
+      "amount": 68384.79
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.25,
+      "amount": 68384.79
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 371,
+      "price": 455.25,
+      "amount": 169138.35
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 58,
+      "price": 455.3,
+      "amount": 26445.01
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.3,
+      "amount": 45594.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.3,
+      "amount": 68392.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.3,
+      "amount": 68392.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.3,
+      "amount": 68392.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.2,
+      "amount": 17778.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 19,
+      "price": 455.2,
+      "amount": 8661.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 36,
+      "price": 455.2,
+      "amount": 16410.57
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 14,
+      "price": 455.2,
+      "amount": 6381.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 14,
+      "price": 455.2,
+      "amount": 6381.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 11,
+      "price": 455.25,
+      "amount": 5014.87
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 44,
+      "price": 455.2,
+      "amount": 20057.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 44,
+      "price": 455.2,
+      "amount": 20057.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 58,
+      "price": 455.2,
+      "amount": 26439.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 58,
+      "price": 455.2,
+      "amount": 26439.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.2,
+      "amount": 45584.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.2,
+      "amount": 45584.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.2,
+      "amount": 45584.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.2,
+      "amount": 45584.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.2,
+      "amount": 45584.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 417,
+      "price": 455.2,
+      "amount": 190088.81
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 70,
+      "price": 455.2,
+      "amount": 31909.38
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.2,
+      "amount": 32365.23
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.2,
+      "amount": 32365.23
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.2,
+      "amount": 68377.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.2,
+      "amount": 68377.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.2,
+      "amount": 68377.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 109,
+      "price": 455.2,
+      "amount": 49687.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 43,
+      "price": 455.35,
+      "amount": 19607.93
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.4,
+      "amount": 32379.44
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 134,
+      "price": 455.4,
+      "amount": 61110.51
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 122,
+      "price": 455.4,
+      "amount": 55637.93
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 198,
+      "price": 455.4,
+      "amount": 90297.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 76,
+      "price": 455.4,
+      "amount": 34659.67
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 154,
+      "price": 455.4,
+      "amount": 70231.47
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.45,
+      "amount": 45609.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.45,
+      "amount": 45609.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.45,
+      "amount": 45609.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.45,
+      "amount": 45609.86
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.45,
+      "amount": 68414.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.45,
+      "amount": 68414.8
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1127,
+      "price": 455.45,
+      "amount": 514023.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1127,
+      "price": 455.45,
+      "amount": 514023.09
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1092,
+      "price": 455.5,
+      "amount": 498114.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 62,
+      "price": 455.35,
+      "amount": 28271.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.35,
+      "amount": 23255.9
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 61,
+      "price": 455.35,
+      "amount": 27815.92
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 118,
+      "price": 455.25,
+      "amount": 53796.02
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 36,
+      "price": 455.25,
+      "amount": 16412.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 110,
+      "price": 455.25,
+      "amount": 50148.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.3,
+      "amount": 32372.34
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 392,
+      "price": 455.35,
+      "amount": 178751.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 39,
+      "price": 455.25,
+      "amount": 17780.04
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 30,
+      "price": 455.2,
+      "amount": 13675.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 455.2,
+      "amount": 6837.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 28,
+      "price": 455.2,
+      "amount": 12763.76
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 116,
+      "price": 455.2,
+      "amount": 52878.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 189,
+      "price": 455.2,
+      "amount": 86155.37
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 455.1,
+      "amount": 32358.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.1,
+      "amount": 45574.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.1,
+      "amount": 45574.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.1,
+      "amount": 45574.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.1,
+      "amount": 68362.28
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.1,
+      "amount": 68362.28
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 47,
+      "price": 455.15,
+      "amount": 21422.54
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 44,
+      "price": 455.15,
+      "amount": 20055.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 417,
+      "price": 455.15,
+      "amount": 190067.96
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.15,
+      "amount": 45579.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.15,
+      "amount": 45579.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.15,
+      "amount": 45579.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.15,
+      "amount": 45579.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.15,
+      "amount": 68369.78
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.15,
+      "amount": 68369.78
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 141,
+      "price": 455.15,
+      "amount": 64267.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 117,
+      "price": 455.15,
+      "amount": 53328.41
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 54,
+      "price": 455.15,
+      "amount": 24613.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1052,
+      "price": 455.15,
+      "amount": 479499.94
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 500,
+      "price": 454.9,
+      "amount": 227774.16
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 706,
+      "price": 454.9,
+      "amount": 321617.12
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 14,
+      "price": 455,
+      "amount": 6379.08
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.05,
+      "amount": 45569.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.05,
+      "amount": 45569.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.05,
+      "amount": 45569.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455.05,
+      "amount": 45569.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 164,
+      "price": 455.05,
+      "amount": 74734.54
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.05,
+      "amount": 23240.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.05,
+      "amount": 23240.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.05,
+      "amount": 23240.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 51,
+      "price": 455.05,
+      "amount": 23240.6
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 178,
+      "price": 455.05,
+      "amount": 81114.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 178,
+      "price": 455.05,
+      "amount": 81114.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 178,
+      "price": 455.05,
+      "amount": 81114.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 76,
+      "price": 455.05,
+      "amount": 34633.07
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 298,
+      "price": 455.05,
+      "amount": 135798.1
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 417,
+      "price": 455.1,
+      "amount": 190047.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 562,
+      "price": 455.4,
+      "amount": 256299.29
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.45,
+      "amount": 2280.5
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 179,
+      "price": 455.5,
+      "amount": 81650.61
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.5,
+      "amount": 2280.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5383,
+      "price": 455.5,
+      "amount": 2455447.83
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 360,
+      "price": 454.9,
+      "amount": 163997.38
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 172,
+      "price": 455.35,
+      "amount": 78431.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 533,
+      "price": 455.35,
+      "amount": 243047.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 185,
+      "price": 455.4,
+      "amount": 84368.99
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455.4,
+      "amount": 2280.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 175,
+      "price": 455.4,
+      "amount": 79808.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 121,
+      "price": 455.4,
+      "amount": 55181.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 63,
+      "price": 455.4,
+      "amount": 28731.06
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 249,
+      "price": 455.4,
+      "amount": 113556.07
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 248,
+      "price": 455.4,
+      "amount": 113100.03
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 72,
+      "price": 455.4,
+      "amount": 32835.49
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.25,
+      "amount": 36471.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 247,
+      "price": 455.25,
+      "amount": 112606.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 77,
+      "price": 455.25,
+      "amount": 35104.19
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 245,
+      "price": 455.25,
+      "amount": 111695.13
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 78,
+      "price": 455.3,
+      "amount": 35563.99
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 154,
+      "price": 455.3,
+      "amount": 70216.06
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 697,
+      "price": 455.3,
+      "amount": 317796.11
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 184,
+      "price": 455.15,
+      "amount": 83866.91
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 82,
+      "price": 455.15,
+      "amount": 37375.46
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 16,
+      "price": 455.15,
+      "amount": 7292.77
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 175,
+      "price": 455.15,
+      "amount": 79764.73
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 76,
+      "price": 455.15,
+      "amount": 34640.67
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 14,
+      "price": 455.15,
+      "amount": 6381.18
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 146,
+      "price": 455.2,
+      "amount": 66553.89
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 94,
+      "price": 455.2,
+      "amount": 42849.75
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 500,
+      "price": 455.2,
+      "amount": 227924.24
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 73,
+      "price": 455.2,
+      "amount": 33276.93
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1127,
+      "price": 455.2,
+      "amount": 513741.21
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 814,
+      "price": 455.2,
+      "amount": 371060.64
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 109,
+      "price": 455.1,
+      "amount": 49676.56
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 809,
+      "price": 455.1,
+      "amount": 368700.48
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 158,
+      "price": 455.15,
+      "amount": 72016.15
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 81,
+      "price": 455.05,
+      "amount": 36911.55
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 9,
+      "price": 455.05,
+      "amount": 4101.27
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 57,
+      "price": 455.05,
+      "amount": 25974.82
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 48,
+      "price": 455.05,
+      "amount": 21873.51
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 80,
+      "price": 455.05,
+      "amount": 36455.88
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1,
+      "price": 455.05,
+      "amount": 455.7
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 73,
+      "price": 455.1,
+      "amount": 33269.62
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 2,
+      "price": 455,
+      "amount": 911.3
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 5,
+      "price": 455,
+      "amount": 2278.25
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 64,
+      "price": 455,
+      "amount": 29161.48
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455,
+      "amount": 45564.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 100,
+      "price": 455,
+      "amount": 45564.85
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455,
+      "amount": 68347.28
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 180,
+      "price": 455,
+      "amount": 82016.71
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 150,
+      "price": 455.05,
+      "amount": 68354.78
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 338,
+      "price": 454.9,
+      "amount": 153975.31
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 15,
+      "price": 454.9,
+      "amount": 6833.22
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 17,
+      "price": 454.9,
+      "amount": 7744.33
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 71,
+      "price": 454.9,
+      "amount": 32343.92
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 1385,
+      "price": 454.9,
+      "amount": 630934.44
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 73,
+      "price": 455,
+      "amount": 33262.32
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 220,
+      "price": 455,
+      "amount": 100242.65
+    },
+    {
+      "date": "2024-07-18",
+      "side": "buy",
+      "quantity": 29,
+      "price": 455,
+      "amount": 13213.82
+    },
     {
       "date": "2026-07-23",
       "side": "sell",

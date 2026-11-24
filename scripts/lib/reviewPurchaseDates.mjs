@@ -21,8 +21,11 @@
 //
 //   1. the review's block for this owner, product and custodian buys (and
 //      sells) to exactly its own 30 June Closing, first-in, first-out;
-//   2. the account's own trade window opens by the day after that Closing and
-//      agrees with the review, day by day, where the two overlap;
+//   2. the account's own trade window opens by the day after that Closing and,
+//      WHERE THE WINDOW HOLDS THE WHOLE OVERLAP (its own trades net to the same
+//      units the review moved over the span), agrees with the review day by day;
+//      a window that opens mid-history is a subset, not a contradiction, and is
+//      not cross-checked day by day — steps 1 and 3 carry the dating;
 //   3. the window's later trades carry the lots on to EXACTLY the units the
 //      holding statement holds;
 //   4. where the window stops before the holding's date, the units bought in
@@ -137,9 +140,21 @@ export function reviewPurchaseDates({ accountId, ownerId, holding, asOf, window,
   };
   const overlapOwn = net(own.filter((t) => t.date >= window.from && t.date <= closing.date), (t) => t.side, (t) => t.quantity);
   const overlapReview = net(events.filter((r) => r.date >= window.from), (r) => (r.txn === "Purchase" ? "buy" : "sell"), (r) => r.qty);
-  for (const d of new Set([...overlapOwn.keys(), ...overlapReview.keys()])) {
-    if (Math.abs((overlapOwn.get(d) ?? 0) - (overlapReview.get(d) ?? 0)) > EPS) {
-      return none(`on ${d} the account's trades and the review's rows do not move the same units`);
+  // A broker's trade tape can open mid-history: Man Industries' bulk (4,57,317 of
+  // 5,17,317) was bought before this account's oldest trade book, so only 60,000
+  // of its buys are on the tape. Such a window is a SUBSET of the review's
+  // complete block — it moves fewer (or more) net units than the review over the
+  // span — and cannot be checked day by day against it; the review's own block
+  // (step 1) dates the span and the later trades (step 3) carry it to the units
+  // held. Only a window whose OWN trades net to the review's over the overlap
+  // holds the whole span, and only that is cross-checked per day (an empty
+  // overlap, both nets zero, still is — unchanged from before).
+  const sumNet = (m) => [...m.values()].reduce((n, u) => r6(n + u), 0);
+  if (Math.abs(sumNet(overlapOwn) - sumNet(overlapReview)) <= EPS) {
+    for (const d of new Set([...overlapOwn.keys(), ...overlapReview.keys()])) {
+      if (Math.abs((overlapOwn.get(d) ?? 0) - (overlapReview.get(d) ?? 0)) > EPS) {
+        return none(`on ${d} the account's trades and the review's rows do not move the same units`);
+      }
     }
   }
 

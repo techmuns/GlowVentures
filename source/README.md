@@ -403,3 +403,15 @@ custodian struck. They are held out of the book by decision (`classify.mjs`'s
 statement)"), their figures carried as the committed record in
 `shared/reviewHolders.mjs` (Sky Vision Cure's ₹5.65 Cr, Stage 10px). They join the
 Statement Library for provenance (Stage 10py).
+
+`november-2026-m/` holds the family's 18 November download of Ajay's HDFC Securities
+trading account **3110320**, two Equity Trade Details workbooks that extend its trade history
+before the FY2026-27 report in `november-2026-c/` back through two full years:
+`3110320_Equity_Trade_Details_Report_1.xlsx` is FY2024-25 (1 April 2024 – 31 March 2025,
+12,222 fills) and `3110320_Equity_Trade_Details_Report.xlsx` FY2025-26 (1 April 2025 – 31
+March 2026, 14,537 fills) — one row per fill, every charge and the net amount. With the
+466-fill FY2026-27 report they are one continuous tape of 26,759 dated buys and sells from
+April 2024 to October 2026, read by `providers/hdfcSecurities.mjs`, dating the account's cost
+and realised history. The all-sells FY2026-27 window had hidden two reader bugs (a buy's net
+is negative; a zero-warning window must read `ok`, not the `partial` default) — both fixed
+(Stage 10qe).

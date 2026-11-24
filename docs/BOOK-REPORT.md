@@ -331,7 +331,7 @@ A per-contribution breakdown is published for **36** position(s), of which **15*
 
 Of **436** holdings, **324** carry the date their units were bought: 36 by the fund's own dated allotments, 23 by a lot register, 179 by their account's own dated trades (every unit held matched to a buy, first-in, first-out) and 86 by the family's review's investment dates. A drawdown fund's dated calls date a few more on the page.
 
-**1822** dated buys and sells sit behind **228** holdings (`BOOK_HOLDING_TRADES`); **100** of the sales also carry the purchase dates of the lots their capital gain statement settles them with.
+**2684** dated buys and sells sit behind **230** holdings (`BOOK_HOLDING_TRADES`); **100** of the sales also carry the purchase dates of the lots their capital gain statement settles them with.
 
 The rest are undated on the page, each with its reason:
 
@@ -339,13 +339,13 @@ The rest are undated on the page, each with its reason:
 - Goldstandard Wealth Private Limited 100023 — no trade in the transaction statements' window: 23
 - ICICI Bank (NSDL demat) 49794950 — no transaction statement or dated allotment reaches it: 16
 - V.E.C Assago Capital Management LLP 128005 — the trades do not account for every unit held: 9
-- HDFC Securities 3110320 — no transaction statement or dated allotment reaches it: 6
 - V.E.C Assago Capital Management LLP 128005 — no trade in the transaction statements' window: 5
 - Carnelian Asset Management and Advisors Pvt Ltd 3517383 — no trade in the transaction statements' window: 4
+- HDFC Securities 3110320 — no transaction statement or dated allotment reaches it: 4
+- HDFC Securities 3110320 — the trades do not account for every unit held: 4
 - SVAN Investment Managers LLP 8710067 — the trades do not account for every unit held: 4
 - SVAN Investment Managers LLP 8710090 — the trades do not account for every unit held: 4
 - Carnelian Asset Management and Advisors Pvt Ltd 3517383 — the trades do not account for every unit held: 2
-- HDFC Securities 3110320 — the trades do not account for every unit held: 2
 - Aditya Birla Sun Life Mutual Fund 1019265797 — no transaction statement or dated allotment reaches it: 1
 - Aditya Birla Sun Life Mutual Fund 1038104611 — no transaction statement or dated allotment reaches it: 1
 - Goldstandard Wealth Private Limited 100022 — the trades do not account for every unit held: 1
@@ -676,6 +676,9 @@ never guessed into the nearest plausible bucket.
 - account 16180583: no time-weighted return series in any statement
 - account 16180583: no flow block in any statement, so no value bridge
 - account 16180583: no external capital movements found, so no money-weighted return series
+- account HDFC Securities::3110320: transaction-statement 2025-03-31 superseded for SNAPSHOT facts by 2026-10-31 — `hdfc-securities-3110320-2025-03-31-transaction-statement`; its dated rows are still counted
+- account HDFC Securities::3110320: transaction-statement 2026-03-31 superseded for SNAPSHOT facts by 2026-10-31 — `hdfc-securities-3110320-2026-03-31-transaction-statement`; its dated rows are still counted
+- account HDFC Securities::3110320: 26759 dated row(s) come from statements superseded for their snapshot figures — a trade on an earlier statement still happened, and is counted once here.
 - account 3110320 (HDFC Securities) carries 2 of 10 holding(s) with NO market value, so they are in the archive and out of every total: STERLITE ELECTRIC LIMITED EQ (1140 unit(s), no price published); STERLITE GRID 5 LIMITED EQ NEW FV RS 2/ (1140 unit(s), no price published). A depository prints the value a security was allotted at, or the price its last movement went through at, where it holds no mark for it, and neither is a valuation: carried, either would state one nobody struck. The remaining 8 row(s) on the same statement ARE marked and are in the book.
 - account 3110320: deepak-fertilisers-and-petrochemicals's 10930 units are the review's 10930 of 2026-06-30 carried through 0 sale(s) to 2026-10-31 — 1 dated purchase lot(s), 2024-07-30 to 2024-07-30
 - account 3110320: kingfa-science-and-technology-india's 1808 units are the review's 1808 of 2026-06-30 carried through 0 sale(s) to 2026-10-31 — 1 dated purchase lot(s), 2024-11-22 to 2024-11-22

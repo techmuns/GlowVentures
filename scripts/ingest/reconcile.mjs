@@ -924,16 +924,24 @@ function datedTableChecks(docs) {
        * which is what caught brokerage being a per-unit rate on all 256 of them.
        */
       const q = isNum(t.quantity) ? Math.abs(t.quantity) : 0;
-      const allowance = isNum(t.ratePrecision) && q
-        ? round2(0.5 * 10 ** -t.ratePrecision * q)
-        : 0;
+      const rateAllow = isNum(t.ratePrecision) && q ? 0.5 * 10 ** -t.ratePrecision * q : 0;
+      /**
+       * A broker whose own itemised charges do not sum to its own printed NET to
+       * the paisa (`settlementRoundingRate`): the gap is a fraction of the gross —
+       * a rupee or two on a multi-crore fill — so its allowance scales with the
+       * trade value, where a rate-rounding allowance scales with the quantity.
+       */
+      const gross = isNum(t.gross) ? Math.abs(t.gross) : 0;
+      const chargeAllow = isNum(t.settlementRoundingRate) && gross ? gross * t.settlementRoundingRate : 0;
+      const allowance = round2(rateAllow + chargeAllow);
+      const cause = !allowance ? null
+        : chargeAllow && !rateAllow
+          ? `the broker's itemised charges round against its own printed net, so a derived settlement can only agree to ±${allowance.toLocaleString("en-IN")} on this ${round2(gross).toLocaleString("en-IN")} trade`
+        : chargeAllow
+          ? `its rates are printed to ${t.ratePrecision}dp and its itemised charges round against its own net, so a derived settlement can only agree to ±${allowance.toLocaleString("en-IN")}`
+          : `settlement is struck on an unrounded rate; the report prints its rates to ${t.ratePrecision}dp, so a derived settlement can only agree to ±${allowance.toLocaleString("en-IN")} on ${q.toLocaleString("en-IN")} units`;
       add(doc, "transaction settlement", `${t.date} ${t.side} ${t.security}`,
-        t.net, t.printed?.settlementAmount, MONEY_TOLERANCE, allowance
-          ? {
-            limit: allowance,
-            cause: `settlement is struck on an unrounded rate; the report prints its rates to ${t.ratePrecision}dp, so a derived settlement can only agree to ±${allowance.toLocaleString("en-IN")} on ${q.toLocaleString("en-IN")} units`,
-          }
-          : null);
+        t.net, t.printed?.settlementAmount, MONEY_TOLERANCE, cause ? { limit: allowance, cause } : null);
     }
 
     // The bank book's own running balance is the check on its own flows.

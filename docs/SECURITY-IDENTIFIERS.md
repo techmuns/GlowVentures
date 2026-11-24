@@ -91,7 +91,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | ETERNAL LTD | `ETERNAL` | — | name | fund disclosure |
 | Eureka Forbes Ltd | `EUREKAFORB` | — | name | statement |
 | Exide Industries Ltd | `EXIDEIND` | — | name | statement |
-| FINOLEX CABLES LIMITED NEW | `FINCABLES` | `INE235A01022` | ISIN (mainboard) | statement |
+| Finolex Cables Ltd | `FINCABLES` | `INE235A01022` | ISIN (mainboard) | statement |
 | FRACTAL ANALYTICS LIMITED | `FRACTAL` | `INE212S01015` | ISIN (mainboard) | statement |
 | Fusion Finance Limited | `FUSION` | — | name | statement |
 | Gateway Distriparks Ltd | `GATEWAY` | — | name | statement |
@@ -108,7 +108,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | Great Eastern Shipping Co. Ltd. | `GESHIP` | — | name | statement |
 | GREAVES COTTON LTD. | `GREAVESCOT` | — | name | statement |
 | Gujarat Ambuja Exports Ltd | `GAEL` | — | override | statement |
-| HAVELLS INDIA LTD | `HAVELLS` | `INE176B01034` | ISIN (mainboard) | statement |
+| Havells India Ltd | `HAVELLS` | `INE176B01034` | ISIN (mainboard) | statement |
 | HDFC Asset Management Co. Ltd. | `HDFCAMC` | — | override | statement |
 | HDFC BANK LTD | `HDFCBANK` | — | name | fund disclosure |
 | HEG Advanced Materials Limited | `HEGAM` | — | name | statement |
@@ -186,7 +186,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | ONE 97 COMMUNICATIONS LTD | `PAYTM` | — | name | fund disclosure |
 | ONESOURCE SPECIAL | `ONESOURCE` | `INE013P01021` | ISIN (mainboard) | statement |
 | Panacea Biotec Ltd | `PANACEABIO` | — | name | statement |
-| PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS. | `PARACABLES` | `INE074B01023` | ISIN (mainboard) | statement |
+| Paramount Communications Ltd | `PARACABLES` | `INE074B01023` | ISIN (mainboard) | statement |
 | Paras Defence and Space Technologies | `PARAS` | — | name | statement |
 | PARTH ELECTRICALS & ENGINEERING LIMITED | `PARTH` | `INE1H7V01011` | ISIN (sme) | statement |
 | PG ELECTRO | `PGEL` | `INE457L01029` | ISIN (mainboard) | statement |
@@ -247,7 +247,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | Triveni Turbine Ltd | `TRITURBINE` | — | name | statement |
 | ULTRATECH CEMENT LTD | `ULTRACEMCO` | — | name | fund disclosure |
 | UNITED BREWERIES LTD | `UBL` | — | name | fund disclosure |
-| UNIVERSAL CABLES LIMITED . | `UNIVCABLES` | `INE279A01012` | ISIN (mainboard) | statement |
+| Universal Cables Ltd | `UNIVCABLES` | `INE279A01012` | ISIN (mainboard) | statement |
 | V MART RETAIL LIMITED | `VMART` | — | name | statement |
 | V2 Retail Ltd | `V2RETAIL` | — | name | statement |
 | Vaibhav Global Ltd | `VAIBHAVGBL` | — | name | statement |
@@ -256,7 +256,7 @@ what is inside a mandate or a folio. No quantity, cost or mark here is theirs.
 | VEDANTA ALUMINI | `VAML` | `INE1CDF01017` | ISIN (mainboard) | statement |
 | Vedanta Aluminium Metal Limited | `VAML` | — | name | statement |
 | Vedanta Ltd | `VEDL` | — | name | statement |
-| VINDHYA TELELINKS LIMITED | `VINDHYATEL` | `INE707A01012` | ISIN (mainboard) | statement |
+| Vindhya Telelinks Ltd | `VINDHYATEL` | `INE707A01012` | ISIN (mainboard) | statement |
 | VIP Industries Ltd | `VIPIND` | — | name | statement |
 | VISHNU CHEMICALS LIMITED | `VISHNU` | — | name | statement |
 | Viyash Scientific Limited | `VIYASH` | — | name | statement |

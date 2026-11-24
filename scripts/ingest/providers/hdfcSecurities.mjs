@@ -176,10 +176,13 @@ const sameName = (a, b) => String(a ?? "").replace(/\s+/g, " ").trim().toUpperCa
  * one document), so nothing is merged here.
  *
  * Every row is checked against itself before it is read: QTY × MARKET PRICE is
- * the MARKET VALUE to the paisa, and the market value less (a sell) or plus (a
- * buy) its nine charges and STT is the printed NET AMOUNT to the rupee — the
- * charges are printed rounded from unrounded components, and across this
- * report's 466 fills the largest gap is ₹0.82.
+ * the MARKET VALUE to the paisa, and the NET AMOUNT is that market value with its
+ * nine charges and STT applied — a SELL is cash IN (value − charges, positive); a
+ * BUY is cash OUT (−(value + charges), negative). The charges are printed rounded
+ * from unrounded components, so the reconciliation gap grows with the trade — a
+ * few paise on a small fill, a rupee or two on a multi-crore one — so the net
+ * tolerance scales with the value (`max(₹1, value × 5e-7)`). The FY2026-27 window
+ * is all sells; the FY2024-25 and FY2025-26 books carry tens of thousands of buys.
  */
 function readTradeDetails(rows, meta) {
   const warnings = [];
@@ -231,8 +234,11 @@ function readTradeDetails(rows, meta) {
     if (stt == null || charges.some((c) => c == null) || net == null) fails.push("a charge or the net amount is blank");
     else if (side && value != null) {
       const all = stt + charges.reduce((a, c) => a + c, 0);
-      const derived = side === "sell" ? value - all : value + all;
-      if (!close(derived, net, 1)) fails.push(`MARKET VALUE ${side === "sell" ? "less" : "plus"} its charges is ${derived.toFixed(2)}, not the printed NET AMOUNT ${f.net}`);
+      // A SELL is cash in (value − charges, positive); a BUY is cash out
+      // (−(value + charges), negative). The gap to the printed net is rounding on
+      // the charges, which grows with the trade, so the tolerance scales with it.
+      const derived = side === "sell" ? value - all : -(value + all);
+      if (!close(derived, net, Math.max(1, Math.abs(value) * 5e-7))) fails.push(`MARKET VALUE ${side === "sell" ? "less its" : "plus its"} charges, as cash ${side === "sell" ? "in" : "out"}, is ${derived.toFixed(2)}, not the printed NET AMOUNT ${f.net}`);
     }
     if (fails.length) { warn(warnings, "trade-row-not-read", `row ${row + 1} (${scrip} ${f.date}, trade ${f.tradeNo}): ${fails.join("; ")}`); continue; }
 
@@ -250,7 +256,16 @@ function readTradeDetails(rows, meta) {
       unitPrice: price,
       stt,
       otherCharges: Math.round(charges.reduce((a, c) => a + c, 0) * 100) / 100,
-      settlementAmount: net,
+      // The settlement amount is kept as a MAGNITUDE — a buy prints it negative
+      // (cash out), but `side` carries the direction and `makeTransaction` applies
+      // the sign once, at the cash-flow layer (document.mjs); the derived net is a
+      // magnitude, so the printed check must be one too (reconcile's settlement check).
+      settlementAmount: Math.abs(net),
+      // HDFC's itemised charge columns sum a rupee or two short of its own printed
+      // NET on a multi-crore fill — its net carries a fee the columns round or omit,
+      // ~2e-7 of the gross — so the settlement reconciles to that fraction, not the
+      // paisa. Small fills reconcile exactly and never reach this allowance.
+      settlementRoundingRate: 5e-7,
       source,
     }));
   }
@@ -263,7 +278,13 @@ function readTradeDetails(rows, meta) {
   // No `providerEngagement`: build-book describes the account by the first
   // document that prints one, and the account is the equity portfolio's — this
   // report only dates its trades.
-  return { ...base, owner, engagement: "Direct", warnings, transactions };
+  //
+  // Set the read status the way every reader does (`warnings.length ? "partial"
+  // : "ok"`): a window that is all cleanly-read trades carries no warning at all
+  // — no clipped scrip, no rejected row — and must land "ok", not sit at
+  // makeDocument's conservative "partial" default with nothing for settleStatus
+  // to promote (the FY2025-26 book is exactly this).
+  return { ...base, owner, engagement: "Direct", status: warnings.length ? "partial" : "ok", warnings, transactions };
 }
 
 function readEquityPortfolio(rows, text, meta) {
