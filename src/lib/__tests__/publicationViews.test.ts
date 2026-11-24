@@ -1,12 +1,13 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readViewJson } from '../../../scripts/lib/viewJson.mjs';
 import * as book from '../../data/glowData';
 import manifest from '../../data/readModels.json';
 import { applyQuotes, quoteSymbolFor } from '../quotes';
 import type { QuoteFeed } from '../quotes';
 import { depositoryFundHoldings, unpricedStatementUnits } from '../fundNavs';
 import { investedOnOf } from '../investedOn';
-const read = (name: string) => JSON.parse(readFileSync(`public/views/${manifest.revision}/${name}`, 'utf8'));
+const read = (name: string) => readViewJson(`public/views/${manifest.revision}/${name}`);
 const publication = read('publication.json');
 const root = JSON.parse(readFileSync('public/publication.json', 'utf8'));
 assert.equal(root.revision, manifest.revision);

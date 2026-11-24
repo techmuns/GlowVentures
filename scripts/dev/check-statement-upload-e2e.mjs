@@ -15,6 +15,7 @@ import ts from 'typescript';
 import { onRequest } from '../../functions/api/statement-uploads.js';
 import { inboxService, localGit, readControl, writeControl } from './statement-e2e-git.mjs';
 import { cleanUploadPath } from '../../shared/statementInbox.mjs';
+import { fetchViewJson } from '../lib/viewJson.mjs';
 const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '../..');
 const workspace = path.resolve(process.argv[2] || '.cache/build-copies/statement-upload-e2e');
 assert.ok(workspace.startsWith(path.join(root, '.cache') + path.sep));
@@ -261,7 +262,7 @@ try {
   for (const uploaded of inboxLog().batches.flatMap(b => b.files)) for (const version of uploaded.documentVersions.filter(v => uploaded.docKeys.includes(v.document))) {
     const entry = publication.statementDocuments.find(d => d.document === version.document && d.revision === version.revision);
     assert.ok(entry, 'Published manifest attests to this exact uploaded document version');
-    const provenance = await (await fetch(baseURL + '/views/' + published.revision + '/' + entry.evidence)).json();
+    const provenance = await fetchViewJson(baseURL + '/views/' + published.revision + '/' + entry.evidence);
     assert.equal(provenance.source.sha256, hash(uploadedFixture(uploaded.name).bytes), 'The published source checksum belongs to these exact uploaded bytes');
     assert.ok(provenance.receipt, 'The published document retains its immutable delivery receipt');
   }

@@ -1,5 +1,6 @@
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { readViewJson } from "../../../scripts/lib/viewJson.mjs";
 import ExcelJS from "exceljs";
 import { buildConsolidatedSheet, holdingRecordsFrom, deriveHoldingLedger, CONSOLIDATED_VIEW, TRANSACTIONS, type ConsolidatedBook } from "../consolidatedSheet";
 import { isCashIncomeKind } from "../../../shared/incomeKind.mjs";
@@ -11,7 +12,7 @@ import revision from "../../data/readModels.json";
 const manifest = JSON.parse(readFileSync("public/audit/manifest.json", "utf8"));
 const docs: ArchiveDoc[] = manifest.map((d: { docKey: string }) => JSON.parse(readFileSync(`public/audit/${d.docKey}/document.json`, "utf8")));
 const book = buildConsolidatedSheet(docs);
-assert.deepEqual(JSON.parse(readFileSync(`public/views/${revision.revision}/consolidated/book.json`, "utf8")), JSON.parse(JSON.stringify(book)), "build output is the complete deterministic projection");
+assert.deepEqual(readViewJson(`public/views/${revision.revision}/consolidated/book.json`), JSON.parse(JSON.stringify(book)), "build output is the complete deterministic projection");
 const sheet = (name: string, b: ConsolidatedBook = book) => b.tabs.find(t => t.name === name)!;
 const idx = (name: string, key: string, b = book) => { const i = sheet(name, b).columns.findIndex(c => c.key === key); assert.ok(i >= 0, `${name} has a ${key} column`); return i; };
 const value = (name: string, row: number, key: string, b = book) => sheet(name, b).rows[row].values[idx(name, key, b)];
