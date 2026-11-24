@@ -678901,8 +678901,22 @@
         ]
       },
       {
+        "security": "Finolex Cables Ltd",
+        "securityKey": "finolex-cables",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+        ]
+      },
+      {
         "security": "NICCO CORPORATION LIMITED EQ NEW FV RS. 2/",
         "securityKey": "nicco",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+        ]
+      },
+      {
+        "security": "Paramount Communications Ltd",
+        "securityKey": "paramount-communications",
         "docs": [
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
         ]
