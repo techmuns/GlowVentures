@@ -15753,6 +15753,82 @@
   ]
  },
  {
+  "docKey": "icici-bank-nsdl-demat-49794950-2026-03-10-transaction-statement-trade-book",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "49794950",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-03-10",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+  "pages": 1,
+  "sections": [
+   "trade-book",
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 4,
+  "twinOf": "icici-bank-nsdl-demat-49794950-2026-03-10-transaction-statement",
+  "fileKey": "icici-bank-nsdl-demat-49794950-2026-03-10-transaction-statement-trade-book",
+  "label": "ICICI Bank (NSDL demat) · 49794950 · transaction-statement",
+  "fy": "2026-03-10",
+  "source": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+  "sheets": [
+   {
+    "key": "trade-book",
+    "name": "trade book",
+    "rows": 32,
+    "cols": 7
+   },
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "icici-bank-nsdl-demat-49794950-2026-11-03-transaction-statement-trade-book",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "49794950",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-11-03",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+  "pages": 1,
+  "sections": [
+   "trade-book",
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "twinOf": "icici-bank-nsdl-demat-49794950-2026-11-03-transaction-statement",
+  "fileKey": "icici-bank-nsdl-demat-49794950-2026-11-03-transaction-statement-trade-book",
+  "label": "ICICI Bank (NSDL demat) · 49794950 · transaction-statement",
+  "fy": "2026-11-03",
+  "source": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+  "sheets": [
+   {
+    "key": "trade-book",
+    "name": "trade book",
+    "rows": 76,
+    "cols": 7
+   },
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",
   "provider": "Helios Mutual Fund",
   "accountNo": "10355977",

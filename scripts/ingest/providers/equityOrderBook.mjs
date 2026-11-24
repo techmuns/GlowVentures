@@ -205,6 +205,91 @@ export function extract({ grid, meta = {} }) {
 const ENGAGEMENT_PREFIX = "equity order book";
 const isOrderBook = (d) => d.reportType === REPORT_TYPE && String(d.providerEngagement ?? "").startsWith(ENGAGEMENT_PREFIX);
 
+/** The order number `extract` writes into every trade's description. */
+const orderRefOf = (t) => /(?:^|: )order (\S+) at /.exec(t.description ?? "")?.[1] ?? null;
+const chargesOf = (t) => (t.stt ?? 0) + (t.otherCharges ?? 0);
+const considerationOf = (t) => t.unitPrice * t.quantity;
+const money = (n) => Math.round(n * 100) / 100;
+/**
+ * The trade book prints no STT, so every trade it yields carries `stt: null`; the
+ * order book prints STT on every row (zero included), so none of its trades does.
+ */
+const isTradeBookLayout = (d) => isOrderBook(d) && d.transactions?.length > 0 && d.transactions.every((t) => t.stt == null);
+
+/**
+ * A TRADE BOOK WHOSE EVERY TRADE IS AN ORDER BOOK'S IS ITS WITNESS (Stage 10qg).
+ *
+ * Ajay's ICICI trade books (FY2025-26; till 17 Nov 2026) are the same 31 and 75
+ * trades as the two order books already read for 49794950: each row carries an
+ * order number one order book carries, on the same date and side, for the same
+ * quantity, consideration to the paisa and total charges — but with less (no STT
+ * apart) and under ICICI Direct's own symbols (`YASHIG` for `YASHHV`), so the
+ * dated-row dedupe, which keys on the security, would count every trade twice.
+ *
+ * So the pair is struck only where EVERY trade of the trade book matches a trade
+ * of ONE order book of the same account on all five; the trade book is then
+ * archived with its rows and NO facts, `twinOf` naming that order book, keyed
+ * `<order book>-trade-book`. A trade book that shares some trades with an order
+ * book and not others, or disagrees on any figure, is refused whole — its trades
+ * emptied and the gap named, which check:reads fails — rather than unioned, which
+ * would count the shared trades twice. A trade book no order book overlaps (Aarti's
+ * 36773776, which has no order book) is the account's record and is left as it is.
+ */
+export function pairTradeBooks(docs) {
+  let paired = 0;
+  const books = docs.filter((d) => isOrderBook(d) && !d.twinOf);
+  for (const tb of books.filter(isTradeBookLayout)) {
+    const peers = books.filter((p) => p !== tb && p.provider === tb.provider && p.accountNo === tb.accountNo && !isTradeBookLayout(p));
+    const byRef = new Map();
+    for (const p of peers) for (const t of p.transactions ?? []) {
+      const ref = orderRefOf(t);
+      if (ref) byRef.set(ref, [...(byRef.get(ref) ?? []), { p, t }]);
+    }
+    const hits = tb.transactions.map((t) => ({ t, ref: orderRefOf(t), cands: byRef.get(orderRefOf(t)) ?? [] }));
+    if (!hits.some((h) => h.cands.length)) continue;
+
+    const agrees = (a, b) => a.date === b.date && a.side === b.side && a.quantity === b.quantity
+      && Math.abs(considerationOf(a) - considerationOf(b)) < 0.01 && Math.abs(chargesOf(a) - chargesOf(b)) < 0.02;
+    // The account's order books can overlap each other (49794950's 27 Oct export
+    // and its "Apr 26 to date" report share 73 trades), so a trade may agree with
+    // a trade in more than one of them: what matters is ONE order book carrying
+    // every trade of the trade book.
+    const matched = hits.map((h) => ({ ...h, m: h.cands.filter((c) => agrees(c.t, h.t)) }));
+    const bad = matched.filter((h) => !h.m.length);
+    const whole = peers.filter((p) => matched.every((h) => h.m.some((c) => c.p === p)))
+      .sort((a, b) => a.transactions.length - b.transactions.length || (a.docKey < b.docKey ? -1 : 1));
+    if (bad.length || !whole.length) {
+      tb.warnings.push({
+        code: "trade-book-overlaps-order-book",
+        detail: `${hits.filter((h) => h.cands.length).length} of this trade book's ${hits.length} trades carry an order number an order book of ${tb.accountNo} also carries, but `
+          + (bad.length
+            ? `${bad.length} match no order-book trade on date, side, quantity, consideration and charges (${bad.slice(0, 6).map((h) => `${h.t.security} ${h.t.date} order ${h.ref ?? "—"}`).join("; ")}${bad.length > 6 ? "; …" : ""})`
+            : "no one order book carries all of them")
+          + ". Read beside the order books its shared trades would be counted twice, so none of its trades is read until every one ties to one order book.",
+      });
+      tb.transactions = [];
+      continue;
+    }
+    const ob = whole[0];
+    const was = tb.docKey;
+    const rows = tb.transactions.map((t) => [t.date, t.security, t.side, t.quantity, money(considerationOf(t)), t.otherCharges, orderRefOf(t)]);
+    const twinTrade = (h) => h.m.find((c) => c.p === ob).t;
+    const symbols = [...new Set(matched.filter((h) => twinTrade(h).securityKey !== h.t.securityKey).map((h) => `${h.t.security} = ${twinTrade(h).security}`))];
+    tb.warnings.unshift({
+      code: "witness-of",
+      detail: `every one of this trade book's ${rows.length} trades is a trade of ${ob.docKey} (${ob.sourcePath}) — the same order number, date, side, quantity, consideration to the paisa and total charges — so it is read as that order book's witness and adds no facts; the order book also splits out STT, which this export does not.`
+        + (symbols.length ? ` It prints ICICI Direct's own symbols: ${symbols.join("; ")}.` : ""),
+    });
+    tb.sections = { ...(tb.sections ?? {}), "trade-book": { name: "trade book", rows: [["Date", "Symbol", "Side", "Quantity", "Consideration", "Charges", "Order"], ...rows] } };
+    tb.transactions = [];
+    tb.twinOf = ob.docKey;
+    tb.docKey = `${ob.docKey}-trade-book`;
+    for (const k of ["totals", "flows"]) if (tb[k]?.source === was) tb[k] = { ...tb[k], source: tb.docKey };
+    paired++;
+  }
+  return paired;
+}
+
 /**
  * A TRADE NAMED BY ITS SYMBOL TAKES THE NAME A STATEMENT PRINTS FOR ITS ISIN.
  *

@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T14:09:09.215Z",
+  "generatedAt": "2026-11-24T14:22:23.180Z",
   "sourceDir": "source",
   "counts": {
-    "files": 531,
-    "pdfs": 518,
+    "files": 533,
+    "pdfs": 520,
     "nonPdf": 13,
-    "classified": 443,
+    "classified": 445,
     "unclassified": 88,
     "encrypted": 48,
     "fromArchives": 413,
     "archivesExpanded": 54,
-    "pages": 2266
+    "pages": 2268
   },
   "reportTypes": [
     "holdings",
@@ -10480,6 +10480,50 @@
       "matchedBy": "equity trade book settling into IN302679-36773776"
     },
     {
+      "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "fileName": "Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "bytes": 132608,
+      "size": "129.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302902-49794950"
+    },
+    {
+      "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+      "fileName": "Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+      "bytes": 287232,
+      "size": "280.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302902-49794950"
+    },
+    {
       "path": "source/november-2026/HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "fileName": "HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "bytes": 280671,
@@ -16591,13 +16635,31 @@
                     "sections": [
                       "transaction-statement"
                     ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+                    "pages": 1,
+                    "size": "129.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+                    "pages": 1,
+                    "size": "280.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
                   }
                 ]
               },
-              "fileCount": 2
+              "fileCount": 4
             }
           },
-          "fileCount": 2
+          "fileCount": 4
         },
         "(unidentified)": {
           "owner": null,
@@ -16655,7 +16717,7 @@
           "fileCount": 3
         }
       },
-      "fileCount": 7
+      "fileCount": 9
     },
     "ICICI Prudential Mutual Fund": {
       "accounts": {
@@ -18630,6 +18692,18 @@
       ]
     },
     {
+      "provider": "ICICI Bank (NSDL demat)",
+      "account": "49794950",
+      "asOf": "(unidentified)",
+      "fileCount": 4,
+      "reportTypes": [
+        "transaction-statement"
+      ],
+      "duplicateTypes": [
+        "transaction-statement"
+      ]
+    },
+    {
       "provider": "Marathon Trends Advisory Pvt Ltd",
       "account": "5110758",
       "asOf": "2026-09-09",
@@ -19148,18 +19222,6 @@
     {
       "provider": "ICICI Bank (NSDL demat)",
       "account": "36773776",
-      "asOf": "(unidentified)",
-      "fileCount": 2,
-      "reportTypes": [
-        "transaction-statement"
-      ],
-      "duplicateTypes": [
-        "transaction-statement"
-      ]
-    },
-    {
-      "provider": "ICICI Bank (NSDL demat)",
-      "account": "49794950",
       "asOf": "(unidentified)",
       "fileCount": 2,
       "reportTypes": [

@@ -1510,6 +1510,8 @@ export function backfillStatementDocuments(docs, grids = new Map()) {
   backfillAccountNumbers(docs);
   backfillSoleAccount(docs);
   backfillOwners(docs);
+  // Before the naming, so a witness keeps the symbols it prints in its rows.
+  equityOrderBook.pairTradeBooks(docs);
   equityOrderBook.nameTradesByIsin(docs);
   const scanNamed = nameScannedHoldings(docs);
   const renamed = backfillSecurityNames(docs);

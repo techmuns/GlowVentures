@@ -512,3 +512,25 @@ DP `IN302679` joins `DEPOSITORY_PARTICIPANTS`.
 
 Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged. `check:reads` and
 `test:ingest` pass; the order book and HDFC tapes read unchanged.
+
+### Stage 10qh — Ajay's ICICI trade books are witnesses of his order books, never a second set of trades
+
+`source/november-2026-n/icici-ajay/` adds Ajay's two ICICI trade books for 49794950 (FY2025-26, 31
+trades; till 17 Nov 2026, 75). Every trade is one the order books of `november-2026-i` already carry —
+the same order number, date, side, quantity, consideration to the paisa and total charges — with less
+(no STT apart) and under ICICI Direct's own symbols (`YASHIG` for `YASHHV`, `SMACOW`, `EMAPAR`). The
+dated-row dedupe keys on the security, so read as documents they would have counted every trade twice.
+
+- `equityOrderBook.pairTradeBooks` (run in `backfillStatementDocuments`, so the rapid upload pairs too)
+  makes a trade book the witness of ONE order book of the same account carrying an agreeing trade for
+  every one of its trades: rows kept in its `trade-book` section, no facts, `twinOf` naming the order
+  book, keyed `<order book>-trade-book`. The account's own order books overlap (the 27 Oct export and
+  the "Apr 26 to date" report share 73 trades), which a first "exactly one match" rule refused — the
+  rule is one order book carrying them ALL.
+- A trade book sharing some trades with an order book and not others, or disagreeing on any figure,
+  is emptied and named `trade-book-overlaps-order-book` (a read gap — check:reads fails) rather than
+  unioned. Aarti's trade books, with no order book on 36773776, stay her account's record.
+- `brokerExports.test.mjs` covers the pair, overlapping order books, a split that no one order book
+  carries, an extra trade, a rupee off, and no order book at all.
+
+`glowData.ts` is byte-identical; `check:reads`, `coverage:source` and `test:ingest` pass.

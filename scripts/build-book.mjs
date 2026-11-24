@@ -2518,9 +2518,9 @@ function build(archived, archiveCount = archived.length, references = {}) {
   if (witnesses.length) {
     const byProvider = new Map();
     for (const w of witnesses) byProvider.set(w.provider, (byProvider.get(w.provider) ?? 0) + 1);
-    notes.push(`${witnesses.length} spreadsheet export(s) are witnesses of the PDF beside each (\`twinOf\`) and are not documents of this book — `
+    notes.push(`${witnesses.length} export(s) are witnesses of the document each names (\`twinOf\`) — a spreadsheet beside its PDF, or a trade book whose every trade is an order book's — and are not documents of this book — `
       + [...byProvider].map(([p, n]) => `${p} ${n}`).join(", ")
-      + `. Each carries no facts; every figure in it was checked against its PDF at extraction (docs/EXTRACTION-REPORT.md).`);
+      + `. Each carries no facts; every figure in it was checked against that document at extraction (docs/EXTRACTION-REPORT.md).`);
   }
   // Ajay's Motilal demat 1201090012539150: its 31 Oct holding statement is read
   // and archived for provenance, but it is NOT grouped into the account's own

@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-24T14:01:21.527Z",
+  "generatedAt": "2026-11-24T14:16:02.794Z",
   "summary": {
-    "documents": 496,
-    "parsed": 486,
+    "documents": 498,
+    "parsed": 488,
     "partial": 0,
     "failed": 10,
     "rowSumChecks": 466,
@@ -28,7 +28,7 @@
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 486,
+    "pdfsFound": 488,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 486,
+    "parsed": 488,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -795,7 +795,7 @@
       },
       "ICICI Bank (NSDL demat)": {
         "transaction-statement": {
-          "ok": 5,
+          "ok": 7,
           "partial": 0,
           "failed": 0
         },
