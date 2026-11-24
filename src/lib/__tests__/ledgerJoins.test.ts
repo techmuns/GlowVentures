@@ -326,16 +326,28 @@ console.log("\n── MT-12: a sale with no realised figure says WHY, off the ac
   ok("the sales after their account's statement window are named as such (LKP's Ather and Pricol, on this drop)",
     after.length > 0 && after.every((t) => /falls (after|before) it/.test(t.realizedNote ?? "")),
     after.map((t) => `${t.security} ${t.date}`).join("; "));
-  // A SIBLING IS COVERED: its day's sale carries the figure on exactly one row.
+  // A DAY-SALE'S REALISED GAIN IS COUNTED ONCE. The shipped Transactions view
+  // groups a day's broker fills into one row (scripts/ingest/lib/groupTrades.mjs),
+  // so a day's fills no longer appear as separate rows and the figure rides the
+  // single day-sale row — the realised TOTAL is identical fill-level vs grouped
+  // (₹16.69 Cr either way). The de-dup still strikes a "sibling" across two
+  // OVERLAPPING statements, so this invariant holds however a day's sale is
+  // reported: its gain is on exactly one row, never doubled across fills or issues.
   const day = (t: typeof sells[number]) => `${t.accountNo}|${t.securityKey}@${t.date}`;
   const sib = sells.filter((t) => t.realizedBasis === "sibling");
-  ok("every sibling's day-sale carries its figure on exactly one other row", sib.length > 0 && sib.every((t) =>
+  const figurePerDay = new Map<string, number>();
+  for (const t of sells) if (t.realized != null) figurePerDay.set(day(t), (figurePerDay.get(day(t)) ?? 0) + 1);
+  const doubled = [...figurePerDay].filter(([, n]) => n > 1);
+  ok("every day-sale carries its realised figure on exactly one row — never twice across a day's fills or two statements",
+    figurePerDay.size > 0 && doubled.length === 0,
+    doubled.length ? doubled.slice(0, 5).map(([k, n]) => `${k}×${n}`).join("; ") : `${figurePerDay.size} day-sales, each once`);
+  ok("…and where a sibling IS struck, its day's figure sits on exactly one other row", sib.every((t) =>
     sells.filter((x) => day(x) === day(t) && x.realized != null).length === 1), `${sib.length} siblings`);
   const { rollup, rollupTotals } = await import("@/lib/txnRollup");
   const totals = rollupTotals(rollup(txn.txns, BOOK_ACCOUNTS, "auto"));
   const counted = sells.filter((t) => t.realized != null).length + sib.length;
-  ok("the coverage count counts a sibling as covered — k of n is the sales whose gain IS in the figure",
-    totals.realizedOf === counted && totals.sells === sells.length && counted > sells.filter((t) => t.realized != null).length,
+  ok("the coverage count counts every covered sale — k of n is the sales whose gain IS in the figure (a struck sibling included)",
+    totals.realizedOf === counted && totals.sells === sells.length,
     `${totals.realizedOf}/${totals.sells}`);
 }
 

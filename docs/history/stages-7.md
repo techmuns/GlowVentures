@@ -435,3 +435,34 @@ Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged.
 
 `check:reads`, `statements:verify`, `test:ingest`, `test:family`, `check:financial-integrity`
 and the byte-identical rebuild all pass.
+
+### Stage 10qf — the shipped read-model views group a day's broker fills into one row: fast to build, under Cloudflare's cap, every rupee kept
+
+The Transactions sheet and the per-holding ledgers are the heavy views, and the two historical
+trade books (Stage 10qe) pushed `consolidated/book.json` to 25.49 MiB — over Cloudflare Pages'
+25 MiB static-asset cap — and the rapid publisher's rebuild to 58 s, past the 30 s "Load latest
+dashboard" gate the upload e2e waits on. Compression (the prior commits) got the BYTES down; this
+gets the ROW COUNT down, and makes the publish fast.
+
+`scripts/ingest/lib/groupTrades.mjs` collapses a day's broker fills for one
+account·security·side·exchange·asset·ISIN into a single row — quantity and every money column
+summed, the unit price the weighted average, `N fills on DATE combined` in the description. It runs
+on the VIEW documents only, in both callers (`build-read-models.mjs` and the rapid publisher), so the
+browser's Transactions sheet and every holding ledger show one row per day-sale. The archive,
+provenance, canonical documents and the financial-integrity graph keep every fill.
+
+- `consolidated/book.json` 25.49 → 8.8 MiB; the Transactions sheet 38,678 → 11,628 rows;
+  `build:views` 58 s → 16.6 s.
+- Same-day grouping is FIFO/XIRR-identical (same date, same total cash), so no return moves. PROVEN
+  against the archive: the realised-gain total is **₹16.69 Cr** fill-level and grouped alike, the same
+  1,165 sales carry a figure, and no day-sale's gain sits on more than one row either way — the de-dup
+  still strikes a sibling across two overlapping statements, so a day's gain is never counted twice
+  however it is reported.
+- The 4 fill-level "sibling" rows (a day's extra fills, their gain already on the first row) collapse
+  into their day-sale row; `ledgerJoins.test` now asserts the anti-double-count invariant directly
+  rather than the fill-level artifact. `archiveLedger.ts` groups on each loader call, so the in-place
+  mutation tests still see their edits.
+
+Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged.
+
+`test:family` (every suite) and `build:views` pass; `consolidated/book.json` is 8.8 MiB.

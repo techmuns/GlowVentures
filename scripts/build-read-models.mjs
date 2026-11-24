@@ -8,6 +8,7 @@ import { createHash } from 'node:crypto';
 import { gzipSync } from 'node:zlib';
 import { build } from 'esbuild';
 import { archiveRevision, documentEvidence, positionEvidenceReader, safeKey, digest } from './ingest/lib/publication.mjs';
+import { groupTradeFillsAll } from './ingest/lib/groupTrades.mjs';
 const root = process.cwd();
 const compiled = await build({ stdin: { contents: 'export * from "./src/lib/ledgerModel"; export { buildConsolidatedSheet, deriveHoldingLedgers, deriveHoldingLedger } from "./src/lib/consolidatedSheet"; export { investedOnOf } from "./src/lib/investedOn"; export * from "./src/data/glowData";', resolveDir: root }, bundle: true, write: false, format: 'esm', platform: 'node', alias: { '@': path.join(root, 'src') }, logLevel: 'error' });
 const model = await import(`data:text/javascript;base64,${Buffer.from(compiled.outputFiles[0].text).toString('base64')}`);
@@ -15,6 +16,12 @@ const read = async (p) => JSON.parse(await fs.readFile(path.join(root, 'public',
 const manifest = await read('audit/manifest.json');
 if (manifest.some(d => !safeKey(d.docKey))) throw new Error('Unsafe archive document key');
 const docs = await Promise.all(manifest.map(d => read(`audit/${d.docKey}/document.json`)));
+// The Transactions sheet and the ledger show one row per account·security·day·side
+// (broker fills collapsed; scripts/ingest/lib/groupTrades.mjs). Every rupee is
+// preserved and same-day grouping is FIFO/XIRR-identical, so this slims the heavy
+// views without moving a figure. The archive, provenance, canonical documents and
+// the financial graph keep every fill. The rapid publisher groups the same way.
+const viewDocs = groupTradeFillsAll(docs);
 const outputs = new Map();
 const put = (name, value) => outputs.set(name, JSON.stringify(value));
 // These are backend audit endpoints served by the existing password gate. The
@@ -59,16 +66,16 @@ put('publication.json', { schemaVersion: 1, archiveRevision: archiveRevision(doc
   canonical: 'canonical/book.json', positions: 'provenance/positions.json', financialIntegrity: 'financial/integrity.json',
   overlays: { livePrices: 'Quotes and NAVs retain their own provider/time; they do not overwrite the statement evidence.',
     enteredData: 'Entered capital calls and investment profiles retain their separate dashboard-store history.' } });
-put('ledger/transactions.json', model.deriveTransactions(docs));
-put('ledger/lots.json', model.deriveRealisedLots(docs));
-put('ledger/income.json', model.deriveIncome(docs));
-put('ledger/sales.json', model.deriveSales(docs));
-const consolidated = model.buildConsolidatedSheet(docs);
+put('ledger/transactions.json', model.deriveTransactions(viewDocs));
+put('ledger/lots.json', model.deriveRealisedLots(viewDocs));
+put('ledger/income.json', model.deriveIncome(viewDocs));
+put('ledger/sales.json', model.deriveSales(viewDocs));
+const consolidated = model.buildConsolidatedSheet(viewDocs);
 put('consolidated/book.json', consolidated);
 const keys = new Set([...model.BOOK_POSITIONS.map(p => p.securityKey), ...docs.flatMap(d => ['transactions','capitalGains','holdings','income','openLots'].flatMap(k => (d[k] || []).map(r => r.securityKey)))]);
 const stockKeys = [...keys].filter(Boolean).sort();
 // Each holding's ledger carries its rows of the sheet above (Stage 10lt).
-for (const [key, ledger] of Object.entries(model.deriveHoldingLedgers(docs, stockKeys, consolidated))) {
+for (const [key, ledger] of Object.entries(model.deriveHoldingLedgers(viewDocs, stockKeys, consolidated))) {
   if (!/^[a-z0-9-]+$/.test(key)) throw new Error(`Invalid security key: ${key}`);
   put(`ledger/stocks/${key}.json`, ledger);
 }

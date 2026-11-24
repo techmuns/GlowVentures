@@ -4,6 +4,7 @@ import { createHash } from 'node:crypto';
 import { prepareRapidStatement } from './rapid-core.mjs';
 import { applyUpdates, isBatchId, extOf } from '../../shared/statementInbox.mjs';
 import { digest, documentEvidence, positionEvidenceReader } from './lib/publication.mjs';
+import { groupTradeFillsAll } from './lib/groupTrades.mjs';
 import { unlockPdf, previewKey } from '../lib/statementPreviewPdf.mjs';
 import { describePreview, previewKeyBytes, sealPreview } from '../../shared/statementPreviewCrypto.mjs';
 import { VersionConflict } from './runtime-store.mjs';
@@ -157,9 +158,12 @@ export function rapidProcessor({ store, inbox, initial, references, instantiate,
       const model = instantiate(candidate.book);
       // Validate the core reporting projections before publishing, while stock
       // ledgers are derived lazily against this same immutable book.
-      model.deriveTransactions(candidate.documents); model.deriveRealisedLots(candidate.documents);
-      model.deriveIncome(candidate.documents); model.deriveSales(candidate.documents);
-      model.buildConsolidatedSheet(candidate.documents);
+      // The Transactions sheet and ledger group broker fills per day (groupTrades.mjs),
+      // the same slimming the static build applies, so the published views match it.
+      const viewDocs = groupTradeFillsAll(candidate.documents);
+      model.deriveTransactions(viewDocs); model.deriveRealisedLots(viewDocs);
+      model.deriveIncome(viewDocs); model.deriveSales(viewDocs);
+      model.buildConsolidatedSheet(viewDocs);
       candidate = { ...current, ...candidate, records, manifest, originals, previews };
       delete candidate.timings; delete candidate.duplicates; delete candidate.held;
     } else candidate = current;
@@ -252,9 +256,9 @@ export function rapidProcessor({ store, inbox, initial, references, instantiate,
           tranches: snap.book.BOOK_POSITION_TRANCHES[`${p.accountId}|${p.securityKey}`] ?? null } } }));
       const simple = { 'ledger/transactions.json': 'deriveTransactions', 'ledger/lots.json': 'deriveRealisedLots',
         'ledger/income.json': 'deriveIncome', 'ledger/sales.json': 'deriveSales', 'consolidated/book.json': 'buildConsolidatedSheet' };
-      if (simple[name]) return model[simple[name]](snap.documents);
+      if (simple[name]) return model[simple[name]](groupTradeFillsAll(snap.documents));
       const stock = /^ledger\/stocks\/([a-z0-9-]+)\.json$/.exec(name);
-      if (stock) return model.deriveHoldingLedger(snap.documents, stock[1]);
+      if (stock) return model.deriveHoldingLedger(groupTradeFillsAll(snap.documents), stock[1]);
       if (name === 'fund-disclosures.json') return model.deriveFundDisclosures(snap.documents, new Set(snap.book.BOOK_POLYCAB.map(p => p.securityKey)));
       if (name === 'statement-securities.json') return model.deriveStatementSecurities(snap.documents, {
         keys: new Set(snap.book.BOOK_POLYCAB.map(p => p.securityKey)),
