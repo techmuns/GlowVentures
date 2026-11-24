@@ -404,6 +404,13 @@ export const PRECEDENCE = {
     "Aditya Birla Sun Life Mutual Fund", "Kotak Mahindra Mutual Fund",
     "Mirae Asset Mutual Fund", "HDFC Mutual Fund", "ICICI Prudential Mutual Fund", "Mutual fund folio",
     "Invesco Mutual Fund", "Motilal Oswal Mutual Fund", "Bandhan Mutual Fund",
+    // DSP's since-inception account statement, every scheme redeemed to nil
+    // (providers/dspFolio.mjs, Stage 10qj). Its `holdings` are the redeemed-to-nil
+    // closing balances — a MEASURED zero, read like any other folio's. Its
+    // transaction ledger stays archival (Data Audit / Statement Library) and is
+    // deliberately NOT named here for `cashFlows`: a redeemed folio's historical
+    // purchases and switches are not reopened as capital against the live book.
+    "DSP Mutual Fund",
   ].map((name) => [name, {
     holdings:      { reportType: "holdings", note: "the folio statement's own scheme blocks." },
     quantity:      { reportType: "holdings", note: "closing unit balance." },

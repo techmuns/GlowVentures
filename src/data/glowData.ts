@@ -14,18 +14,18 @@ import type {
 } from "@/lib/types";
 
 /** Newest report date across all accounts. Individual accounts can be older. */
-export const BOOK_AS_OF = "2026-11-17";
+export const BOOK_AS_OF = "2026-11-19";
 
 export const BOOK_SUMMARY: BookSummary = {
-  "asOf": "2026-11-17",
+  "asOf": "2026-11-19",
   "listedValue": 8125910119.53,
   "privateValue": 2799276758.81,
   "unplacedValue": 0,
   "totalValue": 10925186878.34,
-  "positionsCount": 507,
+  "positionsCount": 513,
   "entitiesCount": 11,
   "startupsCount": 0,
-  "accountsCount": 96
+  "accountsCount": 98
 };
 
 /** Account registry — one row per (provider, account no). Positions join on accountId. */
@@ -535,6 +535,46 @@ export const BOOK_ACCOUNTS: Account[] = [
           "carnelian-bharat-amritkaal-fund-4551-2026-07-31-holdings"
         ]
       }
+    }
+  },
+  {
+    "accountId": "dsp-mutual-fund-5799104",
+    "provider": "DSP Mutual Fund",
+    "accountNo": "5799104",
+    "ownerId": "ajay-jaisinghani",
+    "owner": "Ajay Jaisinghani",
+    "strategy": null,
+    "engagement": "Direct",
+    "providerEngagement": "DSP Mutual Fund folio (distributed by Motilal Oswal Wealth, ARN INP000004409)",
+    "members": [],
+    "asOf": "2026-11-19",
+    "inceptionDate": null,
+    "capitalRecordTo": "2026-11-19",
+    "custodian": "DSP Mutual Fund",
+    "noPositionsReason": null,
+    "demat": {
+      "printed": null,
+      "reason": "the statement read for DSP Mutual Fund 5799104 prints no DP ID or Client ID"
+    }
+  },
+  {
+    "accountId": "dsp-mutual-fund-5827311",
+    "provider": "DSP Mutual Fund",
+    "accountNo": "5827311",
+    "ownerId": "ankita-jaisinghani",
+    "owner": "Ankita Jaisinghani",
+    "strategy": null,
+    "engagement": "Direct",
+    "providerEngagement": "DSP Mutual Fund folio (distributed by Motilal Oswal Wealth, ARN INP000004409)",
+    "members": [],
+    "asOf": "2026-11-19",
+    "inceptionDate": null,
+    "capitalRecordTo": "2026-11-19",
+    "custodian": "DSP Mutual Fund",
+    "noPositionsReason": null,
+    "demat": {
+      "printed": null,
+      "reason": "the statement read for DSP Mutual Fund 5827311 prints no DP ID or Client ID"
     }
   },
   {
@@ -4809,6 +4849,384 @@ export const BOOK_POSITIONS: Position[] = [
           "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-10-31",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+      "pointer": "/holdings/2"
+    },
+    "securityKey": "dsp-liquid-fund-direct-plan-idcw-daily-reinvest-idcw",
+    "security": "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+    "symbol": null,
+    "isin": "INF740KA1OB6",
+    "accountId": "dsp-mutual-fund-5799104",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-1d670fac03bd2e8014427f25",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "dsp-mid-cap-fund-direct-plan-growth",
+    "security": "DSP Mid Cap Fund - Direct Plan - Growth",
+    "symbol": null,
+    "isin": "INF740K01PX1",
+    "accountId": "dsp-mutual-fund-5799104",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-b136d3af524269bba18e8789",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+      "pointer": "/holdings/1"
+    },
+    "securityKey": "dsp-overnight-fund-dir-growth",
+    "security": "DSP Overnight Fund - Dir - Growth",
+    "symbol": null,
+    "isin": "INF740KA1MC8",
+    "accountId": "dsp-mutual-fund-5799104",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-8c41f6f0ee5778123ce37674",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+      "pointer": "/holdings/2"
+    },
+    "securityKey": "dsp-liquid-fund-direct-plan-idcw-daily-reinvest-idcw",
+    "security": "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+    "symbol": null,
+    "isin": "INF740KA1OB6",
+    "accountId": "dsp-mutual-fund-5827311",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-eefc5ef136310f98fc038383",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+      "pointer": "/holdings/0"
+    },
+    "securityKey": "dsp-mid-cap-fund-direct-plan-growth",
+    "security": "DSP Mid Cap Fund - Direct Plan - Growth",
+    "symbol": null,
+    "isin": "INF740K01PX1",
+    "accountId": "dsp-mutual-fund-5827311",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-5d0266d4e32fbad8e146436b",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+      "pointer": "/holdings/1"
+    },
+    "securityKey": "dsp-overnight-fund-dir-growth",
+    "security": "DSP Overnight Fund - Dir - Growth",
+    "symbol": null,
+    "isin": "INF740KA1MC8",
+    "accountId": "dsp-mutual-fund-5827311",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Mutual Fund",
+    "marketSide": "listed",
+    "quantity": 0,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 0,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-2d5725e41591cab431d5b632",
+      "quantityAsOf": "2026-11-19",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-19",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-19",
           "exceptions": []
         }
       }
@@ -52169,6 +52587,20 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "bookValue": 18842208.74
     },
     {
+      "accountId": "dsp-mutual-fund-5799104",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5799104",
+      "date": "2026-11-19",
+      "bookValue": 0
+    },
+    {
+      "accountId": "dsp-mutual-fund-5827311",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5827311",
+      "date": "2026-11-19",
+      "bookValue": 0
+    },
+    {
       "accountId": "franklin-india-credit-aif-10387",
       "provider": "Franklin India Credit AIF",
       "accountNo": "10387",
@@ -59390,6 +59822,34 @@ export const BOOK_CAPITAL_GAINS: EntityCG[] = [
     "absent": "no capital gain statement issued for this account in this drop"
   },
   {
+    "entity": "Ajay Jaisinghani · DSP 5799104",
+    "accountId": "dsp-mutual-fund-5799104",
+    "ownerId": "ajay-jaisinghani",
+    "realisedST": null,
+    "realisedLT": null,
+    "unrealisedST": null,
+    "unrealisedLT": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "lots": 0,
+    "source": null,
+    "absent": "no capital gain statement issued for this account in this drop"
+  },
+  {
+    "entity": "Ankita Jaisinghani · DSP 5827311",
+    "accountId": "dsp-mutual-fund-5827311",
+    "ownerId": "ankita-jaisinghani",
+    "realisedST": null,
+    "realisedLT": null,
+    "unrealisedST": null,
+    "unrealisedLT": null,
+    "periodFrom": null,
+    "periodTo": null,
+    "lots": 0,
+    "source": null,
+    "absent": "no capital gain statement issued for this account in this drop"
+  },
+  {
     "entity": "Ajay Jaisinghani · Franklin 10387",
     "accountId": "franklin-india-credit-aif-10387",
     "ownerId": "ajay-jaisinghani",
@@ -62268,6 +62728,16 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
     "record": null,
     "gap": "Opening valuation and complete dated cash flows are missing"
   },
+  "dsp-mutual-fund-5799104": {
+    "latestValuationDate": "2026-11-19",
+    "record": null,
+    "gap": "Opening valuation and complete dated cash flows are missing"
+  },
+  "dsp-mutual-fund-5827311": {
+    "latestValuationDate": "2026-11-19",
+    "record": null,
+    "gap": "Opening valuation and complete dated cash flows are missing"
+  },
   "franklin-india-credit-aif-10387": {
     "latestValuationDate": "2026-10-21",
     "record": null,
@@ -63449,6 +63919,18 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "securityKey": "hdfc-liquid-fund-direct-plan-idcw-daily-reinvest"
   },
   {
+    "accountId": "dsp-mutual-fund-5799104",
+    "date": "2019-06-03",
+    "direction": "in",
+    "label": "Purchase - INP000004409",
+    "amount": 180000,
+    "invested": 180000,
+    "charges": null,
+    "units": 3115.804,
+    "security": "DSP Mid Cap Fund - Direct Plan - Growth",
+    "securityKey": "dsp-mid-cap-fund-direct-plan-growth"
+  },
+  {
     "accountId": "hdfc-mutual-fund-15644806",
     "date": "2019-06-03",
     "direction": "in",
@@ -63470,6 +63952,30 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "units": -15745.837,
     "security": "HDFC Liquid Fund - Direct Plan - IDCW # - Daily Reinvest",
     "securityKey": "hdfc-liquid-fund-direct-plan-idcw-daily-reinvest"
+  },
+  {
+    "accountId": "dsp-mutual-fund-5799104",
+    "date": "2019-07-10",
+    "direction": "in",
+    "label": "Purchase - INP000004409",
+    "amount": 5000000,
+    "invested": 5000000,
+    "charges": null,
+    "units": 4995.34,
+    "security": "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+    "securityKey": "dsp-liquid-fund-direct-plan-idcw-daily-reinvest-idcw"
+  },
+  {
+    "accountId": "dsp-mutual-fund-5827311",
+    "date": "2019-07-10",
+    "direction": "in",
+    "label": "Purchase - INP000004409",
+    "amount": 5000000,
+    "invested": 5000000,
+    "charges": null,
+    "units": 4995.34,
+    "security": "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+    "securityKey": "dsp-liquid-fund-direct-plan-idcw-daily-reinvest-idcw"
   },
   {
     "accountId": "hdfc-mutual-fund-15644806",
@@ -64113,6 +64619,17 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "securityKey": null
   },
   {
+    "accountId": "dsp-mutual-fund-5827311",
+    "date": "2020-08-31",
+    "direction": "out",
+    "label": "Redemption - via Online",
+    "amount": 2832259.74,
+    "invested": null,
+    "units": -2615.136,
+    "security": "DSP Overnight Fund - Dir - Growth",
+    "securityKey": "dsp-overnight-fund-dir-growth"
+  },
+  {
     "accountId": "kotak-mahindra-mutual-fund-5372722",
     "date": "2020-09-15",
     "direction": "in",
@@ -64213,6 +64730,17 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "securityKey": null
   },
   {
+    "accountId": "dsp-mutual-fund-5799104",
+    "date": "2020-11-26",
+    "direction": "out",
+    "label": "Redemption",
+    "amount": 2000000,
+    "invested": null,
+    "units": -1833.417,
+    "security": "DSP Overnight Fund - Dir - Growth",
+    "securityKey": "dsp-overnight-fund-dir-growth"
+  },
+  {
     "accountId": "kotak-mahindra-mutual-fund-5372722",
     "date": "2020-12-07",
     "direction": "in",
@@ -64256,6 +64784,17 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "units": null,
     "security": null,
     "securityKey": null
+  },
+  {
+    "accountId": "dsp-mutual-fund-5799104",
+    "date": "2021-01-06",
+    "direction": "out",
+    "label": "Redemption",
+    "amount": 220844.6,
+    "invested": null,
+    "units": -201.768,
+    "security": "DSP Overnight Fund - Dir - Growth",
+    "securityKey": "dsp-overnight-fund-dir-growth"
   },
   {
     "accountId": "kotak-mahindra-mutual-fund-7125555",
@@ -66578,6 +67117,28 @@ export const BOOK_CAPITAL_MOVES: CapitalMove[] = [
     "units": null,
     "security": null,
     "securityKey": null
+  },
+  {
+    "accountId": "dsp-mutual-fund-5799104",
+    "date": "2024-05-29",
+    "direction": "out",
+    "label": "Redemption Less STT",
+    "amount": 5180709.29,
+    "invested": null,
+    "units": -35712.393,
+    "security": "DSP Mid Cap Fund - Direct Plan - Growth",
+    "securityKey": "dsp-mid-cap-fund-direct-plan-growth"
+  },
+  {
+    "accountId": "dsp-mutual-fund-5827311",
+    "date": "2024-05-29",
+    "direction": "out",
+    "label": "Redemption Less STT",
+    "amount": 697393.38,
+    "invested": null,
+    "units": -4807.37,
+    "security": "DSP Mid Cap Fund - Direct Plan - Growth",
+    "securityKey": "dsp-mid-cap-fund-direct-plan-growth"
   },
   {
     "accountId": "kotak-mahindra-mutual-fund-7111389",

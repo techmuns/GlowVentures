@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T15:04:04.072Z",
+  "generatedAt": "2026-11-24T15:29:35.377Z",
   "sourceDir": "source",
   "counts": {
-    "files": 538,
-    "pdfs": 525,
+    "files": 540,
+    "pdfs": 527,
     "nonPdf": 13,
-    "classified": 450,
+    "classified": 452,
     "unclassified": 88,
-    "encrypted": 48,
+    "encrypted": 50,
     "fromArchives": 413,
     "archivesExpanded": 54,
-    "pages": 2305
+    "pages": 2321
   },
   "reportTypes": [
     "holdings",
@@ -10436,6 +10436,50 @@
       "matchedBy": "equity trade details report for trading ID 3110320, the account an InvestRight equity portfolio prints"
     },
     {
+      "path": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+      "fileName": "AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+      "bytes": 357572,
+      "size": "349.2 KB",
+      "pages": 8,
+      "fromArchive": false,
+      "encrypted": true,
+      "readError": null,
+      "provider": "DSP Mutual Fund",
+      "ownerName": null,
+      "accountNo": "5799104",
+      "asOfDate": "2019-06-03",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+      "fileName": "ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+      "bytes": 158273,
+      "size": "154.6 KB",
+      "pages": 8,
+      "fromArchive": false,
+      "encrypted": true,
+      "readError": null,
+      "provider": "DSP Mutual Fund",
+      "ownerName": null,
+      "accountNo": "5827311",
+      "asOfDate": "2019-07-12",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
       "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2011 to 31st March 2015.pdf",
       "fileName": "Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2011 to 31st March 2015.pdf",
       "bytes": 91669,
@@ -18127,6 +18171,57 @@
         }
       },
       "fileCount": 4
+    },
+    "DSP Mutual Fund": {
+      "accounts": {
+        "5799104": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2019-06-03": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+                    "pages": 8,
+                    "size": "349.2 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        },
+        "5827311": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2019-07-12": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+                    "pages": 8,
+                    "size": "154.6 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        }
+      },
+      "fileCount": 2
     },
     "Adviser transaction report (not a statement)": {
       "accounts": {

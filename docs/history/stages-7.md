@@ -576,3 +576,28 @@ Borosil's 2,83,018 warrants converted to equity.
 Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged; cost recovery back to 55 exact; no
 securityKey carries two ISINs. `check:reads`, `test:ingest` (new `nsdlAccount` suite; dropping the
 encumbrance side fails it) and `coverage:source` pass.
+
+### Stage 10qj — DSP Mutual Fund: two since-inception folios, read to a redeemed-to-nil measured zero
+
+`source/november-2026-n/dsp/` adds DSP's account statements for Ajay's folio 5799104 (3 Jun 2019 →
+19 Nov 2026) and Ankita's 5827311 — three schemes each (Mid Cap Direct Growth, the Liquidity/Overnight
+parking funds, a daily-IDCW liquid fund), every one redeemed to nil by 2024. `providers/dspFolio.mjs`
+reads the per-scheme transaction ledger (Opening Balance → dated Purchase/Switch/Redemption/IDCW rows →
+closing), walking each scheme's unit balance to its printed closing or refusing the block.
+
+- The statement names MOTILAL OSWAL WEALTH as its DISTRIBUTOR (ARN INP000004409), which the generic
+  classifier read as the issuer; `classify.mjs` now routes DSP on its own letterhead (dspim.com / DSP
+  MUTUAL FUND), above the bare `Motilal Oswal` rule.
+- The UNIT-BALANCE WALK is the integrity gate; units × NAV is a soft cross-check, because a switch or a
+  redemption prints the REQUESTED round-rupee amount, not units × NAV (a ₹14,00,000 switch executes as
+  19,482.522 × 71.86 = ₹14,00,013). A build-tag stamp (`EISC-…`) bled onto some rows is stripped so the
+  row still ends on its own Unit Balance.
+- A SWITCH IS INTERNAL — money moving between two schemes of one folio, not external capital; only the
+  opening Purchase and the closing Redemption are external flows. Both folios redeem to nil, so each is a
+  MEASURED zero (₹0, every scheme redeemed to nil), added to the shared MF precedence block; its
+  transaction ledger stays archival (Data Audit / Statement Library) and is not reopened as capital
+  against the live book.
+
+Total **₹1,092.52 Cr** unchanged (a redeemed folio adds no value); no established cost, value or return
+changed. `check:reads`, `test:ingest` (new `dspFolio` suite; dropping the stamp strip fails it),
+`coverage:source` and `tsc` pass. `accounts-table` ties and lists both folios.

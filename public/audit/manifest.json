@@ -15693,6 +15693,80 @@
   ]
  },
  {
+  "docKey": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+  "provider": "DSP Mutual Fund",
+  "accountNo": "5799104",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-11-19",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+  "pages": 8,
+  "sections": [
+   "ledger",
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 0,
+  "fileKey": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+  "label": "DSP Mutual Fund · 5799104 · holdings",
+  "fy": "2026-11-19",
+  "source": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+  "sheets": [
+   {
+    "key": "ledger",
+    "name": "Source unit and cash ledger",
+    "rows": 315,
+    "cols": 6
+   },
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 8,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+  "provider": "DSP Mutual Fund",
+  "accountNo": "5827311",
+  "owner": "Ankita Jaisinghani",
+  "ownerId": "ankita-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-11-19",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+  "pages": 8,
+  "sections": [
+   "ledger",
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+  "label": "DSP Mutual Fund · 5827311 · holdings",
+  "fy": "2026-11-19",
+  "source": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+  "sheets": [
+   {
+    "key": "ledger",
+    "name": "Source unit and cash ledger",
+    "rows": 318,
+    "cols": 6
+   },
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 8,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "icici-bank-nsdl-demat-36773776-2015-03-31-demat-transactions",
   "provider": "ICICI Bank (NSDL demat)",
   "accountNo": "36773776",

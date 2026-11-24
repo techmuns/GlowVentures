@@ -44,6 +44,7 @@ import * as aifDistribution from "./providers/aifDistribution.mjs";
 import * as altFunds from "./providers/altFundStatements.mjs";
 import * as mutualFundFolio from "./providers/mutualFundFolio.mjs";
 import * as folioLedger from "./providers/folioLedger.mjs";
+import * as dspFolio from "./providers/dspFolio.mjs";
 import * as bandhanFolio from "./providers/bandhanFolio.mjs";
 import * as franklinAif from "./providers/franklinAif.mjs";
 import * as schemePortfolio from "./providers/schemePortfolio.mjs";
@@ -87,6 +88,7 @@ function loadSymbolMap() {
  */
 const EXTRACTORS = Object.fromEntries([
   [bandhanFolio.PROVIDER, bandhanFolio],
+  [dspFolio.PROVIDER, dspFolio],
   ...folioLedger.PROVIDERS.map(name => [name, folioLedger]),
   ...Object.values(pms.PROVIDERS).map((p) => [p.name, pms]),
   [threeSixtyOne.PROVIDER, threeSixtyOne],

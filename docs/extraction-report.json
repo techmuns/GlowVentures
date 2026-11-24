@@ -1,11 +1,11 @@
 {
-  "generatedAt": "2026-11-24T14:55:06.229Z",
+  "generatedAt": "2026-11-24T15:17:59.846Z",
   "summary": {
-    "documents": 503,
-    "parsed": 493,
+    "documents": 505,
+    "parsed": 495,
     "partial": 0,
     "failed": 10,
-    "rowSumChecks": 466,
+    "rowSumChecks": 468,
     "totalMismatches": 151,
     "totalsMaterial": 1,
     "totalsExplained": 62,
@@ -28,7 +28,7 @@
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 493,
+    "pdfsFound": 495,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 493,
+    "parsed": 495,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -971,6 +971,13 @@
           "ok": 0,
           "partial": 0,
           "failed": 4
+        }
+      },
+      "DSP Mutual Fund": {
+        "holdings": {
+          "ok": 2,
+          "partial": 0,
+          "failed": 0
         }
       },
       "Bandhan Mutual Fund": {
@@ -8223,6 +8230,42 @@
       "severity": "rounding",
       "cause": null,
       "accruedIncome": null
+    },
+    {
+      "docKey": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5799104",
+      "asOf": "2026-11-19",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 0,
+      "printedTotal": 0,
+      "delta": 0,
+      "rowsSummed": 3,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
+    },
+    {
+      "docKey": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5827311",
+      "asOf": "2026-11-19",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 0,
+      "printedTotal": 0,
+      "delta": 0,
+      "rowsSummed": 3,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
     },
     {
       "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",

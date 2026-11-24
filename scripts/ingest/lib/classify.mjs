@@ -911,6 +911,13 @@ const ISSUER_PROVIDER_RULES = [
    * text and would otherwise claim the two trust folios.
    */
   [/Sky\s+Capital\s+Rising\s+Titans\s+Fund/i, "Sky Capital Rising Titans Fund"],
+  /**
+   * DSP's own account statement names MOTILAL OSWAL WEALTH MANAGEMENT LTD as its
+   * DISTRIBUTOR (ARN INP000004409) in the footer, so the bare `Motilal Oswal`
+   * rule below claimed it — a statement DSP issued, filed under its distributor.
+   * Matched on DSP's own letterhead (its website / fund name), above that rule.
+   */
+  [/www\.dspim\.com|DSP\s+MUTUAL\s+FUND/i, "DSP Mutual Fund"],
   [/HELIOS\s+MUTUAL\s+FUND|Helios\s+Flexi\s+Cap/i, "Helios Mutual Fund"],
   [/Motilal\s+Oswal\s+Founders\s+Fund/i, "Motilal Oswal Founders Fund"],
   [/Active\s+Momentum\s+Fund/i, "Motilal Oswal Active Momentum Fund"],
