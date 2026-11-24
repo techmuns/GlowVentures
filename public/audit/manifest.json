@@ -15693,6 +15693,66 @@
   ]
  },
  {
+  "docKey": "icici-bank-nsdl-demat-36773776-2011-04-20-transaction-statement",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "36773776",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2011-04-20",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2011-12.xls",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 2,
+  "fileKey": "icici-bank-nsdl-demat-36773776-2011-04-20-transaction-statement",
+  "label": "ICICI Bank (NSDL demat) · 36773776 · transaction-statement",
+  "fy": "2011-04-20",
+  "source": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2011-12.xls",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "icici-bank-nsdl-demat-36773776-2026-03-13-transaction-statement",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "36773776",
+  "owner": "Aarti Jaisinghani",
+  "ownerId": "aarti-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-03-13",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2025-26.xls",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 3,
+  "fileKey": "icici-bank-nsdl-demat-36773776-2026-03-13-transaction-statement",
+  "label": "ICICI Bank (NSDL demat) · 36773776 · transaction-statement",
+  "fy": "2026-03-13",
+  "source": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2025-26.xls",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",
   "provider": "Helios Mutual Fund",
   "accountNo": "10355977",

@@ -481,3 +481,34 @@ Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged.
 
 `test:family` (every suite), the publication/rapid-processor contracts (70) and `build:views`
 pass; `consolidated/book.json` is 8.8 MiB.
+
+### Stage 10qg — ICICI Direct's trade book joins the order-book reader (Aarti's 36773776 trades)
+
+`source/november-2026-n/icici-aarti/` adds Aarti's ICICI NSDL demat **36773776** trade books —
+FY2011-12 (2 trades) and FY2025-26 (29) — `TradeBook_<n>` `.xls` exports: the same executed-trade
+data the order book carries, in a different layout (`Trade Date Stock Product Buy/Sell Qty. Trade
+Price LTP Trade Value Brokerage Taxes Ordref … DP-ID`, charges split Brokerage + Taxes with no
+all-in). `equityOrderBook.mjs` now reads BOTH: every column lists both spellings, `extract` branches
+on whether an all-in column was found, `classify.mjs`'s `TRADE_BOOK_HEADER` routes it, and Aarti's
+DP `IN302679` joins `DEPOSITORY_PARTICIPANTS`.
+
+- Read in full: **KRBL 1,13,000 bought and sold** (INE001B01026, from the exchange master), **BLS
+  International 30,000 bought and sold** (INE153T01027), **7,000 Polycab sold** (`POLI` → INE455K01017
+  — keys to Polycab, caught by the promoter-block ring-fence, 0 leak into any total). The 2011 book's
+  20 ICICI Bank shares carry the symbol `ICIBAN`: the master keys it `ICICIBANK` and no statement in
+  the book names it — an honest gap.
+- KRBL and BLS are fully sold and Aarti's only holding statement is 17 Nov (post-sale), so these are
+  recorded trade history — `check:reads` reads them in full; the realised FIFO gain follows once her
+  Statement of Account dates the holdings they were sold from.
+- **An account is described by its own statement, not by a trade export that settles into it.**
+  `build-book.mjs` took `providerEngagement` from the first document in docKey order, so the
+  2026-03-13 trade book replaced 36773776's "NSDL depository account at IN302679 …" with the
+  export's "the broker is not named" caveat; Ajay's 49794950 was right only because his 31 Oct
+  holding statement sorts before his 3 Nov order book. A stable sort now puts transaction records
+  last; `glowData.ts` is byte-identical to before the trade books.
+- `brokerExports.test.mjs` reads a synthetic trade book (Brokerage + Taxes summed, STT `null`,
+  BLSINT pinned) and the archived one (KRBL and BLS bought = sold, 7,000 Polycab sold); dropping
+  the Taxes term fails it.
+
+Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged. `check:reads` and
+`test:ingest` pass; the order book and HDFC tapes read unchanged.

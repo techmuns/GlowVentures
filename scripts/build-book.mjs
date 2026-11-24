@@ -2997,7 +2997,18 @@ function build(archived, archiveCount = archived.length, references = {}) {
       owner: ownerById(ownerId)?.displayName ?? null,
       strategy: group.map((d) => d.strategy).find(Boolean) ?? null,
       engagement: group.map((d) => d.engagement).find((e) => e && e !== "unknown") ?? "unknown",
-      providerEngagement: group.map((d) => d.providerEngagement).find(Boolean) ?? null,
+      /**
+       * The account's OWN statement describes it before a trade export that only
+       * settles into it (Stage 10qg). `group` is in docKey order, so Aarti's
+       * 2026-03-13 ICICI trade book sorted ahead of her 17 Nov holding statement
+       * and replaced "NSDL depository account at IN302679 …" with the export's
+       * caveat that it names no broker; Ajay's 49794950 was right only because his
+       * 31 Oct holding statement sorts before his 3 Nov order book. A stable sort
+       * moves transaction records last and leaves every other order as it was.
+       */
+      providerEngagement: [...group]
+        .sort((a, b) => (a.reportType === "transaction-statement") - (b.reportType === "transaction-statement"))
+        .map((d) => d.providerEngagement).find(Boolean) ?? null,
       members: sample.members ?? [],
       asOf,
       inceptionDate: inception,

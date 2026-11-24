@@ -1135,6 +1135,10 @@ export const INVESTRIGHT_FILE = /invest\s*right/i;
 export const INVESTRIGHT_EQUITY = /^\s*Trading\s+account:\s*(\d{5,})\s+Equity\s+Portfolio\s+Details\s+as\s+on\s+(\d{2})\/(\d{2})\/(\d{4})\b/i;
 export const INVESTRIGHT_DEMAT = /^\s*Symbol\s+LTP\s+STOCK\s+VAL\.?\s+FREE\s+QTY\s+AVAIL\s+QTY\b/i;
 export const ORDER_BOOK_HEADER = /\bDate\s+Stock\s+Action\s+Qty\s+Price\s+Trade\s+Value\s+Order\s+Ref\.?\s+Settlement\s+Segment\s+DP\s+Id\s*-\s*Client\s+DP\s+Id\b/i;
+// ICICI Direct's TRADE BOOK (`TradeBook_<n>`) — the same account's executed trades in a different
+// layout: `Trade Date Stock Product Buy/Sell Qty. Trade Price LTP Trade Value Brokerage Taxes
+// Ordref Settlement Exchange Segment DP-ID …`. Read by the same `equityOrderBook` provider.
+export const TRADE_BOOK_HEADER = /\bTrade\s+Date\s+Stock\s+Product\s+Buy\s*\/?\s*Sell\s+Qty\b/i;
 export const TRADE_DETAILS = /^\s*Customer\s+Information\s+Customer\s+Name\s+([A-Z .]+?)\s+Trading\s+ID\s+(\d{5,})\b[\s\S]*?\bReport\s+Name\s+EQUITY\s+TRADE\s+DETAILS\b/i;
 /** Trading IDs whose InvestRight equity portfolio (`Trading account: <id>`) is in `source/`. */
 export const HDFC_SECURITIES_TRADING_IDS = Object.freeze(new Set(["3110320"]));
@@ -1161,13 +1165,14 @@ function matchBrokerExport(t, name) {
         reportType: "holdings", sections: ["holdings"], matchedBy: "InvestRight demat portfolio header (no account or date printed)" };
     }
   }
-  if (ORDER_BOOK_HEADER.test(t)) {
+  if (ORDER_BOOK_HEADER.test(t) || TRADE_BOOK_HEADER.test(t)) {
+    const kind = ORDER_BOOK_HEADER.test(t) ? "equity order book" : "equity trade book";
     const accounts = new Set([...t.matchAll(/\b(IN\d{6})\s*-\s*(\d{6,})\b/g)].map((m) => `${m[1]}-${m[2]}`));
     const one = accounts.size === 1 ? dematAccountOf([...accounts][0]) : null;
     return { ...base, provider: one?.provider ?? null, accountNo: one?.clientId ?? null, asOfDate: null,
       confidence: one?.provider ? "high" : "low",
       reportType: "transaction-statement", sections: ["transaction-statement"],
-      matchedBy: one?.provider ? `equity order book settling into ${[...accounts][0]}` : `equity order book settling into ${accounts.size} demat account(s) no letterhead names` };
+      matchedBy: one?.provider ? `${kind} settling into ${[...accounts][0]}` : `${kind} settling into ${accounts.size} demat account(s) no letterhead names` };
   }
   return null;
 }

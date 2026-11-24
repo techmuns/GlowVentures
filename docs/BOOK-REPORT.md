@@ -703,6 +703,8 @@ never guessed into the nearest plausible bucket.
 - account 10355977: no time-weighted return series in any statement
 - account 10355977: no flow block in any statement, so no value bridge
 - account 10355977: no external capital movements found, so no money-weighted return series
+- account ICICI Bank (NSDL demat)::36773776: transaction-statement 2011-04-20 superseded for SNAPSHOT facts by 2026-03-13 — `icici-bank-nsdl-demat-36773776-2011-04-20-transaction-statement`; its dated rows are still counted
+- account ICICI Bank (NSDL demat)::36773776: 2 dated row(s) come from statements superseded for their snapshot figures — a trade on an earlier statement still happened, and is counted once here.
 - account 36773776: no time-weighted return series in any statement
 - account 36773776: no flow block in any statement, so no value bridge
 - account 36773776: no external capital movements found, so no money-weighted return series

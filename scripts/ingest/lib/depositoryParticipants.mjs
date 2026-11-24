@@ -10,9 +10,10 @@
 // an ID nobody's letterhead carries names no provider, and a row settling into
 // it is refused rather than filed under a guess.
 export const DEPOSITORY_PARTICIPANTS = Object.freeze({
-  // `ICICI BANK LIMITED DP ID : IN302902` — the letterhead of every ICICI Bank
-  // Statement of Holding in this book (`providers/nsdlDemat.mjs`).
+  // The letterhead DP IDs of the ICICI Bank Statements of Holding in this book
+  // (`providers/nsdlDemat.mjs`): IN302902 is Ajay's (49794950), IN302679 Aarti's (36773776).
   IN302902: "ICICI Bank (NSDL demat)",
+  IN302679: "ICICI Bank (NSDL demat)",
 });
 
 /** `IN302902-49794950` → `{ dpId, clientId, provider }`, or null. */

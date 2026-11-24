@@ -37,23 +37,30 @@ export const REPORT_TYPE = "transaction-statement";
 /** The header classify.mjs files this export by. */
 export { ORDER_BOOK_HEADER };
 
+// Two ICICI equity-trade exports share this reader: the ORDER BOOK (`orderBook_Equity`,
+// header `Date Stock Action Qty Price Trade Value Order Ref ... DP Id - Client DP Id`) and the
+// TRADE BOOK (`TradeBook_<n>`, header `Trade Date Stock Product Buy/Sell Qty. Trade Price LTP
+// Trade Value Brokerage Taxes Ordref ... DP-ID`). Each column lists both spellings. The trade book
+// splits charges as Brokerage + Taxes with NO STT breakdown and NO `Brokerage Incl. Taxes` all-in
+// to cross-check, so `extract` branches on whether an all-in column was found.
 const COLUMNS = {
-  date:      [/^date$/],
+  date:      [/^date$/, /^trade date$/],
   stock:     [/^stock$/],
-  action:    [/^action$/],
+  action:    [/^action$/, /^buy sell$/],
   quantity:  [/^qty$/],
-  price:     [/^price$/],
+  price:     [/^price$/, /^trade price$/],
   value:     [/^trade value$/],
-  orderRef:  [/^order ref$/],
+  orderRef:  [/^order ref$/, /^ordref$/],
   settlement:[/^settlement$/],
   segment:   [/^segment$/],
-  demat:     [/^dp id client dp id$/],
+  demat:     [/^dp id client dp id$/, /^dp id$/],
   exchange:  [/^exchange$/],
   stt:       [/^stt$/],
   turnover:  [/^transaction and sebi turnover charges$/],
   stamp:     [/^stamp duty$/],
-  brokerage: [/^brokerage service tax$/],
+  brokerage: [/^brokerage service tax$/, /^brokerage$/],
   allIn:     [/^brokerage incl taxes$/],
+  taxes:     [/^taxes$/],
 };
 
 /**
@@ -67,6 +74,11 @@ const COLUMNS = {
  */
 const EVIDENCED_SYMBOLS = Object.freeze({
   EMAIN: { isin: "INE0ZOL01023", why: "ICICI Bank's statements of holding for 49794950 hold 44,643 EMA Partners India (INE0ZOL01023) on 31 Mar 2026 and 643 on 31 Oct 2026 — the 44,000 `EMAIN` sold here on 26 Oct at ₹82.00" },
+  // ICICI Direct's TRADE BOOK prints its own symbols for securities the exchange master keys
+  // differently; each is pinned by Aarti's own ICICI Bank NSDL 36773776 statements. POLI must
+  // resolve so its trades key to Polycab and the promoter-block ring-fence catches them.
+  POLI: { isin: "INE455K01017", why: "Aarti's ICICI Bank NSDL statement of holding for 36773776 holds 55,500 Polycab India (INE455K01017), and her Statement of Account shows the block fall from 62,500 to 55,500 — the 7,000 `POLI` sold here in Jul–Aug 2025" },
+  BLSINT: { isin: "INE153T01027", why: "Aarti's ICICI Bank NSDL Statement of Account for 36773776 names INE153T01027 BLS INTERNATIONAL SERVICES LIMITED; the trade book's 30,000 `BLSINT`, received Sep–Oct 2025 and sold Mar 2026, are the same units" },
 });
 
 /** The ISIN behind a traded symbol, from the instrument master on its own exchange first. */
@@ -124,14 +136,26 @@ export function extract({ grid, meta = {} }) {
     const value = num(f.value);
     const symbol = String(f.stock).trim().toUpperCase();
     const exchange = String(f.exchange ?? "").trim().toUpperCase() || null;
-    const charges = [num(f.stt), num(f.turnover), num(f.stamp), num(f.brokerage)];
-    const allIn = num(f.allIn);
+    // ORDER BOOK: STT / turnover / stamp / brokerage must add to the printed all-in.
+    // TRADE BOOK: Brokerage + Taxes only (STT sits inside Taxes, not broken out) and no all-in.
+    const tradeBook = f.taxes != null;
     const fails = [];
     if (!date) fails.push(`date \`${f.date}\` not read`);
     if (!side) fails.push(`action \`${f.action}\` is neither Buy nor Sell`);
     if (!(quantity > 0) || !(value > 0)) fails.push("no quantity or trade value");
-    if (charges.some((c) => c == null) || allIn == null || Math.abs(charges.reduce((a, c) => a + c, 0) - allIn) > 0.02) {
-      fails.push(`STT + turnover charges + stamp duty + brokerage do not add to the printed Brokerage Incl. Taxes ${f.allIn}`);
+    let stt, otherCharges;
+    if (tradeBook) {
+      const brokerage = num(f.brokerage), taxes = num(f.taxes);
+      if (brokerage == null || taxes == null) fails.push("brokerage or taxes not read");
+      stt = null;
+      otherCharges = brokerage != null && taxes != null ? Math.round((brokerage + taxes) * 100) / 100 : null;
+    } else {
+      const charges = [num(f.stt), num(f.turnover), num(f.stamp), num(f.brokerage)], allIn = num(f.allIn);
+      if (charges.some((c) => c == null) || allIn == null || Math.abs(charges.reduce((a, c) => a + c, 0) - allIn) > 0.02) {
+        fails.push(`STT + turnover charges + stamp duty + brokerage do not add to the printed Brokerage Incl. Taxes ${f.allIn}`);
+      }
+      stt = charges[0];
+      otherCharges = Math.round((charges[1] + charges[2] + charges[3]) * 100) / 100;
     }
     if (fails.length) { warn("trade-row-not-read", `row ${row + 1} (${symbol} ${f.date}): ${fails.join("; ")}`); continue; }
 
@@ -151,8 +175,8 @@ export function extract({ grid, meta = {} }) {
       description: `order ${f.orderRef} at ${price ?? "—"}, settlement ${f.settlement} (${f.segment})`,
       quantity,
       unitPrice: value / quantity,
-      stt: charges[0],
-      otherCharges: Math.round((charges[1] + charges[2] + charges[3]) * 100) / 100,
+      stt,
+      otherCharges,
       source,
     }));
   }
