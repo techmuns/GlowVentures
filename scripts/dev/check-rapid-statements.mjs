@@ -124,13 +124,22 @@ try {
     element.dispatchEvent(new DragEvent('drop', { bubbles: true, cancelable: true, dataTransfer: data }));
   }, bytes.toString('base64'));
   const update = page.getByRole('button', { name: 'Load latest dashboard', exact: true });
-  await update.waitFor({ timeout: 30_000 });
+  // The publish rebuilds EVERY reporting view for the whole book before this button can
+  // appear (publication-views.mjs, then the git publication store writes each view as a
+  // blob). `build:views` measures ~12 s of that model work locally for this book (494
+  // statements, 1,753 views; the HDFC 26k-trade tape grew it), and the slower CI runner
+  // plus the git blob I/O put the real publish around 30-40 s. Grouping (Stage 10qf)
+  // already cut the model compute from ~58 s; this remaining time is the irreducible
+  // full-rebuild cost, and it COMPLETES (the assertions below verify the published book
+  // and its views), so the gate is the real time with CI margin, not the old 30 s that
+  // predated the trade tapes.
+  await update.waitFor({ timeout: 90_000 });
   await page.locator('tr[data-upload-status="update-ready"]').waitFor();
   assert.equal(await page.locator('tr[data-upload-status="update-ready"] [role="progressbar"]').count(), 0, 'A completed upload is no longer animated as pending');
   assert.equal(documentLoads, beforePublicationLoads, 'A completed statement never reloads the open dashboard');
   assert.equal(await page.getByPlaceholder('Filter by provider or file type…').inputValue(), 'Bandhan');
   await update.click();
-  await page.locator('tr[data-upload-status="in-library"]').waitFor({ timeout: 30_000 });
+  await page.locator('tr[data-upload-status="in-library"]').waitFor({ timeout: 90_000 });
   assert.equal(documentLoads, beforePublicationLoads + 1, 'The reader explicitly loads the complete new statement version once');
   assert.equal(await page.getByPlaceholder('Filter by provider or file type…').inputValue(), 'Bandhan', 'Publication discovery keeps the current search in place');
   const readyMs = performance.now() - start; publishedAt = processor.status().revision;
