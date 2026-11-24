@@ -34,6 +34,7 @@
 // before-and-after, so a gate that stopped working fails rather than abstains.
 import { readFileSync } from "node:fs";
 import path from "node:path";
+import { readViewJson } from "../../../scripts/lib/viewJson.mjs";
 import { BOOK_ACCOUNTS, BOOK_POLYCAB } from "@/data/glowData";
 import { accountIndex, engagementOf } from "@/lib/accounts";
 import { AT_COST_BUCKET, MANDATE_BUCKET, currentHoldings, holdingBucket } from "@/lib/analytics";
@@ -61,8 +62,8 @@ const cr = (n: number) => `₹${(n / 1e7).toFixed(2)} Cr`;
 
 const ROOT = process.env.GLOW_ROOT ?? process.cwd();
 const manifest = JSON.parse(readFileSync(path.join(ROOT, "src/data/readModels.json"), "utf8"));
-const disclosures = JSON.parse(readFileSync(
-  path.join(ROOT, `public/views/${manifest.revision}/fund-disclosures.json`), "utf8"),
+const disclosures = readViewJson(
+  path.join(ROOT, `public/views/${manifest.revision}/fund-disclosures.json`),
 ) as FundDisclosureData;
 
 const accts = accountIndex(BOOK_ACCOUNTS);

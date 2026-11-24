@@ -1,5 +1,6 @@
 import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
+import { readViewJson } from '../../../scripts/lib/viewJson.mjs';
 import * as expected from './archiveLedger';
 import manifest from '../../data/readModels.json';
 import { BOOK_CAPITAL_GAINS, BOOK_POSITIONS } from '../../data/glowData';
@@ -8,7 +9,7 @@ globalThis.fetch = async (url) => {
   calls++;
   assert.match(String(url), new RegExp(`/views/${manifest.revision}/ledger/`), 'browser never reads raw statements');
   if (offline) throw new Error('offline');
-  return Response.json(JSON.parse(readFileSync(`public${url}`, 'utf8')));
+  return Response.json(readViewJson(`public${url}`));
 };
 const wire = (value: unknown) => JSON.parse(JSON.stringify(value));
 const L = await import('../ledger');

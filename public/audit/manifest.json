@@ -15633,6 +15633,66 @@
   ]
  },
  {
+  "docKey": "hdfc-securities-3110320-2025-03-31-transaction-statement",
+  "provider": "HDFC Securities",
+  "accountNo": "3110320",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2025-03-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-m/3110320_Equity_Trade_Details_Report_1.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 1,
+  "fileKey": "hdfc-securities-3110320-2025-03-31-transaction-statement",
+  "label": "HDFC Securities · 3110320 · transaction-statement",
+  "fy": "2025-03-31",
+  "source": "source/november-2026-m/3110320_Equity_Trade_Details_Report_1.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
+  "docKey": "hdfc-securities-3110320-2026-03-31-transaction-statement",
+  "provider": "HDFC Securities",
+  "accountNo": "3110320",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-03-31",
+  "reportType": "transaction-statement",
+  "sourcePath": "source/november-2026-m/3110320_Equity_Trade_Details_Report.xlsx",
+  "pages": 1,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 0,
+  "fileKey": "hdfc-securities-3110320-2026-03-31-transaction-statement",
+  "label": "HDFC Securities · 3110320 · transaction-statement",
+  "fy": "2026-03-31",
+  "source": "source/november-2026-m/3110320_Equity_Trade_Details_Report.xlsx",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 1,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "helios-mutual-fund-10355977-2026-11-03-holdings",
   "provider": "Helios Mutual Fund",
   "accountNo": "10355977",

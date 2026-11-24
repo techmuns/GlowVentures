@@ -21,8 +21,11 @@
 //
 //   1. the review's block for this owner, product and custodian buys (and
 //      sells) to exactly its own 30 June Closing, first-in, first-out;
-//   2. the account's own trade window opens by the day after that Closing and
-//      agrees with the review, day by day, where the two overlap;
+//   2. the account's own trade window opens by the day after that Closing and,
+//      WHERE THE WINDOW HOLDS THE WHOLE OVERLAP (its own trades net to the same
+//      units the review moved over the span), agrees with the review day by day;
+//      a window that opens mid-history is a subset, not a contradiction, and is
+//      not cross-checked day by day — steps 1 and 3 carry the dating;
 //   3. the window's later trades carry the lots on to EXACTLY the units the
 //      holding statement holds;
 //   4. where the window stops before the holding's date, the units bought in
@@ -137,9 +140,26 @@ export function reviewPurchaseDates({ accountId, ownerId, holding, asOf, window,
   };
   const overlapOwn = net(own.filter((t) => t.date >= window.from && t.date <= closing.date), (t) => t.side, (t) => t.quantity);
   const overlapReview = net(events.filter((r) => r.date >= window.from), (r) => (r.txn === "Purchase" ? "buy" : "sell"), (r) => r.qty);
-  for (const d of new Set([...overlapOwn.keys(), ...overlapReview.keys()])) {
-    if (Math.abs((overlapOwn.get(d) ?? 0) - (overlapReview.get(d) ?? 0)) > EPS) {
-      return none(`on ${d} the account's trades and the review's rows do not move the same units`);
+  // A broker's trade tape can open mid-history: Man Industries' bulk (4,57,317 of
+  // 5,17,317) was bought before this account's oldest trade book, so only 60,000
+  // of its buys are on the tape. That window is a SUBSET of the review's complete
+  // block, not a contradiction of it. The review is complete to its Closing, so a
+  // subset moves NO MORE of either side than the review over the overlap — never a
+  // buy or sale the review does not carry. A subset cannot be checked day by day
+  // (the review summarises many fills into one dated lot), so the review's own
+  // block (step 1) dates the span and the later trades (step 3) carry it to the
+  // units held. A window that moves MORE of either side holds a trade the review
+  // does not, so the day-by-day check runs and names the day it diverges.
+  const qty = (list, pick) => r6(list.filter(pick).reduce((n, x) => n + x.q, 0));
+  const ownPre = own.filter((t) => t.date >= window.from && t.date <= closing.date).map((t) => ({ s: t.side, q: t.quantity }));
+  const revPre = events.filter((r) => r.date >= window.from).map((r) => ({ s: r.txn === "Purchase" ? "buy" : "sell", q: r.qty }));
+  const subset = qty(ownPre, (x) => x.s === "buy") <= qty(revPre, (x) => x.s === "buy") + EPS
+    && qty(ownPre, (x) => x.s === "sell") <= qty(revPre, (x) => x.s === "sell") + EPS;
+  if (!subset) {
+    for (const d of new Set([...overlapOwn.keys(), ...overlapReview.keys()])) {
+      if (Math.abs((overlapOwn.get(d) ?? 0) - (overlapReview.get(d) ?? 0)) > EPS) {
+        return none(`on ${d} the account's trades and the review's rows do not move the same units`);
+      }
     }
   }
 

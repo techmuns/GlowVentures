@@ -639,6 +639,19 @@ export function makeTransaction(input) {
      * rupee. See the SEBI investor report's trade table, which prints two.
      */
     ratePrecision: input.ratePrecision ?? null,
+    /**
+     * A VALUE-SCALED SETTLEMENT ALLOWANCE, as a fraction of the gross. Where a
+     * broker's own itemised charge columns do not sum to its own printed NET
+     * AMOUNT to the paisa — a few rupees on a multi-crore trade, from a fee it
+     * rounds or does not fully itemise — this is the fraction of the gross that
+     * gap can reach, so the reconciler tells the broker's own rounding from an
+     * extraction error (reconcile's transaction-settlement check). Null holds the
+     * row to `ratePrecision`, or to the paisa. Carried ONLY where a reader sets
+     * it, like `reference` above — a field present on every row would mark another
+     * broker's unchanged trades "changed" on a rebuild (reconcile reads it as 0
+     * when absent).
+     */
+    ...(input.settlementRoundingRate != null ? { settlementRoundingRate: input.settlementRoundingRate } : {}),
     // ── derived by deriveTransaction ──
     gross: null,
     brokerage: null,
