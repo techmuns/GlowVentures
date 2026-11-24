@@ -199,7 +199,11 @@ export function rapidProcessor({ store, inbox, initial, references, instantiate,
   };
   return {
     initialize, submit, version,
-    stockLedgers: () => modelFor(current).deriveHoldingLedgers(current.documents, stockKeys(current)),
+    // Group a day's fills exactly as the static build does (build-read-models.mjs),
+    // so the published per-holding ledgers match it AND the rapid publish stays fast
+    // (deriveHoldingLedgers over the ungrouped tape is ~40s on this book, ~1.5s grouped —
+    // publication-views.mjs calls this once before the publication pointer can advance).
+    stockLedgers: () => modelFor(current).deriveHoldingLedgers(groupTradeFillsAll(current.documents), stockKeys(current)),
     status: () => ({ ready, revision: current.revision, readerRevision: current.readerRevision, receipts: state?.state?.receipts ?? {} }),
     published: () => ({ manifest: current.manifest, index: { files: current.originals, missing: current.missingOriginals ?? {} } }),
     snapshot: () => ({ schemaVersion: 1, revision: current.revision, readerRevision: current.readerRevision, book: current.book,

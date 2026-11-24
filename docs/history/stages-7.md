@@ -462,7 +462,15 @@ provenance, canonical documents and the financial-integrity graph keep every fil
   into their day-sale row; `ledgerJoins.test` now asserts the anti-double-count invariant directly
   rather than the fill-level artifact. `archiveLedger.ts` groups on each loader call, so the in-place
   mutation tests still see their edits.
+- The rapid publisher groups the same way, and that must reach EVERY view it writes. Its
+  per-holding ledgers (`publication-views.mjs` → the processor's `stockLedgers()`) still rebuilt
+  the Transactions sheet over the UNGROUPED tape — ~40 s on this book versus ~1.5 s grouped
+  (measured) — which ran before the publication pointer could advance and held the in-app
+  "Load latest dashboard" button past the 30 s upload-e2e gate, even with the validation path
+  already grouped. Grouping it there too matches the static build (`build-read-models.mjs`), so
+  the rapid publish's ledgers are byte-identical to it and the publish stays well under the gate.
 
 Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged.
 
-`test:family` (every suite) and `build:views` pass; `consolidated/book.json` is 8.8 MiB.
+`test:family` (every suite), the publication/rapid-processor contracts (70) and `build:views`
+pass; `consolidated/book.json` is 8.8 MiB.
