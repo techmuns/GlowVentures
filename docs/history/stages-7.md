@@ -534,3 +534,45 @@ dated-row dedupe keys on the security, so read as documents they would have coun
   carries, an extra trade, a rupee off, and no order book at all.
 
 `glowData.ts` is byte-identical; `check:reads`, `coverage:source` and `test:ingest` pass.
+
+### Stage 10qi — the ICICI NSDL Statement of Account: a depository movement ledger, read as provenance
+
+`source/november-2026-n/` adds the ICICI Bank NSDL Statement of ACCOUNT for Aarti's 36773776 (four
+periods, 2011→17 Nov 2026) and Ajay's 49794950 (1 Jan 2025→17 Nov 2026) — the depository's own record
+of every unit that entered or left, one block per ISIN per sub-account, opening → dated Credit/Debit
+rows → closing. `providers/nsdlAccount.mjs` reads it the way `motilalDemat.mjs` reads the CDSL tape: a
+demat movement carries no price and no consideration, so it is `receipt`/`delivery`/`encumbrance`, never
+a trade, and nothing here carries a cost or a realised gain. The account's VALUE stays its holding
+statement's; this dates how the units got there and left.
+
+- Coordinate-aware (the flat text wraps): direction and magnitude from the running BALANCE's change, the
+  printed Credit/Debit amount a cross-check. Each block walks its own printed opening to its printed
+  closing or its split is withheld and named.
+- REAL CUSTODY vs TRANSIT/LOCK: units IN and OUT come only from the `Beneficiary`/`Pre IPO`/`Preferential
+  Quota` sub-accounts; `Blocked`, `Freeze`, `Pending Demat` and `Lock-in` are the same units staged or
+  frozen — recorded as encumbrance, in no total, and not delta-walked (a promoter freeze re-states the
+  frozen total, it does not move units). A sub-account name the reader does not know is read as real
+  custody AND named.
+- Combined entry: the classifier types the Statement of Account as `transaction-statement` (Aarti) or
+  `corporate-action` (Ajay), so `nsdlAccount` joins both the `BY_PROVIDER_REPORT_TYPE` order-book chain
+  and the `EXTRACTORS` provider chain, after `nsdlDemat` (which reads the Statement of Holding).
+
+Verified: KRBL 1,13,000 and BLS 30,000 bought and sold in full → 0; Polycab 62,500 → 55,500 (7,000 sold,
+the trade book's POLI); Ajay's Smartworks → 0 and EMA 44,643 → 643 match his order books; the full
+Polycab provenance (1,24,800 dematerialised 2011, transferred to Ajay, back to 62,500, down to 55,500);
+Borosil's 2,83,018 warrants converted to equity.
+
+**Two established-figure protections, because a movement ledger must not revalue anything:**
+- A DEPOSITORY MOVEMENT DOES NOT VOTE ON A SECURITY'S IDENTITY. The Statement of Account records units
+  under the depository's lock-in/partly-paid ISIN variants (Insolation INE0LGX01024 beside the holding's
+  INE0LGX01016, Electromech INE1B3701036 beside INE1B3701028); letting them into the securityKey→ISIN map
+  put two ISINs on one key and STRIPPED the real holding's identity, nulling its cost and value.
+  `build-book.mjs` now builds that map from holdings and real trades only, never a demat-transactions
+  ledger.
+- A LOCK-IN / FREEZE / BLOCK ROW IS `side: encumbrance`, not the receipt/delivery its balance change would
+  suggest, so the cost recovery's "later custodian movements need priced evidence" filter does not read a
+  within-account lock transition as a transfer — Parth, Fractal and Clean Max keep the review's exact cost.
+
+Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged; cost recovery back to 55 exact; no
+securityKey carries two ISINs. `check:reads`, `test:ingest` (new `nsdlAccount` suite; dropping the
+encumbrance side fails it) and `coverage:source` pass.

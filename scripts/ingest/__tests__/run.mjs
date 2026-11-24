@@ -20,6 +20,7 @@ const SUITES = [
   { name: "dematAccounts", file: "dematAccounts.test.mjs", required: true },
   // HDFC Securities InvestRight exports as one snapshot; an order book under its demat (Stage 10kn).
   { name: "brokerExports", file: "brokerExports.test.mjs", required: true },
+  { name: "nsdlAccount", file: "nsdlAccount.test.mjs", required: true },
   // The LLP holding statements and the family's note on them (Stage 10jq).
   { name: "llpStatements", file: "llpStatements.test.mjs", required: true },
   { name: "familyAdvisedBalances", file: "familyAdvisedBalances.test.mjs", required: true },

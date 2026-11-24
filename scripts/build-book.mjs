@@ -2580,7 +2580,19 @@ function build(archived, archiveCount = archived.length, references = {}) {
   const isinByKey = new Map();
   const isinConflicts = new Map();
   for (const d of docs) {
-    for (const arr of [d.holdings, d.transactions, d.capitalGains, d.income]) {
+    // A DEPOSITORY MOVEMENT DOES NOT VOTE ON A SECURITY'S IDENTITY. A Statement
+    // of Account (`nsdlAccount.mjs`, Stage 10qi) records units crossing the
+    // account under whatever ISIN the depository uses at that moment — a lock-in
+    // or partly-paid variant (Insolation INE0LGX01024 beside the holding's
+    // INE0LGX01016, Electromech INE1B3701036 beside INE1B3701028) — and those
+    // variants are not the security's identity; the holding statement's ISIN is.
+    // Letting the movement vote put two ISINs on one key and STRIPPED the real
+    // holding's identity, nulling its established cost and value. Holdings and
+    // real trades decide identity; movement ledgers are provenance only.
+    const arrays = d.reportType === "demat-transactions"
+      ? [d.holdings, d.capitalGains, d.income]
+      : [d.holdings, d.transactions, d.capitalGains, d.income];
+    for (const arr of arrays) {
       for (const x of arr ?? []) {
         if (!x?.isin || !x.securityKey) continue;
         // A split's retired ISIN and its recorded successor are ONE security

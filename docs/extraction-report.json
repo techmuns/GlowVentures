@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-24T14:16:02.794Z",
+  "generatedAt": "2026-11-24T14:55:06.229Z",
   "summary": {
-    "documents": 498,
-    "parsed": 488,
+    "documents": 503,
+    "parsed": 493,
     "partial": 0,
     "failed": 10,
     "rowSumChecks": 466,
@@ -28,7 +28,7 @@
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 488,
+    "pdfsFound": 493,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 488,
+    "parsed": 493,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -801,6 +801,11 @@
         },
         "holdings": {
           "ok": 3,
+          "partial": 0,
+          "failed": 0
+        },
+        "demat-transactions": {
+          "ok": 5,
           "partial": 0,
           "failed": 0
         }
