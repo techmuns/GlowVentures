@@ -346,6 +346,17 @@ export function buildConsolidatedSheet(docs: ArchiveDoc[], input: { accounts: Ac
       notes: `Open register at ${d.asOf}. ${supported ? "Units reconcile to the holding." : "Register does not reconcile to the current holding; kept as history."} Carries no cash flow.`,
       src: d.docKey, check: supported ? "Quantity reconciles" : "Historical lot", _source: d.docKey });
   }
+  // THE RING-FENCE HOLDS ON THE DATED RECORDS TOO (Stage 10ql): the ICICI NSDL
+  // Statement of Account and the demat transaction statements carry the family's
+  // POLYCAB promoter trades and movements, every one keyed `polycab-india` like the
+  // holding is. They are spliced out of the holdings view (excludedSecurities below);
+  // strike them from the dated records on the same key, so the promoter block is named
+  // on `/polycab` and nowhere in this consolidated projection.
+  const ringfenced = new Set(BOOK_POLYCAB.map(p => p.securityKey));
+  for (let i = transactions.length - 1; i >= 0; i--) {
+    const s = transactions[i].sec;
+    if (s && ringfenced.has(String(s))) transactions.splice(i, 1);
+  }
   // NEWEST FIRST; an undated record last, never placed on a guessed date.
   transactions.sort((a, b) => String(b.date ?? "").localeCompare(String(a.date ?? "")));
   transactions.forEach((t, i) => { t.tid = `T${i + 1}`; });

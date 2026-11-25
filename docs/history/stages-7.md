@@ -689,3 +689,19 @@ accumulated debt — fixed here so the whole batch is green:
   still carries a priced remainder (LKP Securities 98245) now that 49794950's whole listed sleeve
   prices at closes.
 `test:family` (every suite), `build` (tsc + vite), `check:reads` and `reconcile:review` pass.
+
+Run end to end, four more suites still carried the old 49794950 snapshot — the local detector had
+missed indented and node:test-aborting failures, so these surfaced only on a full real-exit-code run;
+fixed so the batch is truly green:
+- **recovered purchase costs** — Yash Highvoltage's exact-match ICICI quantity 104,462 → 90,212 (the
+  17 Nov statement's own count); still no recovered cost, as the purchase records bought more.
+- **corporate-action live gate** — the constructed BSE quote is dated past the 17 Nov statement
+  (18 Nov) so it is no longer held back as predating the holding.
+- **sector return coverage** — the ICICI Polycab source row's statement date 31 Oct → 17 Nov.
+- **consolidated sheet** — the ring-fence now holds on the dated records too: the ICICI NSDL Statement
+  of Account and the demat transaction statements carry the family's Polycab promoter trades, keyed
+  `polycab-india` like the holding. `consolidatedSheet` strikes them from the Transactions tab (they
+  were already out of the holdings view via `excludedSecurities`), so Polycab is named on `/polycab`
+  and nowhere in the consolidated projection; the suite's trade/lot cross-check excludes the
+  ring-fenced block on the expected side to match.
+`test:family` (every suite, run end to end, 0 failures across 8,182 lines) and `build` (tsc + vite) pass.

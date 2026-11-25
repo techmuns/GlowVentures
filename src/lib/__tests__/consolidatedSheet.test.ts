@@ -84,8 +84,11 @@ for (const [suffix, first, last] of [["12539150", "2025-03-06", "2026-03-23"], [
 const dates = column(TRANSACTIONS, "date").map(d => String(d ?? ""));
 assert.ok(dates.every((d, i) => i === 0 || d <= dates[i - 1]), "newest first");
 const record = column(TRANSACTIONS, "record");
-assert.equal(record.filter(r => r === "Trade").length, deriveTransactions(docs).txns.length, "every trade; own fund allotments are not repeated as trades");
-assert.equal(record.filter(r => r === "Tax lot — sold").length, deriveRealisedLots(docs).lots.length, "every realised lot");
+// The ring-fence (above) keeps Polycab off both tabs, so its trades and lots are
+// excluded from the expected counts too — the derivation itself is book-wide.
+const ringfenced = new Set(BOOK_POLYCAB.map(p => p.securityKey));
+assert.equal(record.filter(r => r === "Trade").length, deriveTransactions(docs).txns.filter(t => !ringfenced.has(t.securityKey)).length, "every trade; own fund allotments are not repeated as trades");
+assert.equal(record.filter(r => r === "Tax lot — sold").length, deriveRealisedLots(docs).lots.filter(l => !ringfenced.has(l.securityKey)).length, "every realised lot");
 sheet(TRANSACTIONS).rows.forEach((r, i) => {
   const lot = String(record[i]).startsWith("Tax lot");
   if (lot) for (const k of ["net", "gross"]) assert.equal(r.values[idx(TRANSACTIONS, k)], null, `a tax lot carries no ${k}: its cash is on the trade row`);
