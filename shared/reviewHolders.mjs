@@ -80,7 +80,14 @@ export const PRIVATE_INVESTMENT_HOLDERS = [
   { line: /^Innoviti Payment Solutions/, assetClass: "Unlisted",
     split: [{ owner: AJ, cost: 14999980.38 }, { owner: BH, cost: 4999993.46 }], why: `two holders; ${REG} records each one's payment` },
   { line: /^Oil Max$/, key: "oilmax-energy", assetClass: "Unlisted", ...one(AJ, "the ICICI Bank NSDL statement holds the 17,000 shares in Ajay's account") },
-  { line: /^Borosil Renewables$/, key: "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited", assetClass: "Unlisted",
+  // Ajay's Borosil listed between the 31 Oct and 17 Nov 2026 statements: the row's
+  // own key dropped "listing-trdg-aprvl-awaited" and became `borosil-renewables`,
+  // which is the SVAN mandates' Borosil equity — the very merge Stage 10ak forbids.
+  // The family's decision (17 Nov 2026) keeps the REVIEW's value, so the now-marked
+  // statement row is superseded out (SUPERSEDED, above) and the review's at-cost
+  // line stands under its OWN disambiguated name key, joining neither SVAN's equity
+  // nor the removed row (Stage 10qk).
+  { line: /^Borosil Renewables$/, key: "borosil-renewables-preferential-equity-listing-awaited", assetClass: "Unlisted",
     name: "Borosil Renewables - Preferential Equity (listing awaited)", ...one(AJ) },
   { line: /^BIG BANG BOOM$/, key: "big-bang-boom-solutions-private-limited-0-001-pref-12sp44", assetClass: "Unlisted",
     split: [{ owner: AJ, cost: 30240000 }, { owner: BH, cost: 10080000 }], why: `two holders; ${REG} records each one's payment` },
@@ -249,7 +256,6 @@ export const SUPERSEDED = [
     "india-sme-investments-fund-ii-class-a2", "tocf-i-class-a2", "cheelizza-ind",
   ].map((securityKey) => ({ accountId: "motilal-oswal-financial-services-demat-1201090012838316", securityKey, kind: "unvalued" })),
   ...[
-    "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability",
     "india-sme-investments-aif-trust-ii-cl-a2-restricted-transferability",
     "everest-fleet", "everest-fleet-private-limited-0-001-series-b-new-pref-18ap43",
     "urb-ventures", "urb-ventures-private-limited-0-001-pref-07jl42", "integris-medtech", "sks-fasteners",
@@ -261,9 +267,19 @@ export const SUPERSEDED = [
   // Marked by the depository since it listed; the family's decision keeps the
   // review's value on the statement basis (see its line above).
   { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "national-stock-exchange-of-india", kind: "position" },
-  // The 2,83,018 warrants of 31 Mar are 2,83,018 equity shares on 31 Oct 2026 —
-  // a preferential allotment awaiting listing, carried at its ₹1 face value.
-  { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited", kind: "unvalued" },
+  // SKY CAPITAL ONCARE A3 was unvalued on the 31 Jul/31 Oct statements and the
+  // depository marks it on the 17 Nov 2026 statement (₹1.46 Cr). It is the same
+  // units the Sky Capital fund's own account (SKY022) already carries, so the
+  // demat copy is taken out either way; `kind: "position"` removes the now-valued
+  // row rather than the unvalued one, the family's decision keeping the review's
+  // basis (Stage 10qk).
+  { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability", kind: "position" },
+  // BOROSIL's 2,83,018 warrants of 31 Mar are 2,83,018 equity shares from 31 Oct,
+  // and the depository MARKS them from the 17 Nov 2026 statement (₹11.34 Cr) — the
+  // name drops "LISTING TRDG APRVL AWAITED" and the key becomes `borosil-renewables`.
+  // The family's decision (17 Nov 2026) keeps the REVIEW's value, so the now-valued
+  // row is removed as a position, not the unvalued one (Stage 10qk).
+  { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "borosil-renewables", kind: "position" },
   { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability", kind: "position" },
   ...["india-sme-investments-175962", "india-sme-investments-175964", "india-sme-investments-177302"]
     .map((accountId) => ({ accountId, securityKey: "india-sme-investments-fund-ii-class-a2", kind: "unvalued" })),

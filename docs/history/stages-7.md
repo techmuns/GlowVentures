@@ -601,3 +601,25 @@ closing), walking each scheme's unit balance to its printed closing or refusing 
 Total **₹1,092.52 Cr** unchanged (a redeemed folio adds no value); no established cost, value or return
 changed. `check:reads`, `test:ingest` (new `dspFolio` suite; dropping the stamp strip fails it),
 `coverage:source` and `tsc` pass. `accounts-table` ties and lists both folios.
+
+### Stage 10qk — Ajay's 17 Nov 2026 ICICI holding statement: the account's latest snapshot, review values kept
+
+`source/november-2026-n/icici-ajay/` adds Ajay's DEMAT Holding Statement as on 17 Nov 2026 for 49794950
+— the last of the 11-file ICICI set and a newer snapshot than the 31 Oct one the book carried. It
+supersedes 31 Oct for the account's SNAPSHOT: the 24 marked listed equities refresh to the 17 Nov marks
+(+₹3.14 Cr, **all on the listed side; private unchanged to the rupee**), the 22 face-value private rows
+stay unvalued exactly as before, and the Polycab promoter block stays ring-fenced.
+
+Two holdings the 31 Oct statement left unvalued are MARKED on 17 Nov, and the family's decision keeps the
+REVIEW's value on both (as for National Stock Exchange):
+- **Sky Capital Oncare A3** (₹1.46 Cr on the statement): its `SUPERSEDED` entry flips `unvalued → position`
+  so the now-marked row is removed, the units counted on the Sky Capital fund's own account.
+- **Borosil Renewables** (₹11.34 Cr on the statement): it listed between the two statements — the row's
+  key dropped `listing-trdg-aprvl-awaited` and became `borosil-renewables`, which is the SVAN mandates'
+  Borosil equity (the merge Stage 10ak forbids). The marked row is superseded out under the new key, and
+  the review's at-cost line (₹3.75 Cr) stands under its own disambiguated name key, joining neither.
+
+`build-book`, `check:reads`, `test:ingest` (golden, reviewPurchaseDates), `reconcile:review` and `tsc`
+pass; `accounts-table` ties and carries 49794950 at ₹109.30 Cr as on 2026-11-17. Total **₹1,095.66 Cr**.
+NOTE: Borosil is now a listed holding the depository marks at ₹11.34 Cr; it is carried at the review's
+₹3.75 Cr cost per the family's "keep the review value" decision, pending their call to value it as listed.

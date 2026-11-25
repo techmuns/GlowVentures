@@ -326,7 +326,7 @@ extraction mirrors each archive's own path under `source/`.
 | Provider | Account | Owner | As of | Market value |
 | --- | --- | --- | --- | ---: |
 | Consolidated review (MOPWM) | MOPWM | Ajay Jaisinghani | 2026-06-30 | ₹123.40 Cr |
-| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-10-31 | ₹106.16 Cr\*\* |
+| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-11-17 | ₹109.30 Cr\*\* |
 | Sanshi Fund | 9039671821 | Aarti Jaisinghani | 2026-10-31 | ₹106.09 Cr |
 | Buoyant Capital | 103473 | Ajay Jaisinghani | 2026-09-30 | ₹48.07 Cr |
 | HDFC Bank (NSDL demat) | 67776432 | Glowterra LLP | 2026-10-29 | ₹47.62 Cr |

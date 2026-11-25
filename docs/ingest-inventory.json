@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T15:29:35.377Z",
+  "generatedAt": "2026-11-25T04:18:45.039Z",
   "sourceDir": "source",
   "counts": {
-    "files": 540,
-    "pdfs": 527,
+    "files": 541,
+    "pdfs": 528,
     "nonPdf": 13,
-    "classified": 452,
+    "classified": 453,
     "unclassified": 88,
     "encrypted": 50,
     "fromArchives": 413,
     "archivesExpanded": 54,
-    "pages": 2321
+    "pages": 2324
   },
   "reportTypes": [
     "holdings",
@@ -10612,6 +10612,28 @@
       "matchedBy": "equity trade book settling into IN302679-36773776"
     },
     {
+      "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+      "fileName": "Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+      "bytes": 101392,
+      "size": "99.0 KB",
+      "pages": 3,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": "2026-11-16",
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
       "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
       "fileName": "Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
       "bytes": 197362,
@@ -16862,6 +16884,15 @@
                     "sections": [
                       "transaction-statement"
                     ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+                    "pages": 3,
+                    "size": "99.0 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
                   }
                 ],
                 "corporate-action": [
@@ -16876,7 +16907,7 @@
                   }
                 ]
               },
-              "fileCount": 2
+              "fileCount": 3
             },
             "(unidentified)": {
               "reportTypes": {
@@ -16922,10 +16953,10 @@
               "fileCount": 4
             }
           },
-          "fileCount": 8
+          "fileCount": 9
         }
       },
-      "fileCount": 14
+      "fileCount": 15
     },
     "ICICI Prudential Mutual Fund": {
       "accounts": {
@@ -19133,6 +19164,19 @@
       ]
     },
     {
+      "provider": "ICICI Bank (NSDL demat)",
+      "account": "(unidentified)",
+      "asOf": "2026-11-16",
+      "fileCount": 3,
+      "reportTypes": [
+        "transaction-statement",
+        "corporate-action"
+      ],
+      "duplicateTypes": [
+        "transaction-statement"
+      ]
+    },
+    {
       "provider": "ICICI Prudential Mutual Fund",
       "account": "36379637",
       "asOf": "2026-10-05",
@@ -19501,17 +19545,6 @@
       "duplicateTypes": [
         "transaction-statement"
       ]
-    },
-    {
-      "provider": "ICICI Bank (NSDL demat)",
-      "account": "(unidentified)",
-      "asOf": "2026-11-16",
-      "fileCount": 2,
-      "reportTypes": [
-        "transaction-statement",
-        "corporate-action"
-      ],
-      "duplicateTypes": []
     },
     {
       "provider": "Molecule Ventures LLP",

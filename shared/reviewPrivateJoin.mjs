@@ -26,7 +26,7 @@ export const REVIEW_PRIVATE_JOIN = [
   { line: /^Matrix Gas And Renewables/, keys: ["matrix-gas-and-renewables"], why: "₹4.5 Cr ÷ 1,12,500 shares (Ajay's 75,000 on ICICI Bank NSDL, Bharat's 37,500 on HDFC Bank NSDL) = ₹400 a share, and Bharat's ₹1.5 Cr ÷ 37,500 = ₹400 too" },
   { line: /^ESDS$/, keys: ["esds-software-solution-limited-eq-new-fv-rs-1"], why: "the company's name on both; Pre-IPO on the review" },
   { line: /^Oil Max$/, keys: ["oilmax-energy"], why: "₹3.876 Cr ÷ 17,000 shares = ₹2,280 a share" },
-  { line: /^Borosil Renewables$/, keys: ["borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited"], why: "₹3.75 Cr ÷ 2,83,018 warrants = ₹132.50, the 25% subscribed on a ₹530 warrant; the same 2,83,018 are equity shares on the 31 Oct 2026 statement" },
+  { line: /^Borosil Renewables$/, keys: ["borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited", "borosil-renewables"], why: "₹3.75 Cr ÷ 2,83,018 warrants = ₹132.50, the 25% subscribed on a ₹530 warrant; the same 2,83,018 are equity shares on the 31 Oct, and the depository marks them on 17 Nov 2026 (key loses `listing-trdg-aprvl-awaited` → `borosil-renewables`)" },
   { line: /^BIG BANG BOOM$/, keys: ["big-bang-boom-solutions-private-limited-0-001-pref-12sp44"], why: "₹4.032 Cr ÷ 64 preference shares (Ajay's 48, Bharat's 16) = ₹6,30,000 a share, and Bharat's ₹1.008 Cr ÷ 16 = ₹6,30,000 too" },
   { line: /^RAY's$/, keys: ["rays-power-experts"], why: "₹2.006 Cr ÷ 59,000 shares = ₹340 a share" },
   { line: /^Pivot Ventures/, keys: ["pvc-ii-class-a1"], why: "₹1.6 Cr ÷ 16,000 units = ₹1,000 a unit, the face value" },

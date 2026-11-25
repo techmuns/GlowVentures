@@ -15947,6 +15947,36 @@
   ]
  },
  {
+  "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+  "provider": "ICICI Bank (NSDL demat)",
+  "accountNo": "49794950",
+  "owner": "Ajay Jaisinghani",
+  "ownerId": "ajay-jaisinghani",
+  "familyGroup": null,
+  "strategy": null,
+  "asOf": "2026-11-17",
+  "reportType": "holdings",
+  "sourcePath": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+  "pages": 3,
+  "sections": [
+   "pages"
+  ],
+  "status": "ok",
+  "warnings": 4,
+  "fileKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+  "label": "ICICI Bank (NSDL demat) · 49794950 · holdings",
+  "fy": "2026-11-17",
+  "source": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+  "sheets": [
+   {
+    "key": "pages",
+    "name": "Raw page text",
+    "rows": 3,
+    "cols": 2
+   }
+  ]
+ },
+ {
   "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions",
   "provider": "ICICI Bank (NSDL demat)",
   "accountNo": "49794950",

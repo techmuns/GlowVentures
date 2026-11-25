@@ -18,10 +18,10 @@ export const BOOK_AS_OF = "2026-11-19";
 
 export const BOOK_SUMMARY: BookSummary = {
   "asOf": "2026-11-19",
-  "listedValue": 8125910119.53,
+  "listedValue": 8157355603.48,
   "privateValue": 2799276758.81,
   "unplacedValue": 0,
-  "totalValue": 10925186878.34,
+  "totalValue": 10956632362.29,
   "positionsCount": 513,
   "entitiesCount": 11,
   "startupsCount": 0,
@@ -1073,7 +1073,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "engagement": "Direct",
     "providerEngagement": "NSDL depository account at IN302902 — Non House Beneficiary, Resident Ordinary",
     "members": [],
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "ICICI Bank (NSDL demat)",
@@ -1088,6 +1088,7 @@ export const BOOK_ACCOUNTS: Account[] = [
         "asOf": "2026-11-17",
         "documents": [
           "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
           "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
         ]
@@ -20688,7 +20689,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/5"
     },
     "securityKey": "city-union",
@@ -20705,7 +20706,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 22362480,
+    "marketValue": 24346080,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -20714,37 +20715,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-c1c19b2f437486f5667833f1",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -20752,7 +20753,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/6"
     },
     "securityKey": "clean-max-enviro-energy-solutions",
@@ -20770,16 +20771,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 93857991,
     "costBasisSource": "supplementary-record",
-    "marketValue": 117996497.5,
-    "unrealizedPnL": 24138506.5,
+    "marketValue": 122270012.5,
+    "unrealizedPnL": 28412021.5,
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
-    "returnPct": 25.718115466588245,
+    "returnPct": 30.271286650488822,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -20789,7 +20790,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE647U01026",
       "quantity": 94967,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 93857991,
       "heldPurchases": {
         "first": "2026-01-30",
@@ -20826,31 +20827,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-9d27f666b209a810affaa7e8",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -20858,7 +20859,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/8"
     },
     "securityKey": "ema-partners-india",
@@ -20875,7 +20876,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 54622.85,
+    "marketValue": 61760.15,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -20884,37 +20885,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-1eec55024552c9a3a6b72568",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -20922,7 +20923,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/9"
     },
     "securityKey": "esds-software-solution-limited-eq-new-fv-rs-1",
@@ -20939,7 +20940,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 383841680,
+    "marketValue": 396250355,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -20948,37 +20949,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-5cc5ef677576b2063549e07c",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -20986,7 +20987,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/38"
     },
     "securityKey": "federal-bank",
@@ -21003,7 +21004,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 30695631.7,
+    "marketValue": 32710682,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21012,37 +21013,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-29ca219b4b0f9f936f8ce21e",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21050,7 +21051,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/12"
     },
     "securityKey": "fractal-analytics",
@@ -21068,16 +21069,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 176878881,
     "costBasisSource": "supplementary-record",
-    "marketValue": 135147759.25,
-    "unrealizedPnL": -41731121.75,
+    "marketValue": 144706573.5,
+    "unrealizedPnL": -32172307.5,
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
-    "returnPct": -23.593049387281006,
+    "returnPct": -18.18889135780998,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -21087,7 +21088,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE212S01015",
       "quantity": 180185,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 176878881,
       "heldPurchases": {
         "first": "2025-07-07",
@@ -21129,31 +21130,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-a7a7d99d96a74bd128d29469",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21161,7 +21162,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/14"
     },
     "securityKey": "grand-continent-hotels",
@@ -21179,16 +21180,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 16277250,
     "costBasisSource": "supplementary-record",
-    "marketValue": 26474625,
-    "unrealizedPnL": 10197375,
+    "marketValue": 25268850,
+    "unrealizedPnL": 8991600,
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
-    "returnPct": 62.648021010920154,
+    "returnPct": 55.24028936091785,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -21198,7 +21199,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE12E301017",
       "quantity": 262125,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 16277250,
       "heldPurchases": {
         "first": "2024-02-14",
@@ -21252,31 +21253,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-d1299d163e2b6851e949d685",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21284,7 +21285,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/16"
     },
     "securityKey": "indian-bank",
@@ -21301,7 +21302,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 23541600,
+    "marketValue": 25376240,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21310,37 +21311,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-fa4476895d87ae384a1443d9",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21348,7 +21349,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/17"
     },
     "securityKey": "indusind-bank",
@@ -21365,7 +21366,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 13366100,
+    "marketValue": 14587072.5,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21374,37 +21375,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-23ff18068b52a5d40c5fec11",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21412,7 +21413,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/21"
     },
     "securityKey": "jaro-institute-of-technology-management-and-research",
@@ -21430,16 +21431,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 75000350,
     "costBasisSource": "supplementary-record",
-    "marketValue": 38135154,
-    "unrealizedPnL": -36865196,
+    "marketValue": 46031236.5,
+    "unrealizedPnL": -28969113.5,
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
-    "returnPct": -49.15336528429534,
+    "returnPct": -38.62530441524606,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -21449,7 +21450,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE00YJ01010",
       "quantity": 116979,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 75000350,
       "heldPurchases": {
         "first": "2024-05-29",
@@ -21496,31 +21497,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-fe336d7fd3a9240dce1a1a30",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21528,7 +21529,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/39"
     },
     "securityKey": "karur-vysya-bank",
@@ -21545,7 +21546,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 17983050,
+    "marketValue": 19707625,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21554,37 +21555,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-2f16c356f87425e942ec41f9",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21592,7 +21593,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/26"
     },
     "securityKey": "parth-electricals-and-engineering",
@@ -21610,16 +21611,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 10030000,
     "costBasisSource": "supplementary-record",
-    "marketValue": 27818500,
-    "unrealizedPnL": 17788500,
+    "marketValue": 28933600,
+    "unrealizedPnL": 18903600,
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
-    "returnPct": 177.35294117647058,
+    "returnPct": 188.47058823529412,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -21629,7 +21630,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE1H7V01011",
       "quantity": 59000,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 10030000,
       "heldPurchases": {
         "first": "2025-04-16",
@@ -21666,31 +21667,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-bb8ddeac64aabc02c9e73daa",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21698,7 +21699,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/30"
     },
     "securityKey": "rbl-bnk",
@@ -21715,7 +21716,7 @@ export const BOOK_POSITIONS: Position[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 14355900,
+    "marketValue": 15619710,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21724,37 +21725,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-64ef4ae6a62c9616c79c78ae",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21762,7 +21763,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/35"
     },
     "securityKey": "sotefin-bharat",
@@ -21780,16 +21781,16 @@ export const BOOK_POSITIONS: Position[] = [
     "currentPrice": null,
     "costBasis": 20000400,
     "costBasisSource": "supplementary-record",
-    "marketValue": 42625992,
-    "unrealizedPnL": 22625592,
+    "marketValue": 40735323,
+    "unrealizedPnL": 20734923,
     "realizedPnL": null,
     "costOfUnitsSold": null,
-    "returnPct": 113.12569748605029,
+    "returnPct": 103.67254154916901,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
@@ -21799,7 +21800,7 @@ export const BOOK_POSITIONS: Position[] = [
       "accountId": "icici-bank-nsdl-demat-49794950",
       "isin": "INE12Z301012",
       "quantity": 171879,
-      "asOf": "2026-10-31",
+      "asOf": "2026-11-17",
       "costBasis": 20000400,
       "heldPurchases": {
         "first": "2024-07-12",
@@ -21853,31 +21854,31 @@ export const BOOK_POSITIONS: Position[] = [
     },
     "integrity": {
       "positionId": "position-caa47d795bd844d5c65aa623",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "source-backed",
           "basis": "reconciled-acquisition-record",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "source-backed",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21885,7 +21886,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/42"
     },
     "securityKey": "vof-i-class-a2",
@@ -21911,37 +21912,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-2bb2be2a83af07c2832c694c",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -21949,7 +21950,7 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/44"
     },
     "securityKey": "yash-highvoltage",
@@ -21962,11 +21963,11 @@ export const BOOK_POSITIONS: Position[] = [
     "providerSector": null,
     "assetClass": "Equity",
     "marketSide": "listed",
-    "quantity": 104462,
+    "quantity": 90212,
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 126195319.1,
+    "marketValue": 115435275.2,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -21975,37 +21976,37 @@ export const BOOK_POSITIONS: Position[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
     "integrity": {
       "positionId": "position-a00572c592768bcb56f47737",
-      "quantityAsOf": "2026-10-31",
+      "quantityAsOf": "2026-11-17",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
         "quantity": {
           "status": "source-backed",
           "basis": "statement-unit-balance",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "costBasis": {
           "status": "missing",
           "basis": "statement-or-family-review",
-          "effectiveDate": "2026-10-31",
+          "effectiveDate": "2026-11-17",
           "exceptions": []
         },
         "marketValue": {
           "status": "source-backed",
           "basis": "statement-valuation",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         },
         "unrealizedPnL": {
           "status": "missing",
           "basis": "derived",
-          "effectiveDate": "2026-10-30",
+          "effectiveDate": "2026-11-16",
           "exceptions": []
         }
       }
@@ -27098,10 +27099,9 @@ export const BOOK_POSITIONS: Position[] = [
     }
   },
   {
-    "securityKey": "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited",
+    "securityKey": "borosil-renewables-preferential-equity-listing-awaited",
     "security": "Borosil Renewables - Preferential Equity (listing awaited)",
     "symbol": null,
-    "isin": "IN8666D01021",
     "accountId": "review-ajay-jaisinghani",
     "memberId": null,
     "sector": "Unclassified",
@@ -27142,9 +27142,9 @@ export const BOOK_POSITIONS: Position[] = [
       "to": "2025-02-12",
       "text": "12 Feb 2025"
     },
-    "reviewNote": "Held at cost on the family's consolidated review (MOPWM, 30 Jun 2026), Private Investments row 19. One holder on the review's own Transactions and on the register. A statement says otherwise: the ICICI Bank NSDL statement of 31 Oct 2026 holds 2,83,018 equity shares (IN8666D01021, a preferential allotment awaiting listing, locked in to 7 May 2027) where the review carries the warrants, at their ₹1 face value; the payment that converted them is on no statement in this book.",
+    "reviewNote": "Held at cost on the family's consolidated review (MOPWM, 30 Jun 2026), Private Investments row 19. One holder on the review's own Transactions and on the register.",
     "integrity": {
-      "positionId": "position-c76ec3c955c0f7cbef3c93ba",
+      "positionId": "position-59b7cf6f1dccc97d976d4697",
       "quantityAsOf": "2026-06-30",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
@@ -33849,6 +33849,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "borosil-renewables",
     "security": "BOROSIL RENEWABLES LTD",
     "symbol": "BORORENEW",
+    "isin": "INE666D01022",
     "accountId": "svan-investment-managers-llp-8710067",
     "memberId": null,
     "sector": "Unclassified",
@@ -37552,6 +37553,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "borosil-renewables",
     "security": "BOROSIL RENEWABLES LTD",
     "symbol": "BORORENEW",
+    "isin": "INE666D01022",
     "accountId": "svan-investment-managers-llp-8710090",
     "memberId": null,
     "sector": "Unclassified",
@@ -43774,7 +43776,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE00YJ01010",
     "quantity": 116979,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 75000350,
     "heldPurchases": {
       "first": "2024-05-29",
@@ -43823,7 +43825,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE12E301017",
     "quantity": 262125,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 16277250,
     "heldPurchases": {
       "first": "2024-02-14",
@@ -43879,7 +43881,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE12Z301012",
     "quantity": 171879,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 20000400,
     "heldPurchases": {
       "first": "2024-07-12",
@@ -43935,7 +43937,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE1H7V01011",
     "quantity": 59000,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 10030000,
     "heldPurchases": {
       "first": "2025-04-16",
@@ -43974,7 +43976,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE212S01015",
     "quantity": 180185,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 176878881,
     "heldPurchases": {
       "first": "2025-07-07",
@@ -44018,7 +44020,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE647U01026",
     "quantity": 94967,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "costBasis": 93857991,
     "heldPurchases": {
       "first": "2026-01-30",
@@ -47714,7 +47716,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/18"
     },
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -47729,13 +47731,13 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "sameUnitsReportedBy": null,
-    "reason": "the ICICI Bank (NSDL demat) statement of 2026-10-31 records 91 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the ICICI Bank (NSDL demat) statement of 2026-11-17 records 91 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/19"
     },
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -47750,13 +47752,13 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "sameUnitsReportedBy": null,
-    "reason": "the ICICI Bank (NSDL demat) statement of 2026-10-31 records 32017 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the ICICI Bank (NSDL demat) statement of 2026-11-17 records 32017 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/37"
     },
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -47771,13 +47773,13 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "sameUnitsReportedBy": null,
-    "reason": "the ICICI Bank (NSDL demat) statement of 2026-10-31 records 30816 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the ICICI Bank (NSDL demat) statement of 2026-11-17 records 30816 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/43"
     },
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -47792,9 +47794,9 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementValue": null,
     "lastMovementDate": null,
     "lastMovementSide": null,
-    "asOf": "2026-10-31",
+    "asOf": "2026-11-17",
     "sameUnitsReportedBy": null,
-    "reason": "the ICICI Bank (NSDL demat) statement of 2026-10-31 records 55 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the ICICI Bank (NSDL demat) statement of 2026-11-17 records 55 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
@@ -49236,15 +49238,6 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
-    "securityKey": "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability",
-    "kind": "unvalued",
-    "reviewLine": "Sky Capital Titan Rising Funds 1",
-    "security": "SKY CAPITAL RISING TITANS FUND I - SKYCRTF ONCAREA3 - Restricted Transferability",
-    "quantity": 15000,
-    "marketValue": null
-  },
-  {
-    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "india-sme-investments-aif-trust-ii-cl-a2-restricted-transferability",
     "kind": "unvalued",
     "reviewLine": "India SME",
@@ -49412,16 +49405,25 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "reviewLine": "National Stock Exchange",
     "security": "NATIONAL STOCK EXCHANGE OF INDIA LTD - EQ NEW FV RE.1/",
     "quantity": 125000,
-    "marketValue": 222762500
+    "marketValue": 258756250
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
-    "securityKey": "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited",
-    "kind": "unvalued",
+    "securityKey": "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability",
+    "kind": "position",
+    "reviewLine": "Sky Capital Titan Rising Funds 1",
+    "security": "SKY CAPITAL RISING TITANS FUND I - SKYCRTF ONCAREA3 - Restricted Transferability",
+    "quantity": 15000,
+    "marketValue": 14620125
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "borosil-renewables",
+    "kind": "position",
     "reviewLine": "Borosil Renewables",
-    "security": "BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/- LISTING/TRDG APRVL AWAITED",
+    "security": "BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/",
     "quantity": 283018,
-    "marketValue": null
+    "marketValue": 113391161.7
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -49430,7 +49432,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
     "reviewLine": "Blue Ashva Varenya Account",
     "security": "BLUE ASHVA VARENYA FUND - BAVF-SER20-C6 - Restricted Transferability",
     "quantity": 856.736,
-    "marketValue": 84595.83
+    "marketValue": 84358.51
   },
   {
     "accountId": "india-sme-investments-175962",
@@ -50733,7 +50735,7 @@ export const BOOK_POLYCAB: PolycabHolding[] = [
   },
   {
     "statementRecord": {
-      "document": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/27"
     },
     "securityKey": "polycab-india",
@@ -50750,7 +50752,7 @@ export const BOOK_POLYCAB: PolycabHolding[] = [
     "avgCost": null,
     "currentPrice": null,
     "costBasis": null,
-    "marketValue": 108248870223,
+    "marketValue": 110591227309.5,
     "unrealizedPnL": null,
     "realizedPnL": null,
     "costOfUnitsSold": null,
@@ -50759,7 +50761,7 @@ export const BOOK_POLYCAB: PolycabHolding[] = [
     "ltCostBasis": null,
     "daysToLT": null,
     "heldSince": null,
-    "priceAsOf": "2026-10-30",
+    "priceAsOf": "2026-11-16",
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null
@@ -51183,13 +51185,13 @@ export const BOOK_NAV_HISTORY: NavPoint[] = [
     "linkOpen": 5419702563.87,
     "linkClose": 5377072384.54,
     "linkAccounts": 29,
-    "panelComplete": true
+    "panelComplete": false
   },
   {
     "period": "2026-10-31",
     "date": "2026-10-31",
-    "nav": 5595229718.31,
-    "accountsOnDate": 6,
+    "nav": 7707541102.84,
+    "accountsOnDate": 7,
     "accountsCarried": 24,
     "flowIn": 0,
     "flowWeighted": 0,
@@ -51204,49 +51206,65 @@ export const BOOK_NAV_HISTORY: NavPoint[] = [
   {
     "period": "2026-11-02",
     "date": "2026-11-02",
-    "nav": 5595039691.32,
+    "nav": 7707351075.85,
     "accountsOnDate": 1,
-    "accountsCarried": 29,
+    "accountsCarried": 30,
     "flowIn": -1765,
     "flowWeighted": -1276.8085106382978,
     "flowTimingKnown": true,
     "returnMethod": "modified-dietz",
     "unreportedFlowValue": 0,
-    "linkOpen": 5595229718.31,
-    "linkClose": 5595039691.32,
-    "linkAccounts": 30,
+    "linkOpen": 7707541102.84,
+    "linkClose": 7707351075.85,
+    "linkAccounts": 31,
     "panelComplete": true
   },
   {
     "period": "2026-11-03",
     "date": "2026-11-03",
-    "nav": 5613158033,
+    "nav": 7725469417.53,
     "accountsOnDate": 2,
-    "accountsCarried": 28,
+    "accountsCarried": 29,
     "flowIn": 0,
     "flowWeighted": 0,
     "flowTimingKnown": true,
     "returnMethod": "modified-dietz",
     "unreportedFlowValue": 0,
-    "linkOpen": 5595039691.32,
-    "linkClose": 5613158033,
-    "linkAccounts": 30,
+    "linkOpen": 7707351075.85,
+    "linkClose": 7725469417.53,
+    "linkAccounts": 31,
     "panelComplete": true
   },
   {
     "period": "2026-11-04",
     "date": "2026-11-04",
-    "nav": 5600636428.74,
+    "nav": 7712947813.27,
     "accountsOnDate": 2,
-    "accountsCarried": 28,
+    "accountsCarried": 29,
     "flowIn": -25884,
     "flowWeighted": -22698.285714285714,
     "flowTimingKnown": true,
     "returnMethod": "modified-dietz",
     "unreportedFlowValue": 0,
-    "linkOpen": 5613158033,
-    "linkClose": 5600636428.74,
-    "linkAccounts": 30,
+    "linkOpen": 7725469417.53,
+    "linkClose": 7712947813.27,
+    "linkAccounts": 31,
+    "panelComplete": true
+  },
+  {
+    "period": "2026-11-17",
+    "date": "2026-11-17",
+    "nav": 7908446800.22,
+    "accountsOnDate": 1,
+    "accountsCarried": 30,
+    "flowIn": 0,
+    "flowWeighted": null,
+    "flowTimingKnown": false,
+    "returnMethod": "unproven",
+    "unreportedFlowValue": 195498986.95,
+    "linkOpen": 7712947813.27,
+    "linkClose": 7908446800.22,
+    "linkAccounts": 31,
     "panelComplete": true
   }
 ];
@@ -51546,6 +51564,18 @@ export const BOOK_ACCOUNT_NAV_HISTORY: Record<string, NavPoint[]> = {
       "period": "2026-11-03",
       "date": "2026-11-03",
       "nav": 299084367.18
+    }
+  ],
+  "icici-bank-nsdl-demat-49794950": [
+    {
+      "period": "2026-10-31",
+      "date": "2026-10-31",
+      "nav": 2112311384.53
+    },
+    {
+      "period": "2026-11-17",
+      "date": "2026-11-17",
+      "nav": 2307810371.48
     }
   ],
   "kotak-mahindra-mutual-fund-4295974": [
@@ -52201,6 +52231,23 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       ]
     },
     {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "points": 2,
+      "first": "2026-10-31",
+      "last": "2026-11-17",
+      "latestValue": 2307810371.48,
+      "bookValue": 1093019970.35,
+      "flowBasis": "unreported",
+      "steps": [
+        {
+          "from": "2026-10-31",
+          "to": "2026-11-17",
+          "basis": "unproven",
+          "net": null
+        }
+      ]
+    },
+    {
       "accountId": "kotak-mahindra-mutual-fund-4295974",
       "points": 3,
       "first": "2026-07-01",
@@ -52671,13 +52718,6 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "bookValue": 0
     },
     {
-      "accountId": "icici-bank-nsdl-demat-49794950",
-      "provider": "ICICI Bank (NSDL demat)",
-      "accountNo": "49794950",
-      "date": "2026-10-31",
-      "bookValue": 1061574486.4
-    },
-    {
       "accountId": "icici-prudential-mutual-fund-14320536",
       "provider": "ICICI Prudential Mutual Fund",
       "accountNo": "14320536",
@@ -52995,8 +53035,8 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
     }
   ],
   "from": "2026-03-31",
-  "to": "2026-11-04",
-  "panelCompleteFrom": "2026-10-26"
+  "to": "2026-11-17",
+  "panelCompleteFrom": "2026-10-31"
 };
 
 /**
@@ -53020,16 +53060,16 @@ export const BOOK_UNDATED_CAPITAL: UndatedCapital[] = [];
  */
 export const BOOK_ATTRIBUTION: Attribution = {
   "from": "2026-05-31",
-  "to": "2026-11-04",
-  "openValue": 5375824978.78,
-  "closeValue": 5600636428.74,
+  "to": "2026-11-17",
+  "openValue": 7488136363.31,
+  "closeValue": 7908446800.22,
   "priceEffect": 107483811.91,
   "tradeEffect": 84356449.24,
-  "enteredValue": 173996473.56,
+  "enteredValue": 302007760.26,
   "exitedValue": 99872612.94,
-  "undecomposedValue": -41152671.82,
-  "bookValue": 10925186878.34,
-  "coveredBookValue": 5601199509.66,
+  "undecomposedValue": 26335028.43,
+  "bookValue": 10956632362.29,
+  "coveredBookValue": 6694219480.01,
   "accounts": [
     {
       "accountId": "360-one-private-wealth-37702",
@@ -53302,6 +53342,23 @@ export const BOOK_ATTRIBUTION: Attribution = {
       "rowsEntered": 0,
       "rowsExited": 0,
       "rowsUnpriced": 0
+    },
+    {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "days": 17,
+      "openValue": 2112311384.53,
+      "closeValue": 2307810371.48,
+      "priceEffect": 0,
+      "tradeEffect": 0,
+      "enteredValue": 128011286.7,
+      "exitedValue": 0,
+      "undecomposedValue": 67487700.25,
+      "rowsHeld": 0,
+      "rowsEntered": 2,
+      "rowsExited": 0,
+      "rowsUnpriced": 21
     },
     {
       "accountId": "kotak-mahindra-mutual-fund-4295974",
@@ -58763,6 +58820,397 @@ export const BOOK_ATTRIBUTION: Attribution = {
       "returnPct": null
     },
     {
+      "securityKey": "blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability",
+      "security": "BLUE ASHVA VARENYA FUND - BAVF-SER20-C6 - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 84595.83,
+      "closeValue": 84358.51,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 856.736,
+      "closeQty": 856.736,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "borosil-renewables",
+      "security": "BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": null,
+      "closeValue": 113391161.7,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": null,
+      "closeQty": 283018,
+      "kind": "entered",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "city-union",
+      "security": "CITY UNION BANK LIMITED - EQ NEW RS. 1/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 22362480,
+      "closeValue": 24346080,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 104400,
+      "closeQty": 104400,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "clean-max-enviro-energy-solutions",
+      "security": "CLEAN MAX ENVIRO ENERGY SOLUTIONS LIMITED - EQ NEW FV RE.1/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 117996497.5,
+      "closeValue": 122270012.5,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 94967,
+      "closeQty": 94967,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "ema-partners-india",
+      "security": "EMA PARTNERS INDIA LIMITED - EQ NEW FV RS 5/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 54622.85,
+      "closeValue": 61760.15,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 643,
+      "closeQty": 643,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "esds-software-solution-limited-eq-new-fv-rs-1",
+      "security": "ESDS SOFTWARE SOLUTION LIMITED - EQ NEW FV RS .1/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 383841680,
+      "closeValue": 396250355,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 330898,
+      "closeQty": 330898,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "federal-bank",
+      "security": "THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 30695631.7,
+      "closeValue": 32710682,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 90361,
+      "closeQty": 90361,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "fractal-analytics",
+      "security": "FRACTAL ANALYTICS LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 135147759.25,
+      "closeValue": 144706573.5,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 180185,
+      "closeQty": 180185,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "franklin-india-credit-aif-scheme-i-unit-class-db2",
+      "security": "FRANKLIN TEMPLETON CATEGORY II ALTERNATIVE INVESTMENT FUND TRUST - IND CR AIF - SCH I CL DB2 - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 199941216.45,
+      "closeValue": 199989920.07,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 201254.604,
+      "closeQty": 201254.604,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "grand-continent-hotels",
+      "security": "GRAND CONTINENT HOTELS LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 26474625,
+      "closeValue": 25268850,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 262125,
+      "closeQty": 262125,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "indian-bank",
+      "security": "INDIAN BANK - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 23541600,
+      "closeValue": 25376240,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 27200,
+      "closeQty": 27200,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "indusind-bank",
+      "security": "INDUSIND BANK LTD. - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 13366100,
+      "closeValue": 14587072.5,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 15950,
+      "closeQty": 15950,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "jaro-institute-of-technology-management-and-research",
+      "security": "JARO INSTITUTE OF TECHNOLOGY MANAGEMENT AND RESEARCH LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 38135154,
+      "closeValue": 46031236.5,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 116979,
+      "closeQty": 116979,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "karur-vysya-bank",
+      "security": "THE KARUR VYSYA BANK LIMITED - EQ NEW FV RS. 2/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 17983050,
+      "closeValue": 19707625,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 50500,
+      "closeQty": 50500,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "national-stock-exchange-of-india",
+      "security": "NATIONAL STOCK EXCHANGE OF INDIA LTD - EQ NEW FV RE.1/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 222762500,
+      "closeValue": 258756250,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 125000,
+      "closeQty": 125000,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "parth-electricals-and-engineering",
+      "security": "PARTH ELECTRICALS & ENGINEERING LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 27818500,
+      "closeValue": 28933600,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 59000,
+      "closeQty": 59000,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "rbl-bnk",
+      "security": "RBL BANK LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 14355900,
+      "closeValue": 15619710,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 40900,
+      "closeQty": 40900,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "sanshi-trust-fd-i-cl-a2-restricted-transferability",
+      "security": "SANSHI TRUST - FD I CL A2 - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 324789150.32,
+      "closeValue": 324789150.32,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 2341480.851,
+      "closeQty": 2341480.851,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "sanshi-trust-fd-i-cl-e-restricted-transferability",
+      "security": "SANSHI TRUST - FD I CL E - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 303159435.53,
+      "closeValue": 303159435.53,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 1761264.629,
+      "closeQty": 1761264.629,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability",
+      "security": "SKY CAPITAL RISING TITANS FUND I - SKYCRTF ONCAREA3 - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": null,
+      "closeValue": 14620125,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": null,
+      "closeQty": 15000,
+      "kind": "entered",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "sotefin-bharat",
+      "security": "SOTEFIN BHARAT LIMITED - EQ",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 42625992,
+      "closeValue": 40735323,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 171879,
+      "closeQty": 171879,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "vof-i-class-a2",
+      "security": "VANTAGE OAK FUND - VOF I CL A2 - Restricted Transferability",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 40979575,
+      "closeValue": 40979575,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 2275000,
+      "closeQty": 2275000,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
+      "securityKey": "yash-highvoltage",
+      "security": "YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/",
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "from": "2026-10-31",
+      "to": "2026-11-17",
+      "openValue": 126195319.1,
+      "closeValue": 115435275.2,
+      "openPrice": null,
+      "closePrice": null,
+      "openQty": 104462,
+      "closeQty": 90212,
+      "kind": "unpriced",
+      "priceEffect": null,
+      "tradeEffect": null,
+      "returnPct": null
+    },
+    {
       "securityKey": "kotak-flexi-cap-fund-direct-growth",
       "security": "Kotak Flexi Cap Fund Direct Growth",
       "accountId": "kotak-mahindra-mutual-fund-4295974",
@@ -63343,7 +63791,7 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
     "gap": "No complete valued portfolio for a return"
   },
   "icici-bank-nsdl-demat-49794950": {
-    "latestValuationDate": "2026-10-31",
+    "latestValuationDate": "2026-11-17",
     "record": null,
     "gap": "Opening valuation and complete dated cash flows are missing"
   },
@@ -99665,20 +100113,20 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "reason": null,
     "source": "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions"
   },
-  "icici-bank-nsdl-demat-49794950|borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited": {
+  "icici-bank-nsdl-demat-49794950|unknown": {
     "accountId": "icici-bank-nsdl-demat-49794950",
-    "securityKey": "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited",
+    "securityKey": "unknown",
     "security": null,
-    "isin": "IN8666D01021",
+    "isin": "INF1CLO22066",
     "periodFrom": "2025-01-01",
     "periodTo": "2026-11-17",
     "opening": 0,
-    "closing": 0,
-    "unitsIn": 283018,
-    "unitsOut": 283018,
+    "closing": 201254.604,
+    "unitsIn": 201254.604,
+    "unitsOut": 0,
     "corporateAction": 0,
     "encumbranceMoves": 0,
-    "rows": 2,
+    "rows": 1,
     "unclassified": 0,
     "reason": null,
     "source": "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions"
@@ -99859,24 +100307,6 @@ export const BOOK_SHARE_MOVEMENTS: Record<string, ShareMovement> = {
     "corporateAction": 0,
     "encumbranceMoves": 4,
     "rows": 6,
-    "unclassified": 0,
-    "reason": null,
-    "source": "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions"
-  },
-  "icici-bank-nsdl-demat-49794950|unknown": {
-    "accountId": "icici-bank-nsdl-demat-49794950",
-    "securityKey": "unknown",
-    "security": null,
-    "isin": "INF1CLO22066",
-    "periodFrom": "2025-01-01",
-    "periodTo": "2026-11-17",
-    "opening": 0,
-    "closing": 201254.604,
-    "unitsIn": 201254.604,
-    "unitsOut": 0,
-    "corporateAction": 0,
-    "encumbranceMoves": 0,
-    "rows": 1,
     "unclassified": 0,
     "reason": null,
     "source": "icici-bank-nsdl-demat-49794950-2026-11-17-demat-transactions"
@@ -103288,11 +103718,27 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "city-union",
+    "isin": "INE491A01021",
+    "asOf": "2026-10-31",
+    "quantity": 104400,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "clean-max-enviro-energy-solutions",
     "isin": "INE647U01026",
     "asOf": "2026-03-31",
     "quantity": 94967,
     "docKey": "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "clean-max-enviro-energy-solutions",
+    "isin": "INE647U01026",
+    "asOf": "2026-10-31",
+    "quantity": 94967,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -103304,11 +103750,35 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "ema-partners-india",
+    "isin": "INE0ZOL01023",
+    "asOf": "2026-10-31",
+    "quantity": 643,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "esds-software-solution-limited-eq-new-fv-rs-1",
     "isin": "INE0DRI01029",
     "asOf": "2026-03-31",
     "quantity": 330898,
     "docKey": "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "esds-software-solution-limited-eq-new-fv-rs-1",
+    "isin": "INE0DRI01029",
+    "asOf": "2026-10-31",
+    "quantity": 330898,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "federal-bank",
+    "isin": "INE171A01029",
+    "asOf": "2026-10-31",
+    "quantity": 90361,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -103320,11 +103790,43 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "fractal-analytics",
+    "isin": "INE212S01015",
+    "asOf": "2026-10-31",
+    "quantity": 180185,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "grand-continent-hotels",
     "isin": "INE12E301017",
     "asOf": "2026-03-31",
     "quantity": 262125,
     "docKey": "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "grand-continent-hotels",
+    "isin": "INE12E301017",
+    "asOf": "2026-10-31",
+    "quantity": 262125,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "indian-bank",
+    "isin": "INE562A01011",
+    "asOf": "2026-10-31",
+    "quantity": 27200,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "indusind-bank",
+    "isin": "INE095A01012",
+    "asOf": "2026-10-31",
+    "quantity": 15950,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -103336,11 +103838,43 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "jaro-institute-of-technology-management-and-research",
+    "isin": "INE00YJ01010",
+    "asOf": "2026-10-31",
+    "quantity": 116979,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "karur-vysya-bank",
+    "isin": "INE036D01028",
+    "asOf": "2026-10-31",
+    "quantity": 50500,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "parth-electricals-and-engineering",
     "isin": "INE1H7V01011",
     "asOf": "2026-03-31",
     "quantity": 59000,
     "docKey": "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "parth-electricals-and-engineering",
+    "isin": "INE1H7V01011",
+    "asOf": "2026-10-31",
+    "quantity": 59000,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "rbl-bnk",
+    "isin": "INE976G01028",
+    "asOf": "2026-10-31",
+    "quantity": 40900,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -103352,11 +103886,35 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "sotefin-bharat",
+    "isin": "INE12Z301012",
+    "asOf": "2026-10-31",
+    "quantity": 171879,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "vof-i-class-a2",
+    "isin": "INF2O4Z22020",
+    "asOf": "2026-10-31",
+    "quantity": 2275000,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "yash-highvoltage",
     "isin": "INE00GK01023",
     "asOf": "2026-03-31",
     "quantity": 138462,
     "docKey": "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "securityKey": "yash-highvoltage",
+    "isin": "INE00GK01023",
+    "asOf": "2026-10-31",
+    "quantity": 104462,
+    "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
   },
   {
     "accountId": "kotak-mahindra-mutual-fund-4295974",
@@ -104360,6 +104918,11 @@ export const BOOK_STATEMENT_UNIT_NAVS: Record<string, StatementUnitNavs> = {
         "date": "2026-10-30",
         "nav": 138.711,
         "docKey": "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+      },
+      {
+        "date": "2026-11-16",
+        "nav": 138.711,
+        "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
       }
     ]
   },
@@ -104374,7 +104937,7 @@ export const BOOK_STATEMENT_UNIT_NAVS: Record<string, StatementUnitNavs> = {
       {
         "date": "2026-11-16",
         "nav": 172.126,
-        "docKey": "icici-bank-nsdl-demat-36773776-2026-11-17-holdings"
+        "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
       }
     ]
   }
