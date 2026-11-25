@@ -665,3 +665,23 @@ split/conflict and empty-extraction checks, while every other contract (read gap
 still applies. `publication.test.mjs` gains two cases proving the exemption is scoped to the ledger
 (a holdings report with the same conflict or emptiness still fails). `test:statements` (58) and
 `statements:verify` (verified, 0 issues) pass.
+
+`test:family` had not been run through Stages 10qg–10qk, so the batch's first CI run surfaced its
+accumulated debt — fixed here so the whole batch is green:
+- **share movements** — `BOOK_SHARE_MOVEMENTS` is the Motilal CDSL tape's FY opening→closing window
+  table; `build-book`'s `shareMovementsFrom` now skips the NSDL depository Statement of Account
+  (`\(NSDL demat\)` providers), whose multi-year non-FY periods, transit/lock blocks and depository
+  copies of AIF units and review-superseded holdings do not fit it. The SoA's value is its dated
+  transactions (ledger/dated-capital), not this table. 1,044 SoA window lines leave `glowData.ts`;
+  total, positions and every other figure are unchanged, and the suite's FY/walk/join invariants hold
+  on the Motilal set again.
+- **family taxonomy** — the stale `borosil-renewables-…-listing-trdg-aprvl-awaited` map entry is gone
+  (listed Borosil is classified by the default listed path, like the SVAN mandates'), and DSP's
+  redeemed-to-nil Liquid and Overnight funds (Stage 10qj) join `CASH_EQUIVALENT_KEYS` with a citation.
+- **private market** — the private-book counts drop Borosil's at-cost line (93 rows, ₹2,761,776,873.81;
+  one fewer fund and at-cost line; cost less ₹3.75 Cr).
+- **holding flows** and **assumed book NAV** — both derived their 49794950 fixture from a fixed date;
+  rederived from the line's own as-of (now 17 Nov), and the NAV split example follows whichever demat
+  still carries a priced remainder (LKP Securities 98245) now that 49794950's whole listed sleeve
+  prices at closes.
+`test:family` (every suite), `build` (tsc + vite), `check:reads` and `reconcile:review` pass.

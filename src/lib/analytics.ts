@@ -802,6 +802,16 @@ export const CASH_EQUIVALENT_KEYS: Readonly<Record<string, string>> = {
   "bandhan-amc-ltd-bandhan-mf-bandhan-overnight-fund-direct-growth":
     "Bandhan folio 8652064, 26 Oct 2026 — Overnight Fund (INF194KB1447), redeemed to nil; the family's cash-equivalent rule",
   /**
+   * DSP folios 5799104 (Ajay) and 5827311 (Ankita), redeemed to nil (Stage 10qj):
+   * a Liquid Fund and an Overnight Fund — cash-equivalent categories in AMFI's own
+   * classification, like Bandhan's above; listed so the family's cash-equivalent
+   * rule covers them wherever their redeemed history is shown.
+   */
+  "dsp-liquid-fund-direct-plan-idcw-daily-reinvest-idcw":
+    "DSP folios 5799104/5827311 — Liquid Fund, redeemed to nil (Stage 10qj); the family's cash-equivalent rule",
+  "dsp-overnight-fund-dir-growth":
+    "DSP folios 5799104/5827311 — Overnight Fund, redeemed to nil (Stage 10qj); the family's cash-equivalent rule",
+  /**
    * Ankita's ICICI Prudential folio 14320536 (Stage 10ep — first read in the
    * October delivery): both arbitrage schemes are redeemed to a printed 0.000
    * units, so they hold nothing today; listed so the family's arbitrage-is-cash

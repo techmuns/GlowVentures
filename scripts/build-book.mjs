@@ -1968,6 +1968,17 @@ function shareMovementsFrom(docs, positions, accounts, notes, unvalued = []) {
   let exited = 0, heldNoHoldings = 0, notCarried = 0, bridgedHeld = 0;
   for (const d of docs) {
     if (d.reportType !== "demat-transactions") continue;
+    // THE NSDL STATEMENT OF ACCOUNT IS A PROVENANCE LEDGER, NOT A MOVEMENT-WINDOW
+    // TABLE (Stage 10ql). This table publishes the Motilal CDSL tape's FY
+    // opening→closing window, with the identity opening + in − out + CA = closing,
+    // one window per account·ISIN. The NSDL depository Statement of Account
+    // (`nsdlAccount.mjs`) is a different document: multi-year, non-FY periods, with
+    // transit/lock blocks that do not walk, depository copies of AIF units and
+    // review-superseded holdings — none of which fit this window model. Its value is
+    // its dated transactions, which reach the book through the ledger and
+    // dated-capital layers (`d.transactions`), not through this table, so it is read
+    // for those and kept out of the window table here. The Motilal CDSL tape stays.
+    if (/\(NSDL demat\)/.test(d.provider ?? "")) continue;
     // The SLUG a position carries, never `acctKey`'s grouping key — those are
     // two different strings for one account, and keying on the wrong one joins
     // nothing while looking exactly like a book that holds none of these.
