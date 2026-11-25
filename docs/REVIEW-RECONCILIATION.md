@@ -178,23 +178,23 @@ review names the custodian per line, which is what makes this joinable at all.
 | Review line | Custodian | Review qty | On the holders' own statements (section H) | Verdict |
 | --- | --- | ---: | --- | --- |
 | Man Industries | HDFC Bank / MOPWM | 5,83,020 | Ajay Jaisinghani: no statement<br>Ajay Jaisinghani: differs (later statement) | **partly** — a holder's closing is on no statement in the drop |
-| Clean Max Enviro Energy Solutions Ltd | ICICI Bank / MOPWM | 1,89,934 | Ajay Jaisinghani: ties (other date)<br>Ankita Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
+| Clean Max Enviro Energy Solutions Ltd | ICICI Bank / MOPWM | 1,89,934 | Ajay Jaisinghani: differs (same date)<br>Ankita Jaisinghani: ties (other date) | a statement reports it at another quantity |
 | Manorama Industries Ltd. | HDFC Bank / MOPWM | 1,51,270 | Ajay Jaisinghani: ties (other custodian)<br>Ajay Jaisinghani: differs (later statement) | a statement reports it at another quantity |
-| Fractal Analytics Limited | ICICI Bank | 1,80,185 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
+| Fractal Analytics Limited | ICICI Bank | 1,80,185 | Ajay Jaisinghani: differs (same date) | a statement reports it at another quantity |
 | BSE Ltd. | MOPWM | 40,000 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
 | Onesource Specialty Pharma | MOPWM | 91,000 | Ajay Jaisinghani: ties<br>Bharat Jaisinghani: ties | quantity ties on the holders' own statements |
 | Smart Works | HDFC Bank | 2,88,889 | Ajay Jaisinghani: ties (other custodian)<br>Bharat Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
 | Vedanta Aluminium Metal Ltd | HDFC Bank / MOPWM | 2,30,000 | Ajay Jaisinghani: no statement<br>Ajay Jaisinghani: ties | **partly** — a holder's closing is on no statement in the drop |
-| Yash High Voltage Ltd. | ICICI Bank | 1,16,462 | Ajay Jaisinghani: ties (carried to the review's date) | quantity ties on the holders' own statements |
+| Yash High Voltage Ltd. | ICICI Bank | 1,16,462 | Ajay Jaisinghani: ties | quantity ties on the holders' own statements |
 | Kingfa Science & Technology Ltd. | HDFC Bank / MOPWM | 19,483 | Ajay Jaisinghani: ties (other custodian)<br>Ajay Jaisinghani: differs (later statement) | a statement reports it at another quantity |
 | PG Electro. | MOPWM | 1,80,000 | Aarti Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
 | Neuland Labs. | MOPWM | 4,625 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
 | Vedanta | HDFC Bank / MOPWM | 2,92,000 | Ajay Jaisinghani: no statement<br>Ajay Jaisinghani: ties | **partly** — a holder's closing is on no statement in the drop |
 | Kaynes Technology India ltd | MOPWM | 21,175 | Ajay Jaisinghani: differs (same date)<br>Ankita Jaisinghani: differs (same date) | a statement reports it at another quantity |
-| Jaro Education | ICICI Bank | 1,16,979 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
+| Jaro Education | ICICI Bank | 1,16,979 | Ajay Jaisinghani: ties | quantity ties on the holders' own statements |
 | Deepak Fert | HDFC Bank / MOPWM | 25,930 | Ajay Jaisinghani: ties (other custodian)<br>Ajay Jaisinghani: differs (later statement) | a statement reports it at another quantity |
-| Parth Electrical & Engineering | ICICI Bank | 59,000 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
-| Insolation Energy Ltd | ICICI Bank | 3,03,260 | Ajay Jaisinghani: ties (other date)<br>Bharat Jaisinghani: no statement | **partly** — a holder's closing is on no statement in the drop |
+| Parth Electrical & Engineering | ICICI Bank | 59,000 | Ajay Jaisinghani: differs (same date) | a statement reports it at another quantity |
+| Insolation Energy Ltd | ICICI Bank | 3,03,260 | Ajay Jaisinghani: ties<br>Bharat Jaisinghani: no statement | **partly** — a holder's closing is on no statement in the drop |
 | Tech Mahindra Ltd. | MOPWM | 21,750 | Ajay Jaisinghani: no statement | **no statement in `source/` reports this** |
 | Tatva Chintan Pharma Chem Limi | MOPWM | 21,185 | Ajay Jaisinghani: ties (other date) | quantity ties on the holders' own statements |
 | IFB Inds. | MOPWM | 15,772 | Ajay Jaisinghani: ties | quantity ties on the holders' own statements |
@@ -214,8 +214,8 @@ review names the custodian per line, which is what makes this joinable at all.
 | Sterlite Grid 5 | HDFC Bank | 1,140 | Ajay Jaisinghani: ties (other custodian) | quantity ties on the holders' own statements |
 | STLNETWORK | HDFC Bank | 1,850 | Ajay Jaisinghani: ties (other custodian) | quantity ties on the holders' own statements |
 
-**18 of 36** direct-equity lines tie on the holders' own statements, 8 are partly on one,
-4 are on a statement at another quantity, 0 are read from a statement but carry
+**15 of 36** direct-equity lines tie on the holders' own statements, 8 are partly on one,
+7 are on a statement at another quantity, 0 are read from a statement but carry
 no value this book may publish, and **6 are reported by no statement in `source/` at all**.
 
 ### D0. Review lines this book DOES carry — tested before being asked for
@@ -491,15 +491,15 @@ the statements print. The review's figures are the review's (30 June 2026) and r
 
 | Verdict | Closings |
 | --- | ---: |
-| ties (other date) | 55 |
-| ties | 32 |
+| ties (other date) | 50 |
+| ties | 35 |
 | no statement | 30 |
 | differs (later statement) | 9 |
 | nil | 9 |
+| differs (same date) | 8 |
 | ties (other custodian) | 8 |
 | ties (printed total) | 7 |
-| differs (same date) | 5 |
-| ties (carried to the review's date) | 5 |
+| ties (carried to the review's date) | 4 |
 | not on a statement of that date | 2 |
 | **All** | **162** |
 
@@ -560,16 +560,16 @@ the statements print. The review's figures are the review's (30 June 2026) and r
 | 246 | Ajay Jaisinghani | Birla Cable Ltd. (MOPWM) | 2026-06-30 | 3,293 · ₹6,77,864.05 | no statement | no statement of this holder's reports it — held at **Motilal Oswal**; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat |
 | 253 | Bharat Jaisinghani | Birla Cable Ltd. (MOPWM) | 2026-06-30 | 11,900 · ₹24,49,615 | ties (other date) | 11,900 units Motilal Oswal Financial Services (demat) 1201090012838320, holdings of 2026-07-31, 31 days after the review |
 | 261 | Ajay Jaisinghani | BSE Ltd. (MOPWM) | 2026-06-30 | 40,000 · ₹15,46,24,000 | ties (other date) | 40,000 units Motilal Oswal Financial Services (demat) 1201090012539150, holdings of 2026-10-31, 123 days after the review |
-| 263 | Ajay Jaisinghani | Clean Max Enviro Energy Solutions Ltd (ICICI Bank) | 2026-06-30 | 94,967 · ₹12,95,87,219.85 | ties (other date) | 94,967 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review |
+| 263 | Ajay Jaisinghani | Clean Max Enviro Energy Solutions Ltd (ICICI Bank) | 2026-06-30 | 94,967 · ₹12,95,87,219.85 | differs (same date) | 0 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950); next printed balance 94,967 on 2026-08-27 |
 | 265 | Ankita Jaisinghani | Clean Max Enviro Energy Solutions Ltd (MOPWM) | 2026-06-30 | 94,967 · ₹12,95,87,219.85 | ties (other date) | 94,967 units Motilal Oswal Financial Services (demat) 1201090012838316, holdings of 2026-07-31, 31 days after the review |
 | 269 | Ajay Jaisinghani | Deepak Fert (HDFC Bank) | 2026-06-30 | 10,930 · ₹1,70,29,486.5 | ties (other custodian) | 10,930 units — HDFC Securities 3110320, holdings of 2026-11-02; the review files it under HDFC Bank |
 | 274 | Ajay Jaisinghani | Deepak Fert (MOPWM) | 2026-06-30 | 15,000 · ₹2,33,70,750 | differs (later statement) | 10,930 units HDFC Securities 3110320, holdings of 2026-11-02, 125 days after the review |
-| 277 | Ajay Jaisinghani | Fractal Analytics Limited (ICICI Bank) | 2026-06-30 | 1,80,185 · ₹16,03,28,613 | ties (other date) | 1,80,185 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review |
+| 277 | Ajay Jaisinghani | Fractal Analytics Limited (ICICI Bank) | 2026-06-30 | 1,80,185 · ₹16,03,28,613 | differs (same date) | 0 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950); next printed balance 1,80,185 on 2026-08-14 |
 | 290 | Ajay Jaisinghani | IFB Inds. (MOPWM) | 2026-06-30 | 15,772 · ₹2,03,63,229.2 | ties | 15,772 units on the same date — the depository's own balance on 2026-06-30 (a/c 1201090012539150) |
 | 298 | Ankita Jaisinghani | Infinium Pharmachem Ltd. (MOPWM) | 2026-06-30 | 8,000 · ₹15,42,400 | no statement | no statement of this holder's names this product — held at **Motilal Oswal**; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat |
-| 301 | Ajay Jaisinghani | Insolation Energy Ltd (ICICI Bank) | 2026-06-30 | 2,12,000 · ₹2,46,34,400 | ties (other date) | 2,12,000 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review |
+| 301 | Ajay Jaisinghani | Insolation Energy Ltd (ICICI Bank) | 2026-06-30 | 2,12,000 · ₹2,46,34,400 | ties | 2,12,000 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950); next printed balance 12,000 on 2026-10-26 |
 | 304 | Bharat Jaisinghani | Insolation Energy Ltd (ICICI Bank) | 2026-06-30 | 91,260 · ₹1,06,04,412 | no statement | no statement of this holder's reports it — the ICICI NSDL statement is read; this line is not on it, so it sits in another account |
-| 307 | Ajay Jaisinghani | Jaro Education (ICICI Bank) | 2026-06-30 | 1,16,979 · ₹5,79,57,245.55 | ties (other date) | 1,16,979 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review |
+| 307 | Ajay Jaisinghani | Jaro Education (ICICI Bank) | 2026-06-30 | 1,16,979 · ₹5,79,57,245.55 | ties | 1,16,979 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950) |
 | 309 | Ajay Jaisinghani | Kingfa Science & Technology Ltd. (HDFC Bank) | 2026-06-30 | 1,808 · ₹93,32,715.2 | ties (other custodian) | 1,808 units — HDFC Securities 3110320, holdings of 2026-11-02; the review files it under HDFC Bank |
 | 322 | Ajay Jaisinghani | Kingfa Science & Technology Ltd. (MOPWM) | 2026-06-30 | 17,675 · ₹9,12,36,582.5 | differs (later statement) | 1,808 units HDFC Securities 3110320, holdings of 2026-11-02, 125 days after the review |
 | 326 | Ajay Jaisinghani | M/S Grand Continent Hotels (Private Investments) | 2026-06-30 | 2,62,125 · ₹1,62,77,250 | ties (other custodian) | 2,62,125 units — ICICI Bank (NSDL demat) 49794950, holdings of 2026-10-31; the review files it under Private Investments |
@@ -581,7 +581,7 @@ the statements print. The review's figures are the review's (30 June 2026) and r
 | 365 | Ajay Jaisinghani | Neuland Labs. (MOPWM) | 2026-06-30 | 4,625 · ₹8,61,64,675 | ties (other date) | 4,625 units Motilal Oswal Financial Services (demat) 1201090012539150, holdings of 2026-10-31, 123 days after the review |
 | 367 | Ajay Jaisinghani | NLC INDIA (MOPWM) | 2026-06-30 | 32,000 · ₹1,03,12,000 | ties | 32,000 units on the same date — the depository's own balance on 2026-06-30 (a/c 1201090012539150) |
 | 373 | Ajay Jaisinghani | Nuvama Wealth Management Ltd (MOPWM) | 2026-06-30 | 9,500 · ₹1,71,65,075 | no statement | no statement of this holder's reports it — held at **Motilal Oswal**; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat |
-| 375 | Ajay Jaisinghani | Parth Electrical & Engineering (ICICI Bank) | 2026-06-30 | 59,000 · ₹3,68,30,750 | ties (other date) | 59,000 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review |
+| 375 | Ajay Jaisinghani | Parth Electrical & Engineering (ICICI Bank) | 2026-06-30 | 59,000 · ₹3,68,30,750 | differs (same date) | 0 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950); next printed balance 59,000 on 2026-08-15 |
 | 378 | Aarti Ajay Jaisinghani | PG Electro. (MOPWM) | 2026-06-30 | 1,80,000 · ₹10,03,80,600 | ties (other date) | 1,80,000 units Motilal Oswal Financial Services (demat) 1201090012838335, holdings of 2026-07-31, 31 days after the review |
 | 380 | Ajay Jaisinghani | Smart Works (HDFC Bank) | 2026-06-30 | 1,87,778 · ₹9,11,66,219 | ties (other custodian) | 1,87,778 units — ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31; the review files it under HDFC Bank |
 | 382 | Bharat Jaisinghani | Smart Works (HDFC Bank) | 2026-06-30 | 1,01,111 · ₹4,90,89,390.5 | ties (other date) | 1,01,111 units HDFC Bank (NSDL demat) 22025655, holdings of 2026-03-31, 91 days before the review |
@@ -601,7 +601,7 @@ the statements print. The review's figures are the review's (30 June 2026) and r
 | 429 | Ajay Jaisinghani | Vedanta Oil & Gas Ltd (MOPWM) | 2026-06-30 | 1,15,000 · ₹37,14,500 | ties | 1,15,000 units on the same date — the depository's own balance on 2026-06-30 (a/c 1201090012539150); next printed balance 0 on 2026-07-27 |
 | 431 | Ajay Jaisinghani | Vedanta Power Ltd (HDFC Bank) | 2026-06-30 | 1,15,000 · ₹46,34,500 | no statement | no statement of this holder's names this product — held at **HDFC Bank** — no holding statement for Ajay's HDFC Bank demat is in the drop (Bharat's is a SCAN) |
 | 433 | Ajay Jaisinghani | Vedanta Power Ltd (MOPWM) | 2026-06-30 | 1,15,000 · ₹46,34,500 | ties | 1,15,000 units on the same date — the depository's own balance on 2026-06-30 (a/c 1201090012539150); next printed balance 0 on 2026-07-27 |
-| 438 | Ajay Jaisinghani | Yash High Voltage Ltd. (ICICI Bank) | 2026-06-30 | 1,16,462 · ₹10,20,73,119.9 | ties (carried to the review's date) | 1,38,462 units ICICI Bank (NSDL demat) 49794950, holdings of 2026-03-31, 91 days before the review; −2,500 sold 2026-06-24, −1,500 sold 2026-06-24, −1,000 sold 2026-06-24, −2,000 sold 2026-06-24, −5,000 sold 2026-06-24, −5,000 sold 2026-06-25, −2,000 sold 2026-06-30, −3,000 sold 2026-06-30 → 1,16,462 units on 2026-06-30 |
+| 438 | Ajay Jaisinghani | Yash High Voltage Ltd. (ICICI Bank) | 2026-06-30 | 1,16,462 · ₹10,20,73,119.9 | ties | 1,16,462 units on the same date — the depository's own balance on 2026-06-30 (a/c 49794950); next printed balance 2,000 on 2026-07-01 |
 | 440 | Ajay Jaisinghani | Zaggle Prepaid Ocean Services Ltd. (MOPWM) | 2026-06-30 | 50,000 · ₹1,03,52,500 | no statement | no statement of this holder's names this product — held at **Motilal Oswal**; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat |
 | 442 | Ankita Jaisinghani | Zaggle Prepaid Ocean Services Ltd. (MOPWM) | 2026-06-30 | 12,000 · ₹24,84,600 | no statement | no statement of this holder's names this product — held at **Motilal Oswal**; the drop carries a holding statement for six of its seven demat accounts — quantities only, the rate being the price of the last movement — and only a transaction tape for Ajay's main demat |
 | 444 | Ajay Jaisinghani | Zepto (MOPWM) | 2025-07-31 | 4,716 · ₹22,82,85,156.52 | ties (other date) | 4,716 units the depository's opening balance on 2026-04-01 (a/c 1201090012539150), 244 days after the review |
