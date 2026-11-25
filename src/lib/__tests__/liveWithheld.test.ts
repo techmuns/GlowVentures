@@ -107,31 +107,31 @@ ok("…and a buyback beside sales the account records after the statement is sti
 
 // Stage 10hb: "Review's 116,462" — the family, 22 Oct 2026. Yash Highvoltage's
 // ICICI NSDL statement of 31 Mar held 138,462 and the review rolled it on its
-// June sales. Since Stage 10kn the account's own statement of 31 Oct holds
-// 104,462 — after the review's 22,000 and the order book's 12,000 more in July —
-// so the statement is the count and nothing rolls. The BSE quote marks it.
-ok("Yash Highvoltage is the 31 Oct statement's 104,462 shares: nothing rolls, and its BSE quote marks them", () => {
+// June sales. The account's own statement of 17 Nov 2026 now holds 90,212 — its
+// latest snapshot, superseding the 31 Oct 104,462 (Stage 10ql) — so the statement
+// is the count and nothing rolls. The BSE quote marks it.
+ok("Yash Highvoltage is the 17 Nov statement's 90,212 shares: nothing rolls, and its BSE quote marks them", () => {
   const y = BOOK_POSITIONS.find((x) => x.securityKey === "yash-highvoltage")!;
-  assert.equal(y.quantity, 104462, "the 31 Oct statement's own count");
+  assert.equal(y.quantity, 90212, "the 17 Nov statement's own count");
   assert.equal(y.rolledForward, undefined, "no sale on any record falls after the statement");
-  // A capture and a quote after the 31 Oct statement: one dated before it is held back.
+  // A capture and a quote after the 17 Nov statement: one dated before it is held back.
   const f = normalizeActionFeed({
-    version: 1, capturedAt: "2026-11-03T10:00:00Z", requestedFrom: "2023-11-04", requestedTo: "2027-11-03",
+    version: 1, capturedAt: "2026-11-18T10:00:00Z", requestedFrom: "2023-11-19", requestedTo: "2027-11-18",
     rowCount: 1, rows: [elsewhere],
-    sources: { nse: { capturedAt: "2026-11-03T10:00:00Z" }, screener: { capturedAt: "2026-11-03T09:00:00Z" } },
+    sources: { nse: { capturedAt: "2026-11-18T10:00:00Z" }, screener: { capturedAt: "2026-11-18T09:00:00Z" } },
   }, ["GATE"], ["INE00GK01023"]);
-  const after = quotes("GATE", "2026-11-03T09:00:00Z");
-  const q: QuoteFeed = { ...after, asOf: "2026-11-03T10:00:00Z", quotes: { "BSE:YASHHV": { ...after.quotes.GATE, price: 950, prevClose: 940 } } };
+  const after = quotes("GATE", "2026-11-18T09:00:00Z");
+  const q: QuoteFeed = { ...after, asOf: "2026-11-18T10:00:00Z", quotes: { "BSE:YASHHV": { ...after.quotes.GATE, price: 950, prevClose: 940 } } };
   const out = applyCorporateActionQuotes([y], BOOK_ACCOUNTS as Account[], q, f);
   const live = out.positions[0];
   assert.equal(liveWithheldReason(y, out.returns), null);
   assert.equal(live.live, true);
-  assert.equal(live.quantity, 104462);
-  assert.equal(live.marketValue, 104462 * 950);
-  assert.equal(live.dayChange, 104462 * 10);
+  assert.equal(live.quantity, 90212);
+  assert.equal(live.marketValue, 90212 * 950);
+  assert.equal(live.dayChange, 90212 * 10);
   assert.equal(live.returnPct, null, "no cost is recorded, so no return is struck");
   const offline = applyCorporateActionQuotes([y], BOOK_ACCOUNTS as Account[], null, f).positions[0];
-  assert.equal(offline.quantity, 104462);
+  assert.equal(offline.quantity, 90212);
   assert.equal(offline.marketValue, y.marketValue, "without a quote the statement's own value stands");
 });
 

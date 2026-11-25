@@ -325,8 +325,8 @@ extraction mirrors each archive's own path under `source/`.
 
 | Provider | Account | Owner | As of | Market value |
 | --- | --- | --- | --- | ---: |
-| Consolidated review (MOPWM) | MOPWM | Ajay Jaisinghani | 2026-06-30 | ₹123.40 Cr |
-| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-10-31 | ₹106.16 Cr\*\* |
+| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-11-17 | ₹120.64 Cr\*\* |
+| Consolidated review (MOPWM) | MOPWM | Ajay Jaisinghani | 2026-06-30 | ₹119.65 Cr |
 | Sanshi Fund | 9039671821 | Aarti Jaisinghani | 2026-10-31 | ₹106.09 Cr |
 | Buoyant Capital | 103473 | Ajay Jaisinghani | 2026-09-30 | ₹48.07 Cr |
 | HDFC Bank (NSDL demat) | 67776432 | Glowterra LLP | 2026-10-29 | ₹47.62 Cr |
@@ -399,6 +399,8 @@ extraction mirrors each archive's own path under `source/`.
 | ASK Absolute Return Fund | 9039917111 | Ajay Jaisinghani | 2026-03-31 | ₹0 (a MEASURED zero — every series redeemed to nil) |
 | ASK Absolute Return Fund | 9039917144 | Ankita Jaisinghani | 2026-03-31 | ₹0 (a MEASURED zero — every series redeemed to nil) |
 | Bandhan Mutual Fund | 1802619 | Ankita Jaisinghani | 2026-09-30 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
+| DSP Mutual Fund | 5799104 | Ajay Jaisinghani | 2026-11-19 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
+| DSP Mutual Fund | 5827311 | Ankita Jaisinghani | 2026-11-19 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
 | HDFC Bank (NSDL demat) | 22025655 | Bharat Jaisinghani | 2026-03-31 | — (**quantity only** — the statement prints no rate or value, Stage 10gk; 12 of its lines are private and counted under the review, Stage 10dh) |
 | HDFC Bank (NSDL demat) | 67786137 | Bharat Jaisinghani Family Trust 3 | 2026-08-29 | — (**its private holding is counted under the review**, Stage 10dh) |
 | HDFC Bank (NSDL demat) | 67786547 | Bharat Jaisinghani Family Trust 2 | 2026-08-29 | — (**its private holding is counted under the review**, Stage 10dh) |

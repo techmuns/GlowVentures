@@ -9,9 +9,9 @@ if it is not, so a delivery that lands a file nobody reads cannot pass silently.
 
 | Outcome | Files | What it means |
 | --- | ---: | --- |
-| Read | 455 | one or more documents in `public/audit/` |
+| Read | 465 | one or more documents in `public/audit/` |
 | Read via a byte-identical twin | 43 | the pipeline reads each md5 once; the data IS in the archive |
-| Read as a witness | 19 | a spreadsheet export of the PDF beside it — rows archived, figures checked, no facts |
+| Read as a witness | 21 | a spreadsheet export of the PDF beside it — rows archived, figures checked, no facts |
 | Read by `build-book` | 3 | the review supplies private lines and exact lot costs; the register supplies verified payment evidence |
 | Held out by decision | 4 | read perfectly and deliberately not a source |
 | Not a document | 156 | macOS `__MACOSX/._*` resource forks — checked, not assumed |
@@ -19,9 +19,9 @@ if it is not, so a delivery that lands a file nobody reads cannot pass silently.
 | **Never arrived** | **2** | **a mail server's removal notice in place of the statement — ask the sender to re-send it** |
 | Never arrived, then re-sent | 1 | a removal notice whose statement the sender sent again — the copy is read |
 | **Unread** | **0** | **must be zero** |
-| **Total leaf files** | **685** | |
+| **Total leaf files** | **697** | |
 
-Those files produce **494 documents** in the archive.
+Those files produce **506 documents** in the archive.
 
 ## ⚠ Statements that never arrived
 
@@ -138,6 +138,8 @@ checked against the figures the PDF prints (see each document's `witness-of` war
 | `_extracted/september-2026/Ankita Jaisinghani/Ankita Jaisinghani/Z1211_5110758_DividendStatement_India177CT.csv` | `marathon-trends-advisory-pvt-ltd-5110758-2026-09-09-dividend-statement` (ok) |
 | `_extracted/september-2026/Ankita Jaisinghani/Ankita Jaisinghani/Z1211_5110758_IncomeExpenseCSV1538CT.csv` | `marathon-trends-advisory-pvt-ltd-5110758-2026-09-09-income-expense` (ok) |
 | `_extracted/september-2026/Ankita Jaisinghani/Ankita Jaisinghani/Z1211_5110758_TransactionStatement_India94CT.csv` | `marathon-trends-advisory-pvt-ltd-5110758-2026-09-09-transaction-statement` (ok) |
+| `november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls` | `icici-bank-nsdl-demat-49794950-2026-03-10-transaction-statement` (ok) |
+| `november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls` | `icici-bank-nsdl-demat-49794950-2026-11-03-transaction-statement` (ok) |
 | `september-2026/askimpms_10032723_BankBook178CT.xlsx` | `ask-investment-managers-limited-10032723-2026-09-08-bank-book` (ok) |
 | `september-2026/askimpms_10032723_CapitalGain90CT.xlsx` | `ask-investment-managers-limited-10032723-2026-09-08-capital-gain` (ok) |
 | `september-2026/askimpms_10032723_DividendStatement_India177CT.xlsx` | `ask-investment-managers-limited-10032723-2026-09-08-dividend-statement` (ok) |

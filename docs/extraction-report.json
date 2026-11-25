@@ -1,15 +1,15 @@
 {
-  "generatedAt": "2026-11-24T07:07:24.425Z",
+  "generatedAt": "2026-11-25T04:03:11.890Z",
   "summary": {
-    "documents": 494,
-    "parsed": 484,
+    "documents": 506,
+    "parsed": 496,
     "partial": 0,
     "failed": 10,
-    "rowSumChecks": 466,
+    "rowSumChecks": 470,
     "totalMismatches": 151,
     "totalsMaterial": 1,
     "totalsExplained": 62,
-    "totalsRounding": 188,
+    "totalsRounding": 189,
     "derivedVsPrintedDeltas": 1061,
     "derivedMaterial": 8,
     "derivedExplained": 412,
@@ -28,7 +28,7 @@
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 484,
+    "pdfsFound": 496,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 484,
+    "parsed": 496,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -795,12 +795,17 @@
       },
       "ICICI Bank (NSDL demat)": {
         "transaction-statement": {
-          "ok": 3,
+          "ok": 7,
           "partial": 0,
           "failed": 0
         },
         "holdings": {
-          "ok": 3,
+          "ok": 4,
+          "partial": 0,
+          "failed": 0
+        },
+        "demat-transactions": {
+          "ok": 5,
           "partial": 0,
           "failed": 0
         }
@@ -966,6 +971,13 @@
           "ok": 0,
           "partial": 0,
           "failed": 4
+        }
+      },
+      "DSP Mutual Fund": {
+        "holdings": {
+          "ok": 2,
+          "partial": 0,
+          "failed": 0
         }
       },
       "Bandhan Mutual Fund": {
@@ -1143,8 +1155,8 @@
     "partials": []
   },
   "consolidated": {
-    "naive": 130012979505.21,
-    "deduped": 130012979505.21,
+    "naive": 242912017186.19,
+    "deduped": 242912017186.19,
     "doubleCounted": 0
   },
   "rowSumChecks": [
@@ -8214,6 +8226,77 @@
       "delta": 0,
       "rowsSummed": 2,
       "rowsMissingField": 0,
+      "matches": true,
+      "severity": "rounding",
+      "cause": null,
+      "accruedIncome": null
+    },
+    {
+      "docKey": "dsp-mutual-fund-5799104-2026-11-19-holdings",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5799104",
+      "asOf": "2026-11-19",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 0,
+      "printedTotal": 0,
+      "delta": 0,
+      "rowsSummed": 3,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
+    },
+    {
+      "docKey": "dsp-mutual-fund-5827311-2026-11-19-holdings",
+      "provider": "DSP Mutual Fund",
+      "accountNo": "5827311",
+      "asOf": "2026-11-19",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 0,
+      "printedTotal": 0,
+      "delta": 0,
+      "rowsSummed": 3,
+      "rowsMissingField": 0,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
+    },
+    {
+      "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOf": "2026-11-17",
+      "reportType": "holdings",
+      "check": "total market value (incl. cash)",
+      "rowSum": 112899037680.98,
+      "printedTotal": 112899037680.98,
+      "delta": 0,
+      "rowsSummed": 24,
+      "rowsMissingField": 22,
+      "matches": true,
+      "severity": "ok",
+      "cause": null,
+      "accruedIncome": null,
+      "outstandingDividend": null
+    },
+    {
+      "docKey": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOf": "2026-11-17",
+      "reportType": "holdings",
+      "check": "% of assets sums to 100",
+      "rowSum": 100.01,
+      "printedTotal": 100,
+      "delta": 0.01,
+      "rowsSummed": 24,
+      "rowsMissingField": 22,
       "matches": true,
       "severity": "rounding",
       "cause": null,
@@ -678730,7 +678813,8 @@
         "security": "ASSETGRO FINTECH LIMITED - EQ NEW FV RS. 2/",
         "securityKey": "assetgro-fintech",
         "docs": [
-          "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678745,7 +678829,8 @@
         "securityKey": "electromech-infraprojects",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678754,7 +678839,8 @@
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
           "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678763,7 +678849,8 @@
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
           "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678771,7 +678858,8 @@
         "securityKey": "national-stock-exchange-of-india",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678779,7 +678867,8 @@
         "securityKey": "onix-renewable",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678787,14 +678876,16 @@
         "securityKey": "radiant-innovative-manufacturing",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
         "security": "RAYS POWER EXPERTS LIMITED - EQ",
         "securityKey": "rays-power-experts",
         "docs": [
-          "icici-bank-nsdl-demat-49794950-2026-10-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678802,7 +678893,8 @@
         "securityKey": "sks-fasteners",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678810,7 +678902,8 @@
         "securityKey": "sotefin-bharat",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678818,7 +678911,8 @@
         "securityKey": "spray-engineering-devices",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678826,7 +678920,8 @@
         "securityKey": "yash-highvoltage",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -678834,7 +678929,8 @@
         "securityKey": "zenith-leisure-holidays",
         "docs": [
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
         ]
       },
       {
@@ -679002,6 +679098,7 @@
       "Invesco Mutual Fund",
       "Motilal Oswal Mutual Fund",
       "Bandhan Mutual Fund",
+      "DSP Mutual Fund",
       "360 ONE Alternates Asset Management",
       "360 ONE Private Wealth",
       "Motilal Oswal Financial Services (demat)",

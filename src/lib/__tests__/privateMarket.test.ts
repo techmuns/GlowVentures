@@ -142,8 +142,11 @@ eq("raw private rows = the review's lines + the statement's", scope.rows.length,
 // ICICI NSDL statement of 31 Oct marks the listed shares, which stay on it.
 // Sky Vision Cure is now two owner rows (Bharat + Ankita), completed by the LLP's
 // own capital ledgers from the review's single ₹4.41 Cr line under Ankita (Stage 10px).
-eq("raw private rows", scope.rows.length, 94);
-eq("…of which the review holds at cost", reviewRows.filter(isValuedAtCost).length, 76);
+// Borosil Renewables' ₹3.75 Cr at-cost line left this page in Stage 10ql: it listed,
+// and the 17 Nov 2026 ICICI NSDL statement marks its 2,83,018 shares (₹11.34 Cr) on
+// the listed side — one fewer raw row and one fewer at-cost line.
+eq("raw private rows", scope.rows.length, 93);
+eq("…of which the review holds at cost", reviewRows.filter(isValuedAtCost).length, 75);
 // NOTHING IS COUNTED ONCE: both pairs the policy used to tag are separate
 // investments on the family's word, so the deduped set is the raw set.
 eq("deduped private rows — the same rows, nothing counted once", scope.dedupedRows.length, scope.rows.length);
@@ -184,7 +187,8 @@ near("deduped private value === BOOK_SUMMARY.privateValue", dedupedMV, BOOK_SUMM
 near("raw private value = the review's lines + the statement's", rawMV,
   sum(reviewRows.map((p) => p.marketValue)) + sum(statementPrivate.map((p) => p.marketValue)));
 near("raw private value", rawMV, 1930944270.36 - 20000400 + 199990000.57 + 158745849.75 + 476210083 + 40979575
-  + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete the review's ₹4.41 Cr to ₹5.65 Cr, Stage 10px */);
+  + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete the review's ₹4.41 Cr to ₹5.65 Cr, Stage 10px */
+  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */);
 near("double count = raw − deduped", scope.doubleCounted, rawMV - dedupedMV);
 near("the double count is nil — the family confirmed both pairs separate", scope.doubleCounted, 0);
 ok("…and so is the whole book's: every position is in its consolidated total",
@@ -226,8 +230,8 @@ ok("…and so is the whole book's: every position is in its consolidated total",
 console.log("\n── funds ──");
 const funds = fundRollup(scope.dedupedRows, accIdx, scope.rows);
 eq("one fund row per distinct holding", funds.length, new Set(scope.dedupedRows.map((p) => p.securityKey)).size);
-eq("distinct funds", funds.length, 71);
-eq("…of which the review holds wholly at cost", funds.filter((f) => f.atCost).length, 62);
+eq("distinct funds", funds.length, 70);
+eq("…of which the review holds wholly at cost", funds.filter((f) => f.atCost).length, 61);
 near("fund rollup value ties to the deduped total", sum(funds.map((f) => f.mv)), dedupedMV);
 const costedFunds = funds.filter((f) => f.cost != null);
 // COST IS WHAT THE UNITS STILL HELD COST, under FIFO (Stage 10ca): Neo Infra
@@ -252,7 +256,8 @@ near("cost = what every row reports", sumOrNull(funds.map((f) => f.cost)), sumOr
 // each, where the review's purchases less sale proceeds read ₹99,21,180.02 —
 // so the valued review lines' cost is ₹41,614.08 above the review's own sum.
 near("cost", sumOrNull(funds.map((f) => f.cost)), 48583720 + 200000000 + (349608469.84 + 2 * 20807.04) + 1406775806.88 - 20000400 + 158745849.75 + 476210083
-  + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete it, Stage 10px */);
+  + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete it, Stage 10px */
+  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */);
 near("…the at-cost lines' cost is their value", sum(atCostReview.map((p) => p.costBasis ?? NaN)), sum(atCostReview.map((p) => p.marketValue)));
 ok("an at-cost line carries no P&L, no return and no per-unit mark",
   atCostReview.every((p) => p.unrealizedPnL == null && p.returnPct == null && p.currentPrice == null));

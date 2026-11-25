@@ -63,6 +63,11 @@ export const STATEMENT_NOTES = Object.freeze(new Set([
   "depository-movements-are-not-trades",
   "tds-transfers-are-not-trades",
   "unit-movements-are-not-trades",
+  // DSP's ledger prints the REQUESTED round-rupee amount for a switch or a
+  // redemption, not units × NAV; the unit-balance walk is the integrity gate and
+  // this soft cross-check names the gap as the instruction-vs-execution rounding
+  // it is (providers/dspFolio.mjs), the full ledger still read.
+  "amount-not-units-times-nav",
   // A Motilal CDSL holding statement that is a MARK-TO-MARKET valuation — every
   // priced non-AIF row prints `value == rate × the whole balance` — so its rows
   // are carried at the statement's own mark (Stage 10qc). The statement is fully

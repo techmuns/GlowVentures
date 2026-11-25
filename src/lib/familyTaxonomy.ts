@@ -291,20 +291,12 @@ export const FAMILY_TAXONOMY: Readonly<Record<string, TaxonomyEntry>> = {
    * private tab speaks only where nothing else does.
    */
   /**
-   * THE WARRANT — AND WHY THIS JOIN IS LICENSED WHERE A NAME MATCH IS NOT.
-   * `CLAUDE.md` names "a Borosil WARRANT against the Borosil EQUITY" as a join
-   * that must never be made, and this book holds BOTH: 11,495 Borosil Renewables
-   * SHARES inside two PMS mandates, and these 283,018 WARRANTS in the ICICI NSDL
-   * demat. On the name alone they are indistinguishable. On the ARITHMETIC they
-   * are not: the workbook's ₹3,74,99,885 over 283,018 warrants is ₹132.5000 each,
-   * and ₹132.50 × 4 = ₹530.00 — the 25% upfront an Indian preferential warrant
-   * allotment is subscribed at, reproduced to the rupee. The quantity is the
-   * witness, which is the standard `dropDepositoryDuplicates` and `costFor`
-   * already hold a join to. The mandate-held shares belong to their mandate's
-   * own product and never reach this map.
+   * BOROSIL RENEWABLES listed between the 31 Oct and 17 Nov 2026 statements
+   * (Stage 10ql): the 2,83,018 warrants became equity shares the depository marks
+   * at ₹11.34 Cr, so the holding is now listed equity (`borosil-renewables`),
+   * classified by the default listed path exactly as the two PMS mandates' Borosil
+   * shares already are — it is no longer the at-cost review line this map named.
    */
-  "sec:borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited":
-    { assetClass: "Alternate", basket: "Entrepreneurial Growth", reviewProduct: "Borosil Renewables" },
   /**
    * TWO BLUE ASHVA VEHICLES ARE IN THE REVIEW and only one is in this book:
    * `Blue Ashva Varenya Account` (₹0.02 Cr) and `Blue Ashva India Pool Account`

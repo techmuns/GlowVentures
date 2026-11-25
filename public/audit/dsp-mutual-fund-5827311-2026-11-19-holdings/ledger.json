@@ -1,0 +1,2549 @@
+{
+ "name": "Source unit and cash ledger",
+ "rows": [
+  [
+   "date",
+   "scheme",
+   "kind",
+   "amount",
+   "units",
+   "balance"
+  ],
+  [
+   "2019-07-12",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   140000,
+   2494.521,
+   2494.521
+  ],
+  [
+   "2019-07-31",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   70000,
+   1302.859,
+   3797.38
+  ],
+  [
+   "2019-08-05",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   70000,
+   1331.634,
+   5129.014
+  ],
+  [
+   "2019-08-07",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   30000,
+   565.131,
+   5694.145
+  ],
+  [
+   "2019-08-20",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   30000,
+   561.64,
+   6255.785
+  ],
+  [
+   "2019-09-03",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   100000,
+   1885.156,
+   8140.941
+  ],
+  [
+   "2019-09-16",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   100000,
+   1822.622,
+   9963.563
+  ],
+  [
+   "2019-10-01",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   889.411,
+   10852.974
+  ],
+  [
+   "2019-10-09",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   892.809,
+   11745.783
+  ],
+  [
+   "2019-10-14",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   893.128,
+   12638.911
+  ],
+  [
+   "2019-10-22",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   864.409,
+   13503.32
+  ],
+  [
+   "2019-10-29",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   852.777,
+   14356.097
+  ],
+  [
+   "2019-11-04",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   844.595,
+   15200.692
+  ],
+  [
+   "2019-11-11",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   843.996,
+   16044.688
+  ],
+  [
+   "2019-11-18",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   844.138,
+   16888.826
+  ],
+  [
+   "2019-11-25",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   842.659,
+   17731.485
+  ],
+  [
+   "2019-12-02",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   841.128,
+   18572.613
+  ],
+  [
+   "2019-12-09",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   845.509,
+   19418.122
+  ],
+  [
+   "2019-12-16",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   840.449,
+   20258.571
+  ],
+  [
+   "2019-12-23",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   838.307,
+   21096.878
+  ],
+  [
+   "2019-12-30",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   826.023,
+   21922.901
+  ],
+  [
+   "2020-01-06",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   828.555,
+   22751.456
+  ],
+  [
+   "2020-01-13",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   805.906,
+   23557.362
+  ],
+  [
+   "2020-01-20",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   786.794,
+   24344.156
+  ],
+  [
+   "2020-01-27",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   775.675,
+   25119.831
+  ],
+  [
+   "2020-02-03",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   787.29,
+   25907.121
+  ],
+  [
+   "2020-02-10",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   778.889,
+   26686.01
+  ],
+  [
+   "2020-02-17",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   780.116,
+   27466.126
+  ],
+  [
+   "2020-02-24",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   775.314,
+   28241.44
+  ],
+  [
+   "2020-03-02",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   810.097,
+   29051.537
+  ],
+  [
+   "2020-03-09",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   50000,
+   840.068,
+   29891.605
+  ],
+  [
+   "2020-03-16",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   46875,
+   889.688,
+   30781.293
+  ],
+  [
+   "2020-03-30",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   29166.66,
+   636.202,
+   31417.495
+  ],
+  [
+   "2020-03-30",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   12500,
+   272.658,
+   31690.153
+  ],
+  [
+   "2020-04-07",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   440.609,
+   32130.762
+  ],
+  [
+   "2020-04-13",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   423.055,
+   32553.817
+  ],
+  [
+   "2020-04-20",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   405.973,
+   32959.79
+  ],
+  [
+   "2020-04-27",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   403.091,
+   33362.881
+  ],
+  [
+   "2020-05-04",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   406.25,
+   33769.131
+  ],
+  [
+   "2020-05-11",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   405.136,
+   34174.267
+  ],
+  [
+   "2020-05-18",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   415.553,
+   34589.82
+  ],
+  [
+   "2020-05-26",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   404.091,
+   34993.911
+  ],
+  [
+   "2020-06-01",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   20833.33,
+   381.277,
+   35375.188
+  ],
+  [
+   "2020-06-08",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   47916.67,
+   868.355,
+   36243.543
+  ],
+  [
+   "2020-06-15",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   47916.67,
+   878.496,
+   37122.039
+  ],
+  [
+   "2020-06-22",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   47916.67,
+   845.017,
+   37967.056
+  ],
+  [
+   "2020-06-29",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   47916.67,
+   845.718,
+   38812.774
+  ],
+  [
+   "2020-07-06",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   47914.27,
+   826.037,
+   39638.811
+  ],
+  [
+   "2020-07-13",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   23957.13,
+   414.526,
+   40053.337
+  ],
+  [
+   "2020-07-20",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   23957.13,
+   402.046,
+   40455.383
+  ],
+  [
+   "2020-07-27",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "switch",
+   23957.13,
+   403.604,
+   40858.987
+  ],
+  [
+   "2020-11-26",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "other",
+   -800000,
+   -11132.869,
+   29726.118
+  ],
+  [
+   "2021-01-14",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "other",
+   -500000,
+   -6310.485,
+   23415.633
+  ],
+  [
+   "2021-03-17",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "other",
+   -1078214.91,
+   -13337.939,
+   10077.694
+  ],
+  [
+   "2021-03-17",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "other",
+   -421785.09,
+   -5270.324,
+   4807.37
+  ],
+  [
+   "2024-05-29",
+   "DSP Mid Cap Fund - Direct Plan - Growth",
+   "withdrawal",
+   -697393.38,
+   -4807.37,
+   0
+  ],
+  [
+   "2020-03-12",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   3372713.39,
+   3162.066,
+   3162.066
+  ],
+  [
+   "2020-03-16",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -46875,
+   -43.924,
+   3118.142
+  ],
+  [
+   "2020-03-30",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -29166.66,
+   -27.293,
+   3090.849
+  ],
+  [
+   "2020-03-30",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -12500,
+   -11.697,
+   3079.152
+  ],
+  [
+   "2020-04-07",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.483,
+   3059.669
+  ],
+  [
+   "2020-04-13",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.471,
+   3040.198
+  ],
+  [
+   "2020-04-20",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.457,
+   3020.741
+  ],
+  [
+   "2020-04-27",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.445,
+   3001.296
+  ],
+  [
+   "2020-05-04",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.431,
+   2981.865
+  ],
+  [
+   "2020-05-11",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.418,
+   2962.447
+  ],
+  [
+   "2020-05-18",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.406,
+   2943.041
+  ],
+  [
+   "2020-05-26",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.394,
+   2923.647
+  ],
+  [
+   "2020-06-01",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -20833.33,
+   -19.384,
+   2904.263
+  ],
+  [
+   "2020-06-08",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -47916.67,
+   -44.556,
+   2859.707
+  ],
+  [
+   "2020-06-15",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -47916.67,
+   -44.53,
+   2815.177
+  ],
+  [
+   "2020-06-22",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -47916.67,
+   -44.505,
+   2770.672
+  ],
+  [
+   "2020-06-29",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -47916.67,
+   -44.48,
+   2726.192
+  ],
+  [
+   "2020-07-06",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -47916.67,
+   -44.454,
+   2681.738
+  ],
+  [
+   "2020-07-13",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -23958.33,
+   -22.214,
+   2659.524
+  ],
+  [
+   "2020-07-20",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -23958.33,
+   -22.201,
+   2637.323
+  ],
+  [
+   "2020-07-27",
+   "DSP Overnight Fund - Dir - Growth",
+   "switch",
+   -23958.33,
+   -22.187,
+   2615.136
+  ],
+  [
+   "2020-08-31",
+   "DSP Overnight Fund - Dir - Growth",
+   "withdrawal",
+   -2832259.74,
+   -2615.136,
+   0
+  ],
+  [
+   "2019-07-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "contribution",
+   5000000,
+   4995.34,
+   4995.34
+  ],
+  [
+   "2019-07-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   679.51,
+   0.679,
+   4996.019
+  ],
+  [
+   "2019-07-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   660.83,
+   0.66,
+   4996.679
+  ],
+  [
+   "2019-07-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -140000,
+   -139.87,
+   4856.809
+  ],
+  [
+   "2019-07-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1201.82,
+   1.201,
+   4858.01
+  ],
+  [
+   "2019-07-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   744.27,
+   0.744,
+   4858.754
+  ],
+  [
+   "2019-07-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   848.91,
+   0.848,
+   4859.602
+  ],
+  [
+   "2019-07-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   654.94,
+   0.654,
+   4860.256
+  ],
+  [
+   "2019-07-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   592.51,
+   0.592,
+   4860.848
+  ],
+  [
+   "2019-07-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   596.39,
+   0.596,
+   4861.444
+  ],
+  [
+   "2019-07-21",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1181.96,
+   1.181,
+   4862.625
+  ],
+  [
+   "2019-07-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   587.91,
+   0.587,
+   4863.212
+  ],
+  [
+   "2019-07-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   579,
+   0.578,
+   4863.79
+  ],
+  [
+   "2019-07-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   626.21,
+   0.626,
+   4864.416
+  ],
+  [
+   "2019-07-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   603.4,
+   0.603,
+   4865.019
+  ],
+  [
+   "2019-07-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   595.01,
+   0.594,
+   4865.613
+  ],
+  [
+   "2019-07-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1217.02,
+   1.216,
+   4866.829
+  ],
+  [
+   "2019-07-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   725.62,
+   0.725,
+   4867.554
+  ],
+  [
+   "2019-07-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   641.15,
+   0.641,
+   4868.195
+  ],
+  [
+   "2019-07-31",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   656.55,
+   0.656,
+   4868.851
+  ],
+  [
+   "2019-07-31",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -70000,
+   -69.935,
+   4798.916
+  ],
+  [
+   "2019-08-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   638.86,
+   0.638,
+   4799.554
+  ],
+  [
+   "2019-08-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   635.8,
+   0.635,
+   4800.189
+  ],
+  [
+   "2019-08-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1109.51,
+   1.108,
+   4801.297
+  ],
+  [
+   "2019-08-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   537.95,
+   0.537,
+   4801.834
+  ],
+  [
+   "2019-08-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -70000,
+   -69.935,
+   4731.899
+  ],
+  [
+   "2019-08-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   625.66,
+   0.625,
+   4732.524
+  ],
+  [
+   "2019-08-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   792.6,
+   0.792,
+   4733.316
+  ],
+  [
+   "2019-08-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -30000,
+   -29.972,
+   4703.344
+  ],
+  [
+   "2019-08-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   644.68,
+   0.644,
+   4703.988
+  ],
+  [
+   "2019-08-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   634.54,
+   0.634,
+   4704.622
+  ],
+  [
+   "2019-08-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1621.06,
+   1.62,
+   4706.242
+  ],
+  [
+   "2019-08-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   480.74,
+   0.48,
+   4706.722
+  ],
+  [
+   "2019-08-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   427.92,
+   0.428,
+   4707.15
+  ],
+  [
+   "2019-08-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   529.06,
+   0.529,
+   4707.679
+  ],
+  [
+   "2019-08-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   592.65,
+   0.592,
+   4708.271
+  ],
+  [
+   "2019-08-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1064.19,
+   1.063,
+   4709.334
+  ],
+  [
+   "2019-08-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   559.27,
+   0.559,
+   4709.893
+  ],
+  [
+   "2019-08-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   642.92,
+   0.642,
+   4710.535
+  ],
+  [
+   "2019-08-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -30000,
+   -29.972,
+   4680.563
+  ],
+  [
+   "2019-08-21",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   605.76,
+   0.605,
+   4681.168
+  ],
+  [
+   "2019-08-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   514.54,
+   0.514,
+   4681.682
+  ],
+  [
+   "2019-08-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   516.49,
+   0.516,
+   4682.198
+  ],
+  [
+   "2019-08-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1018.56,
+   1.018,
+   4683.216
+  ],
+  [
+   "2019-08-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   515.12,
+   0.515,
+   4683.731
+  ],
+  [
+   "2019-08-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   535.39,
+   0.535,
+   4684.266
+  ],
+  [
+   "2019-08-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   530.15,
+   0.53,
+   4684.796
+  ],
+  [
+   "2019-08-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   520.55,
+   0.52,
+   4685.316
+  ],
+  [
+   "2019-08-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   512.71,
+   0.512,
+   4685.828
+  ],
+  [
+   "2019-09-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1515.35,
+   1.514,
+   4687.342
+  ],
+  [
+   "2019-09-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   514.99,
+   0.515,
+   4687.857
+  ],
+  [
+   "2019-09-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -100000,
+   -99.907,
+   4587.95
+  ],
+  [
+   "2019-09-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   540.97,
+   0.54,
+   4588.49
+  ],
+  [
+   "2019-09-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   572.85,
+   0.572,
+   4589.062
+  ],
+  [
+   "2019-09-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   542.18,
+   0.542,
+   4589.604
+  ],
+  [
+   "2019-09-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   977.65,
+   0.977,
+   4590.581
+  ],
+  [
+   "2019-09-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   505.66,
+   0.505,
+   4591.086
+  ],
+  [
+   "2019-09-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   488.51,
+   0.488,
+   4591.574
+  ],
+  [
+   "2019-09-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   542.45,
+   0.542,
+   4592.116
+  ],
+  [
+   "2019-09-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   535.14,
+   0.535,
+   4592.651
+  ],
+  [
+   "2019-09-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   491.35,
+   0.491,
+   4593.142
+  ],
+  [
+   "2019-09-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   978.44,
+   0.978,
+   4594.12
+  ],
+  [
+   "2019-09-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   513,
+   0.513,
+   4594.633
+  ],
+  [
+   "2019-09-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -100000,
+   -99.907,
+   4494.726
+  ],
+  [
+   "2019-09-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   450.92,
+   0.45,
+   4495.176
+  ],
+  [
+   "2019-09-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   475.39,
+   0.475,
+   4495.651
+  ],
+  [
+   "2019-09-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   460.7,
+   0.46,
+   4496.111
+  ],
+  [
+   "2019-09-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   243.47,
+   0.243,
+   4496.354
+  ],
+  [
+   "2019-09-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   970.34,
+   0.969,
+   4497.323
+  ],
+  [
+   "2019-09-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   219.26,
+   0.219,
+   4497.542
+  ],
+  [
+   "2019-09-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   337.72,
+   0.337,
+   4497.879
+  ],
+  [
+   "2019-09-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   452.4,
+   0.452,
+   4498.331
+  ],
+  [
+   "2019-09-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   564.57,
+   0.564,
+   4498.895
+  ],
+  [
+   "2019-09-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   575.82,
+   0.575,
+   4499.47
+  ],
+  [
+   "2019-09-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   995.02,
+   0.994,
+   4500.464
+  ],
+  [
+   "2019-09-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   860.12,
+   0.859,
+   4501.323
+  ],
+  [
+   "2019-10-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   737.01,
+   0.736,
+   4502.059
+  ],
+  [
+   "2019-10-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4452.106
+  ],
+  [
+   "2019-10-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   503.38,
+   0.503,
+   4452.609
+  ],
+  [
+   "2019-10-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   534.02,
+   0.534,
+   4453.143
+  ],
+  [
+   "2019-10-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   579.06,
+   0.579,
+   4453.722
+  ],
+  [
+   "2019-10-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   969.28,
+   0.968,
+   4454.69
+  ],
+  [
+   "2019-10-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   600.07,
+   0.6,
+   4455.29
+  ],
+  [
+   "2019-10-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   472.55,
+   0.472,
+   4455.762
+  ],
+  [
+   "2019-10-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   466.76,
+   0.466,
+   4456.228
+  ],
+  [
+   "2019-10-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4406.275
+  ],
+  [
+   "2019-10-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   527.74,
+   0.527,
+   4406.802
+  ],
+  [
+   "2019-10-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   591.35,
+   0.591,
+   4407.393
+  ],
+  [
+   "2019-10-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   917.24,
+   0.916,
+   4408.309
+  ],
+  [
+   "2019-10-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   678.26,
+   0.678,
+   4408.987
+  ],
+  [
+   "2019-10-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4359.034
+  ],
+  [
+   "2019-10-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   564.09,
+   0.564,
+   4359.598
+  ],
+  [
+   "2019-10-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   453.57,
+   0.453,
+   4360.051
+  ],
+  [
+   "2019-10-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   463.72,
+   0.463,
+   4360.514
+  ],
+  [
+   "2019-10-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   422.5,
+   0.422,
+   4360.936
+  ],
+  [
+   "2019-10-21",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1321.31,
+   1.32,
+   4362.256
+  ],
+  [
+   "2019-10-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   288.1,
+   0.288,
+   4362.544
+  ],
+  [
+   "2019-10-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4312.591
+  ],
+  [
+   "2019-10-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   395.82,
+   0.395,
+   4312.986
+  ],
+  [
+   "2019-10-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   491,
+   0.491,
+   4313.477
+  ],
+  [
+   "2019-10-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   434.7,
+   0.434,
+   4313.911
+  ],
+  [
+   "2019-10-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1342.08,
+   1.341,
+   4315.252
+  ],
+  [
+   "2019-10-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   459.68,
+   0.459,
+   4315.711
+  ],
+  [
+   "2019-10-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4265.758
+  ],
+  [
+   "2019-10-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   503.87,
+   0.503,
+   4266.261
+  ],
+  [
+   "2019-10-31",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   541.38,
+   0.541,
+   4266.802
+  ],
+  [
+   "2019-11-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   425.2,
+   0.425,
+   4267.227
+  ],
+  [
+   "2019-11-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   864.69,
+   0.864,
+   4268.091
+  ],
+  [
+   "2019-11-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   396.8,
+   0.396,
+   4268.487
+  ],
+  [
+   "2019-11-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4218.534
+  ],
+  [
+   "2019-11-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   356.05,
+   0.356,
+   4218.89
+  ],
+  [
+   "2019-11-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   340.97,
+   0.341,
+   4219.231
+  ],
+  [
+   "2019-11-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   401.21,
+   0.401,
+   4219.632
+  ],
+  [
+   "2019-11-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   394.71,
+   0.394,
+   4220.026
+  ],
+  [
+   "2019-11-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   844.07,
+   0.843,
+   4220.869
+  ],
+  [
+   "2019-11-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   411.81,
+   0.411,
+   4221.28
+  ],
+  [
+   "2019-11-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4171.327
+  ],
+  [
+   "2019-11-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   417.8,
+   0.417,
+   4171.744
+  ],
+  [
+   "2019-11-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   486.44,
+   0.486,
+   4172.23
+  ],
+  [
+   "2019-11-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   447.18,
+   0.447,
+   4172.677
+  ],
+  [
+   "2019-11-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   429.51,
+   0.429,
+   4173.106
+  ],
+  [
+   "2019-11-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   832.87,
+   0.832,
+   4173.938
+  ],
+  [
+   "2019-11-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   411.08,
+   0.411,
+   4174.349
+  ],
+  [
+   "2019-11-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4124.396
+  ],
+  [
+   "2019-11-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   446.89,
+   0.446,
+   4124.842
+  ],
+  [
+   "2019-11-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   476.09,
+   0.476,
+   4125.318
+  ],
+  [
+   "2019-11-21",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   400.01,
+   0.4,
+   4125.718
+  ],
+  [
+   "2019-11-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   417.31,
+   0.417,
+   4126.135
+  ],
+  [
+   "2019-11-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   820.33,
+   0.82,
+   4126.955
+  ],
+  [
+   "2019-11-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   408.55,
+   0.408,
+   4127.363
+  ],
+  [
+   "2019-11-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4077.41
+  ],
+  [
+   "2019-11-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   402.42,
+   0.402,
+   4077.812
+  ],
+  [
+   "2019-11-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   453.22,
+   0.453,
+   4078.265
+  ],
+  [
+   "2019-11-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   447.92,
+   0.448,
+   4078.713
+  ],
+  [
+   "2019-11-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   425.47,
+   0.425,
+   4079.138
+  ],
+  [
+   "2019-12-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   814.37,
+   0.814,
+   4079.952
+  ],
+  [
+   "2019-12-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   435.26,
+   0.435,
+   4080.387
+  ],
+  [
+   "2019-12-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   4030.434
+  ],
+  [
+   "2019-12-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   374.69,
+   0.374,
+   4030.808
+  ],
+  [
+   "2019-12-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   405.58,
+   0.405,
+   4031.213
+  ],
+  [
+   "2019-12-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   148.31,
+   0.148,
+   4031.361
+  ],
+  [
+   "2019-12-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   449.86,
+   0.449,
+   4031.81
+  ],
+  [
+   "2019-12-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   815.03,
+   0.814,
+   4032.624
+  ],
+  [
+   "2019-12-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   419,
+   0.419,
+   4033.043
+  ],
+  [
+   "2019-12-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3983.09
+  ],
+  [
+   "2019-12-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   424.76,
+   0.424,
+   3983.514
+  ],
+  [
+   "2019-12-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   442.16,
+   0.442,
+   3983.956
+  ],
+  [
+   "2019-12-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   398.29,
+   0.398,
+   3984.354
+  ],
+  [
+   "2019-12-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   318.27,
+   0.318,
+   3984.672
+  ],
+  [
+   "2019-12-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   810.19,
+   0.809,
+   3985.481
+  ],
+  [
+   "2019-12-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   387.72,
+   0.387,
+   3985.868
+  ],
+  [
+   "2019-12-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3935.915
+  ],
+  [
+   "2019-12-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   407.14,
+   0.407,
+   3936.322
+  ],
+  [
+   "2019-12-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   391.25,
+   0.391,
+   3936.713
+  ],
+  [
+   "2019-12-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   421.57,
+   0.421,
+   3937.134
+  ],
+  [
+   "2019-12-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   318.96,
+   0.319,
+   3937.453
+  ],
+  [
+   "2019-12-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   792.35,
+   0.792,
+   3938.245
+  ],
+  [
+   "2019-12-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   387.4,
+   0.387,
+   3938.632
+  ],
+  [
+   "2019-12-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3888.679
+  ],
+  [
+   "2019-12-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   404.29,
+   0.404,
+   3889.083
+  ],
+  [
+   "2019-12-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   388.53,
+   0.388,
+   3889.471
+  ],
+  [
+   "2019-12-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   391.83,
+   0.391,
+   3889.862
+  ],
+  [
+   "2019-12-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   381.88,
+   0.382,
+   3890.244
+  ],
+  [
+   "2019-12-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   830.66,
+   0.83,
+   3891.074
+  ],
+  [
+   "2019-12-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   376.03,
+   0.376,
+   3891.45
+  ],
+  [
+   "2019-12-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3841.497
+  ],
+  [
+   "2019-12-31",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   372.68,
+   0.372,
+   3841.869
+  ],
+  [
+   "2020-01-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   464.01,
+   0.464,
+   3842.333
+  ],
+  [
+   "2020-01-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   650.4,
+   0.65,
+   3842.983
+  ],
+  [
+   "2020-01-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   346.93,
+   0.347,
+   3843.33
+  ],
+  [
+   "2020-01-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   749.91,
+   0.749,
+   3844.079
+  ],
+  [
+   "2020-01-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   377.2,
+   0.377,
+   3844.456
+  ],
+  [
+   "2020-01-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3794.503
+  ],
+  [
+   "2020-01-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   373.56,
+   0.373,
+   3794.876
+  ],
+  [
+   "2020-01-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   344.02,
+   0.344,
+   3795.22
+  ],
+  [
+   "2020-01-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   364.17,
+   0.364,
+   3795.584
+  ],
+  [
+   "2020-01-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   261.54,
+   0.261,
+   3795.845
+  ],
+  [
+   "2020-01-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   766.64,
+   0.766,
+   3796.611
+  ],
+  [
+   "2020-01-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   265.36,
+   0.265,
+   3796.876
+  ],
+  [
+   "2020-01-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3746.923
+  ],
+  [
+   "2020-01-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   294.21,
+   0.294,
+   3747.217
+  ],
+  [
+   "2020-01-15",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   384.84,
+   0.384,
+   3747.601
+  ],
+  [
+   "2020-01-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   396.99,
+   0.397,
+   3747.998
+  ],
+  [
+   "2020-01-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   379.26,
+   0.379,
+   3748.377
+  ],
+  [
+   "2020-01-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   764.93,
+   0.764,
+   3749.141
+  ],
+  [
+   "2020-01-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   404.03,
+   0.404,
+   3749.545
+  ],
+  [
+   "2020-01-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3699.592
+  ],
+  [
+   "2020-01-21",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   385.62,
+   0.385,
+   3699.977
+  ],
+  [
+   "2020-01-22",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   380.5,
+   0.38,
+   3700.357
+  ],
+  [
+   "2020-01-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   378.38,
+   0.378,
+   3700.735
+  ],
+  [
+   "2020-01-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   378.51,
+   0.378,
+   3701.113
+  ],
+  [
+   "2020-01-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   764.96,
+   0.764,
+   3701.877
+  ],
+  [
+   "2020-01-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   378.45,
+   0.378,
+   3702.255
+  ],
+  [
+   "2020-01-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3652.302
+  ],
+  [
+   "2020-01-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   379.17,
+   0.379,
+   3652.681
+  ],
+  [
+   "2020-01-29",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   376.91,
+   0.377,
+   3653.058
+  ],
+  [
+   "2020-01-30",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   389.52,
+   0.389,
+   3653.447
+  ],
+  [
+   "2020-01-31",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   359.5,
+   0.359,
+   3653.806
+  ],
+  [
+   "2020-02-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   755.16,
+   0.754,
+   3654.56
+  ],
+  [
+   "2020-02-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   368.18,
+   0.368,
+   3654.928
+  ],
+  [
+   "2020-02-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3604.975
+  ],
+  [
+   "2020-02-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   385.08,
+   0.385,
+   3605.36
+  ],
+  [
+   "2020-02-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   365.01,
+   0.365,
+   3605.725
+  ],
+  [
+   "2020-02-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   392.75,
+   0.392,
+   3606.117
+  ],
+  [
+   "2020-02-07",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   377.57,
+   0.377,
+   3606.494
+  ],
+  [
+   "2020-02-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   746.01,
+   0.745,
+   3607.239
+  ],
+  [
+   "2020-02-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   375.73,
+   0.375,
+   3607.614
+  ],
+  [
+   "2020-02-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3557.661
+  ],
+  [
+   "2020-02-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   419.16,
+   0.419,
+   3558.08
+  ],
+  [
+   "2020-02-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   387.12,
+   0.387,
+   3558.467
+  ],
+  [
+   "2020-02-13",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   378.68,
+   0.378,
+   3558.845
+  ],
+  [
+   "2020-02-14",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   358.36,
+   0.358,
+   3559.203
+  ],
+  [
+   "2020-02-16",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   734.61,
+   0.734,
+   3559.937
+  ],
+  [
+   "2020-02-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   364.24,
+   0.364,
+   3560.301
+  ],
+  [
+   "2020-02-17",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3510.348
+  ],
+  [
+   "2020-02-18",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   380.88,
+   0.381,
+   3510.729
+  ],
+  [
+   "2020-02-19",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   361.85,
+   0.362,
+   3511.091
+  ],
+  [
+   "2020-02-20",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   329.26,
+   0.329,
+   3511.42
+  ],
+  [
+   "2020-02-23",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   1084.9,
+   1.084,
+   3512.504
+  ],
+  [
+   "2020-02-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   356.19,
+   0.356,
+   3512.86
+  ],
+  [
+   "2020-02-24",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3462.907
+  ],
+  [
+   "2020-02-25",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   345.9,
+   0.346,
+   3463.253
+  ],
+  [
+   "2020-02-26",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   354.33,
+   0.354,
+   3463.607
+  ],
+  [
+   "2020-02-27",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   238.88,
+   0.239,
+   3463.846
+  ],
+  [
+   "2020-02-28",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   362.35,
+   0.362,
+   3464.208
+  ],
+  [
+   "2020-03-01",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   719.93,
+   0.719,
+   3464.927
+  ],
+  [
+   "2020-03-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   343.57,
+   0.343,
+   3465.27
+  ],
+  [
+   "2020-03-02",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3415.317
+  ],
+  [
+   "2020-03-03",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   399.43,
+   0.399,
+   3415.716
+  ],
+  [
+   "2020-03-04",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   567.26,
+   0.567,
+   3416.283
+  ],
+  [
+   "2020-03-05",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   467.14,
+   0.467,
+   3416.75
+  ],
+  [
+   "2020-03-06",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   440.53,
+   0.44,
+   3417.19
+  ],
+  [
+   "2020-03-08",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   807.18,
+   0.806,
+   3417.996
+  ],
+  [
+   "2020-03-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   436.62,
+   0.436,
+   3418.432
+  ],
+  [
+   "2020-03-09",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -50000,
+   -49.953,
+   3368.479
+  ],
+  [
+   "2020-03-10",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   397.24,
+   0.397,
+   3368.876
+  ],
+  [
+   "2020-03-11",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   401.92,
+   0.402,
+   3369.278
+  ],
+  [
+   "2020-03-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "other",
+   292.43,
+   0.292,
+   3369.57
+  ],
+  [
+   "2020-03-12",
+   "DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW",
+   "switch",
+   -3372713.39,
+   -3369.57,
+   0
+  ]
+ ]
+}

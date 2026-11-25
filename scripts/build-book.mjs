@@ -1968,6 +1968,17 @@ function shareMovementsFrom(docs, positions, accounts, notes, unvalued = []) {
   let exited = 0, heldNoHoldings = 0, notCarried = 0, bridgedHeld = 0;
   for (const d of docs) {
     if (d.reportType !== "demat-transactions") continue;
+    // THE NSDL STATEMENT OF ACCOUNT IS A PROVENANCE LEDGER, NOT A MOVEMENT-WINDOW
+    // TABLE (Stage 10ql). This table publishes the Motilal CDSL tape's FY
+    // opening→closing window, with the identity opening + in − out + CA = closing,
+    // one window per account·ISIN. The NSDL depository Statement of Account
+    // (`nsdlAccount.mjs`) is a different document: multi-year, non-FY periods, with
+    // transit/lock blocks that do not walk, depository copies of AIF units and
+    // review-superseded holdings — none of which fit this window model. Its value is
+    // its dated transactions, which reach the book through the ledger and
+    // dated-capital layers (`d.transactions`), not through this table, so it is read
+    // for those and kept out of the window table here. The Motilal CDSL tape stays.
+    if (/\(NSDL demat\)/.test(d.provider ?? "")) continue;
     // The SLUG a position carries, never `acctKey`'s grouping key — those are
     // two different strings for one account, and keying on the wrong one joins
     // nothing while looking exactly like a book that holds none of these.
@@ -2518,9 +2529,9 @@ function build(archived, archiveCount = archived.length, references = {}) {
   if (witnesses.length) {
     const byProvider = new Map();
     for (const w of witnesses) byProvider.set(w.provider, (byProvider.get(w.provider) ?? 0) + 1);
-    notes.push(`${witnesses.length} spreadsheet export(s) are witnesses of the PDF beside each (\`twinOf\`) and are not documents of this book — `
+    notes.push(`${witnesses.length} export(s) are witnesses of the document each names (\`twinOf\`) — a spreadsheet beside its PDF, or a trade book whose every trade is an order book's — and are not documents of this book — `
       + [...byProvider].map(([p, n]) => `${p} ${n}`).join(", ")
-      + `. Each carries no facts; every figure in it was checked against its PDF at extraction (docs/EXTRACTION-REPORT.md).`);
+      + `. Each carries no facts; every figure in it was checked against that document at extraction (docs/EXTRACTION-REPORT.md).`);
   }
   // Ajay's Motilal demat 1201090012539150: its 31 Oct holding statement is read
   // and archived for provenance, but it is NOT grouped into the account's own
@@ -2580,7 +2591,19 @@ function build(archived, archiveCount = archived.length, references = {}) {
   const isinByKey = new Map();
   const isinConflicts = new Map();
   for (const d of docs) {
-    for (const arr of [d.holdings, d.transactions, d.capitalGains, d.income]) {
+    // A DEPOSITORY MOVEMENT DOES NOT VOTE ON A SECURITY'S IDENTITY. A Statement
+    // of Account (`nsdlAccount.mjs`, Stage 10qi) records units crossing the
+    // account under whatever ISIN the depository uses at that moment — a lock-in
+    // or partly-paid variant (Insolation INE0LGX01024 beside the holding's
+    // INE0LGX01016, Electromech INE1B3701036 beside INE1B3701028) — and those
+    // variants are not the security's identity; the holding statement's ISIN is.
+    // Letting the movement vote put two ISINs on one key and STRIPPED the real
+    // holding's identity, nulling its established cost and value. Holdings and
+    // real trades decide identity; movement ledgers are provenance only.
+    const arrays = d.reportType === "demat-transactions"
+      ? [d.holdings, d.capitalGains, d.income]
+      : [d.holdings, d.transactions, d.capitalGains, d.income];
+    for (const arr of arrays) {
       for (const x of arr ?? []) {
         if (!x?.isin || !x.securityKey) continue;
         // A split's retired ISIN and its recorded successor are ONE security
@@ -2997,7 +3020,18 @@ function build(archived, archiveCount = archived.length, references = {}) {
       owner: ownerById(ownerId)?.displayName ?? null,
       strategy: group.map((d) => d.strategy).find(Boolean) ?? null,
       engagement: group.map((d) => d.engagement).find((e) => e && e !== "unknown") ?? "unknown",
-      providerEngagement: group.map((d) => d.providerEngagement).find(Boolean) ?? null,
+      /**
+       * The account's OWN statement describes it before a trade export that only
+       * settles into it (Stage 10qg). `group` is in docKey order, so Aarti's
+       * 2026-03-13 ICICI trade book sorted ahead of her 17 Nov holding statement
+       * and replaced "NSDL depository account at IN302679 …" with the export's
+       * caveat that it names no broker; Ajay's 49794950 was right only because his
+       * 31 Oct holding statement sorts before his 3 Nov order book. A stable sort
+       * moves transaction records last and leaves every other order as it was.
+       */
+      providerEngagement: [...group]
+        .sort((a, b) => (a.reportType === "transaction-statement") - (b.reportType === "transaction-statement"))
+        .map((d) => d.providerEngagement).find(Boolean) ?? null,
       members: sample.members ?? [],
       asOf,
       inceptionDate: inception,

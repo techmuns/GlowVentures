@@ -92,6 +92,19 @@ export const heldOutByDecision = d => d.status === 'failed' && !carriesFacts(d)
  */
 const isHeldDematShareRow = (d, r) => d.docKey === DEMAT_SHARES_DOCKEY && !!r?.isin && !HARVEST_ISINS.has(r.isin);
 
+// A depository MOVEMENT LEDGER (the NSDL Statement of Account, the Motilal CDSL
+// tape — reportType `demat-transactions`) is provenance, not a published holding:
+// `build-book` keeps it out of the canonical securityKey→ISIN map (Stage 10qi) and
+// the account's value stays its holding statement's. So, like a held-demat-share
+// row, its rows take no part in the security-key consistency map — the depository
+// files a locked-in or pre-IPO lot under its OWN ISIN (Insolation INE0LGX01016
+// beside the beneficiary INE0LGX01024 — a `SECURITY_CONFLICT` that is the
+// depository's own record, not a double-count), and its printed names carry
+// furniture the holding statement's key does not. An empty period block (a dormant
+// window) carries no movements and is not an empty extraction. Every other contract
+// (read gap, dates, cross-account source, …) still applies (Stage 10ql).
+const isMovementLedger = d => d.reportType === 'demat-transactions';
+
 /**
  * WHAT A RE-READ MAY CHANGE WITHOUT THE STATEMENT CHANGING: `pdf-encrypted` names
  * the position of the password that opened the file in the saved list, which
@@ -160,7 +173,7 @@ export function assessPublication({ baseline, documents, baselineReport = {}, re
     remember(ownerByAccount, accountKey(d), d.ownerId);
     for (const section of RECORD_SECTIONS) for (const r of d[section] ?? []) {
       if (!r.isin || !r.securityKey) continue;
-      if (isHeldDematShareRow(d, r)) continue;
+      if (isHeldDematShareRow(d, r) || isMovementLedger(d)) continue;
       const isin = currentIsin(r.isin);
       // The key a reviewed KEY_ALIASES entry now files an archived key under is
       // the verified pairing too (`securityKeyOf` is idempotent on a key and
@@ -204,7 +217,7 @@ export function assessPublication({ baseline, documents, baselineReport = {}, re
       if (d.holdings?.length && !sourceFor(d.provider, 'holdings')) add('NO_SOURCE_POLICY', d, 'This provider needs an explicit holdings precedence rule.');
       if (!d.asOf) add('MISSING_DATE', d, 'Financial records require a verified statement date.');
     }
-    if (!hasFacts && !d.twinOf && !d.excludedFromBook && d.totals?.marketValue !== 0) add('EMPTY_EXTRACTION', d, 'No financial records or measured empty portfolio were read.');
+    if (!hasFacts && !d.twinOf && !d.excludedFromBook && !isMovementLedger(d) && d.totals?.marketValue !== 0) add('EMPTY_EXTRACTION', d, 'No financial records or measured empty portfolio were read.');
     const other = seenContent.get(contentOf(d));
     if (other && other !== d.docKey) duplicates.push({ document: d.docKey, sameAs: other });
     else seenContent.set(contentOf(d), d.docKey);
@@ -232,7 +245,7 @@ export function assessPublication({ baseline, documents, baselineReport = {}, re
           if (v != null && numericFields.has(field) && (typeof v !== 'number' || !Number.isFinite(v))) add('INVALID_NUMBER', d, 'A numeric field is not a finite number or null.', ptr + p);
           if (nonempty(v) && /^(date|purchaseDate|saleDate|settlementDate|priceAsOn)$/.test(field) && !validDate(v)) add('INVALID_DATE', d, 'A dated record contains an invalid or ambiguous date.', ptr + p);
         });
-        if (r.isin && r.securityKey && !isHeldDematShareRow(d, r)) {
+        if (r.isin && r.securityKey && !isHeldDematShareRow(d, r) && !isMovementLedger(d)) {
           // A delivery may not ADD a pairing the verified book does not carry. One
           // it already carries — an AIF's units under the depository's name and
           // under the fund's own (`sanshi-trust-fd-i-cl-e-…` and

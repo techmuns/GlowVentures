@@ -36,6 +36,7 @@ import * as transitionVenture from "./providers/transitionVenture.mjs";
 import * as lkp from "./providers/lkpSecurities.mjs";
 import * as motilalDemat from "./providers/motilalDemat.mjs";
 import * as nsdlDemat from "./providers/nsdlDemat.mjs";
+import * as nsdlAccount from "./providers/nsdlAccount.mjs";
 import * as hdfcNsdl from "./providers/hdfcNsdl.mjs";
 import * as bankAdvice from "./providers/bankAdvice.mjs";
 import * as bankStatement from "./providers/bankStatement.mjs";
@@ -43,6 +44,7 @@ import * as aifDistribution from "./providers/aifDistribution.mjs";
 import * as altFunds from "./providers/altFundStatements.mjs";
 import * as mutualFundFolio from "./providers/mutualFundFolio.mjs";
 import * as folioLedger from "./providers/folioLedger.mjs";
+import * as dspFolio from "./providers/dspFolio.mjs";
 import * as bandhanFolio from "./providers/bandhanFolio.mjs";
 import * as franklinAif from "./providers/franklinAif.mjs";
 import * as schemePortfolio from "./providers/schemePortfolio.mjs";
@@ -86,6 +88,7 @@ function loadSymbolMap() {
  */
 const EXTRACTORS = Object.fromEntries([
   [bandhanFolio.PROVIDER, bandhanFolio],
+  [dspFolio.PROVIDER, dspFolio],
   ...folioLedger.PROVIDERS.map(name => [name, folioLedger]),
   ...Object.values(pms.PROVIDERS).map((p) => [p.name, pms]),
   [threeSixtyOne.PROVIDER, threeSixtyOne],
@@ -117,7 +120,15 @@ const EXTRACTORS = Object.fromEntries([
   // depository, a different layout and NO RATE COLUMN — quantity and value are
   // its primitives where the CDSL statement's are quantity and rate. It is the
   // only source anywhere in `source/` for their unlisted and pre-IPO holdings.
-  [nsdlDemat.PROVIDER, nsdlDemat],
+  // The same account sends two shapes under one letterhead: the Statement of
+  // HOLDING (`nsdlDemat`, quantity + value) and the Statement of ACCOUNT
+  // (`nsdlAccount`, the dated unit-movement ledger, Stage 10qi). The holding
+  // reader returns null on an Account and the account reader null on a Holding,
+  // so the order is safe either way.
+  [nsdlDemat.PROVIDER, {
+    PROVIDER: "nsdlDemat / nsdlAccount",
+    extract: (args) => nsdlDemat.extract(args) ?? nsdlAccount.extract(args),
+  }],
   // Ajay's HDFC Securities trading account, from the broker's InvestRight app:
   // a dated equity portfolio by symbol and an undated depository view by name,
   // read as ONE snapshot (`pairDematPortfolio`).
@@ -219,10 +230,17 @@ const BY_PROVIDER_REPORT_TYPE = {
   // The 31 Oct 2026 Statement of Holding's own footer ("…holdings and
   // transaction statements of your account") types it a transaction statement
   // too, so a file that is not an order book goes on to the holdings reader.
+  // The 31 Oct 2026 Statement of Holding's own footer ("…holdings and
+  // transaction statements of your account") types it a transaction statement
+  // too, so a file that is not an order book goes on to the holdings reader, and
+  // then to the Statement of ACCOUNT reader (`nsdlAccount`, Stage 10qi) — the
+  // classifier's generic keywords type the Statement of Account as
+  // `transaction-statement` (Aarti's) or `corporate-action` (Ajay's), so both
+  // routes end at `nsdlAccount`.
   "ICICI Bank (NSDL demat)": {
     [equityOrderBook.REPORT_TYPE]: {
-      PROVIDER: "equityOrderBook / nsdlDemat",
-      extract: (args) => equityOrderBook.extract(args) ?? nsdlDemat.extract(args),
+      PROVIDER: "equityOrderBook / nsdlDemat / nsdlAccount",
+      extract: (args) => equityOrderBook.extract(args) ?? nsdlDemat.extract(args) ?? nsdlAccount.extract(args),
     },
   },
 };
@@ -1510,6 +1528,8 @@ export function backfillStatementDocuments(docs, grids = new Map()) {
   backfillAccountNumbers(docs);
   backfillSoleAccount(docs);
   backfillOwners(docs);
+  // Before the naming, so a witness keeps the symbols it prints in its rows.
+  equityOrderBook.pairTradeBooks(docs);
   equityOrderBook.nameTradesByIsin(docs);
   const scanNamed = nameScannedHoldings(docs);
   const renamed = backfillSecurityNames(docs);

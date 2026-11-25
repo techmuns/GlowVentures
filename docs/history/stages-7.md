@@ -481,3 +481,227 @@ Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged.
 
 `test:family` (every suite), the publication/rapid-processor contracts (70) and `build:views`
 pass; `consolidated/book.json` is 8.8 MiB.
+
+### Stage 10qg — ICICI Direct's trade book joins the order-book reader (Aarti's 36773776 trades)
+
+`source/november-2026-n/icici-aarti/` adds Aarti's ICICI NSDL demat **36773776** trade books —
+FY2011-12 (2 trades) and FY2025-26 (29) — `TradeBook_<n>` `.xls` exports: the same executed-trade
+data the order book carries, in a different layout (`Trade Date Stock Product Buy/Sell Qty. Trade
+Price LTP Trade Value Brokerage Taxes Ordref … DP-ID`, charges split Brokerage + Taxes with no
+all-in). `equityOrderBook.mjs` now reads BOTH: every column lists both spellings, `extract` branches
+on whether an all-in column was found, `classify.mjs`'s `TRADE_BOOK_HEADER` routes it, and Aarti's
+DP `IN302679` joins `DEPOSITORY_PARTICIPANTS`.
+
+- Read in full: **KRBL 1,13,000 bought and sold** (INE001B01026, from the exchange master), **BLS
+  International 30,000 bought and sold** (INE153T01027), **7,000 Polycab sold** (`POLI` → INE455K01017
+  — keys to Polycab, caught by the promoter-block ring-fence, 0 leak into any total). The 2011 book's
+  20 ICICI Bank shares carry the symbol `ICIBAN`: the master keys it `ICICIBANK` and no statement in
+  the book names it — an honest gap.
+- KRBL and BLS are fully sold and Aarti's only holding statement is 17 Nov (post-sale), so these are
+  recorded trade history — `check:reads` reads them in full; the realised FIFO gain follows once her
+  Statement of Account dates the holdings they were sold from.
+- **An account is described by its own statement, not by a trade export that settles into it.**
+  `build-book.mjs` took `providerEngagement` from the first document in docKey order, so the
+  2026-03-13 trade book replaced 36773776's "NSDL depository account at IN302679 …" with the
+  export's "the broker is not named" caveat; Ajay's 49794950 was right only because his 31 Oct
+  holding statement sorts before his 3 Nov order book. A stable sort now puts transaction records
+  last; `glowData.ts` is byte-identical to before the trade books.
+- `brokerExports.test.mjs` reads a synthetic trade book (Brokerage + Taxes summed, STT `null`,
+  BLSINT pinned) and the archived one (KRBL and BLS bought = sold, 7,000 Polycab sold); dropping
+  the Taxes term fails it.
+
+Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged. `check:reads` and
+`test:ingest` pass; the order book and HDFC tapes read unchanged.
+
+### Stage 10qh — Ajay's ICICI trade books are witnesses of his order books, never a second set of trades
+
+`source/november-2026-n/icici-ajay/` adds Ajay's two ICICI trade books for 49794950 (FY2025-26, 31
+trades; till 17 Nov 2026, 75). Every trade is one the order books of `november-2026-i` already carry —
+the same order number, date, side, quantity, consideration to the paisa and total charges — with less
+(no STT apart) and under ICICI Direct's own symbols (`YASHIG` for `YASHHV`, `SMACOW`, `EMAPAR`). The
+dated-row dedupe keys on the security, so read as documents they would have counted every trade twice.
+
+- `equityOrderBook.pairTradeBooks` (run in `backfillStatementDocuments`, so the rapid upload pairs too)
+  makes a trade book the witness of ONE order book of the same account carrying an agreeing trade for
+  every one of its trades: rows kept in its `trade-book` section, no facts, `twinOf` naming the order
+  book, keyed `<order book>-trade-book`. The account's own order books overlap (the 27 Oct export and
+  the "Apr 26 to date" report share 73 trades), which a first "exactly one match" rule refused — the
+  rule is one order book carrying them ALL.
+- A trade book sharing some trades with an order book and not others, or disagreeing on any figure,
+  is emptied and named `trade-book-overlaps-order-book` (a read gap — check:reads fails) rather than
+  unioned. Aarti's trade books, with no order book on 36773776, stay her account's record.
+- `brokerExports.test.mjs` covers the pair, overlapping order books, a split that no one order book
+  carries, an extra trade, a rupee off, and no order book at all.
+
+`glowData.ts` is byte-identical; `check:reads`, `coverage:source` and `test:ingest` pass.
+
+### Stage 10qi — the ICICI NSDL Statement of Account: a depository movement ledger, read as provenance
+
+`source/november-2026-n/` adds the ICICI Bank NSDL Statement of ACCOUNT for Aarti's 36773776 (four
+periods, 2011→17 Nov 2026) and Ajay's 49794950 (1 Jan 2025→17 Nov 2026) — the depository's own record
+of every unit that entered or left, one block per ISIN per sub-account, opening → dated Credit/Debit
+rows → closing. `providers/nsdlAccount.mjs` reads it the way `motilalDemat.mjs` reads the CDSL tape: a
+demat movement carries no price and no consideration, so it is `receipt`/`delivery`/`encumbrance`, never
+a trade, and nothing here carries a cost or a realised gain. The account's VALUE stays its holding
+statement's; this dates how the units got there and left.
+
+- Coordinate-aware (the flat text wraps): direction and magnitude from the running BALANCE's change, the
+  printed Credit/Debit amount a cross-check. Each block walks its own printed opening to its printed
+  closing or its split is withheld and named.
+- REAL CUSTODY vs TRANSIT/LOCK: units IN and OUT come only from the `Beneficiary`/`Pre IPO`/`Preferential
+  Quota` sub-accounts; `Blocked`, `Freeze`, `Pending Demat` and `Lock-in` are the same units staged or
+  frozen — recorded as encumbrance, in no total, and not delta-walked (a promoter freeze re-states the
+  frozen total, it does not move units). A sub-account name the reader does not know is read as real
+  custody AND named.
+- Combined entry: the classifier types the Statement of Account as `transaction-statement` (Aarti) or
+  `corporate-action` (Ajay), so `nsdlAccount` joins both the `BY_PROVIDER_REPORT_TYPE` order-book chain
+  and the `EXTRACTORS` provider chain, after `nsdlDemat` (which reads the Statement of Holding).
+
+Verified: KRBL 1,13,000 and BLS 30,000 bought and sold in full → 0; Polycab 62,500 → 55,500 (7,000 sold,
+the trade book's POLI); Ajay's Smartworks → 0 and EMA 44,643 → 643 match his order books; the full
+Polycab provenance (1,24,800 dematerialised 2011, transferred to Ajay, back to 62,500, down to 55,500);
+Borosil's 2,83,018 warrants converted to equity.
+
+**Two established-figure protections, because a movement ledger must not revalue anything:**
+- A DEPOSITORY MOVEMENT DOES NOT VOTE ON A SECURITY'S IDENTITY. The Statement of Account records units
+  under the depository's lock-in/partly-paid ISIN variants (Insolation INE0LGX01024 beside the holding's
+  INE0LGX01016, Electromech INE1B3701036 beside INE1B3701028); letting them into the securityKey→ISIN map
+  put two ISINs on one key and STRIPPED the real holding's identity, nulling its cost and value.
+  `build-book.mjs` now builds that map from holdings and real trades only, never a demat-transactions
+  ledger.
+- A LOCK-IN / FREEZE / BLOCK ROW IS `side: encumbrance`, not the receipt/delivery its balance change would
+  suggest, so the cost recovery's "later custodian movements need priced evidence" filter does not read a
+  within-account lock transition as a transfer — Parth, Fractal and Clean Max keep the review's exact cost.
+
+Total **₹1,092.52 Cr**, 507 positions, 96 accounts — all unchanged; cost recovery back to 55 exact; no
+securityKey carries two ISINs. `check:reads`, `test:ingest` (new `nsdlAccount` suite; dropping the
+encumbrance side fails it) and `coverage:source` pass.
+
+### Stage 10qj — DSP Mutual Fund: two since-inception folios, read to a redeemed-to-nil measured zero
+
+`source/november-2026-n/dsp/` adds DSP's account statements for Ajay's folio 5799104 (3 Jun 2019 →
+19 Nov 2026) and Ankita's 5827311 — three schemes each (Mid Cap Direct Growth, the Liquidity/Overnight
+parking funds, a daily-IDCW liquid fund), every one redeemed to nil by 2024. `providers/dspFolio.mjs`
+reads the per-scheme transaction ledger (Opening Balance → dated Purchase/Switch/Redemption/IDCW rows →
+closing), walking each scheme's unit balance to its printed closing or refusing the block.
+
+- The statement names MOTILAL OSWAL WEALTH as its DISTRIBUTOR (ARN INP000004409), which the generic
+  classifier read as the issuer; `classify.mjs` now routes DSP on its own letterhead (dspim.com / DSP
+  MUTUAL FUND), above the bare `Motilal Oswal` rule.
+- The UNIT-BALANCE WALK is the integrity gate; units × NAV is a soft cross-check, because a switch or a
+  redemption prints the REQUESTED round-rupee amount, not units × NAV (a ₹14,00,000 switch executes as
+  19,482.522 × 71.86 = ₹14,00,013). A build-tag stamp (`EISC-…`) bled onto some rows is stripped so the
+  row still ends on its own Unit Balance.
+- A SWITCH IS INTERNAL — money moving between two schemes of one folio, not external capital; only the
+  opening Purchase and the closing Redemption are external flows. Both folios redeem to nil, so each is a
+  MEASURED zero (₹0, every scheme redeemed to nil), added to the shared MF precedence block; its
+  transaction ledger stays archival (Data Audit / Statement Library) and is not reopened as capital
+  against the live book.
+
+Total **₹1,092.52 Cr** unchanged (a redeemed folio adds no value); no established cost, value or return
+changed. `check:reads`, `test:ingest` (new `dspFolio` suite; dropping the stamp strip fails it),
+`coverage:source` and `tsc` pass. `accounts-table` ties and lists both folios.
+
+### Stage 10qk — Ajay's 17 Nov 2026 ICICI holding statement: the account's latest snapshot, review values kept
+
+`source/november-2026-n/icici-ajay/` adds Ajay's DEMAT Holding Statement as on 17 Nov 2026 for 49794950
+— the last of the 11-file ICICI set and a newer snapshot than the 31 Oct one the book carried. It
+supersedes 31 Oct for the account's SNAPSHOT: the 24 marked listed equities refresh to the 17 Nov marks
+(+₹3.14 Cr, **all on the listed side; private unchanged to the rupee**), the 22 face-value private rows
+stay unvalued exactly as before, and the Polycab promoter block stays ring-fenced.
+
+Two holdings the 31 Oct statement left unvalued are MARKED on 17 Nov, and the family's decision keeps the
+REVIEW's value on both (as for National Stock Exchange):
+- **Sky Capital Oncare A3** (₹1.46 Cr on the statement): its `SUPERSEDED` entry flips `unvalued → position`
+  so the now-marked row is removed, the units counted on the Sky Capital fund's own account.
+- **Borosil Renewables** (₹11.34 Cr on the statement): it listed between the two statements — the row's
+  key dropped `listing-trdg-aprvl-awaited` and became `borosil-renewables`, which is the SVAN mandates'
+  Borosil equity (the merge Stage 10ak forbids). The marked row is superseded out under the new key, and
+  the review's at-cost line (₹3.75 Cr) stands under its own disambiguated name key, joining neither.
+
+`build-book`, `check:reads`, `test:ingest` (golden, reviewPurchaseDates), `reconcile:review` and `tsc`
+pass; `accounts-table` ties and carries 49794950 at ₹109.30 Cr as on 2026-11-17. Total **₹1,095.66 Cr**.
+NOTE: Borosil is now a listed holding the depository marks at ₹11.34 Cr; it is carried at the review's
+₹3.75 Cr cost per the family's "keep the review value" decision, pending their call to value it as listed.
+
+### Stage 10ql — Borosil is valued at its listed mark: the family's "value both at listed marks" call
+
+*"value both at listed marks and reship"* — the family, 25 Nov 2026, after confirming National Stock
+Exchange and Borosil Renewables have both listed. NSE was already carried listed at the review's
+₹2,075 a share (₹41.5 Cr for the 2,00,000 — Ajay's 1,25,000 and Ankita's 75,000; the live basis shows
+the real BSE quote), within ₹6 L of the 17 Nov statement's ₹2,070.05, and its member-by-member
+Investorwise tie locks the line's total, so it is left as the established listed mark. Only Borosil moved.
+
+Borosil's 2,83,018 shares (the review's warrants, converted to equity, `borosil-renewables`, ISIN
+INE666D01022) are MARKED by the depository on Ajay's 17 Nov 2026 ICICI Bank NSDL statement at
+₹11,33,91,161.70. Stage 10qk kept the review's ₹3.75 Cr cost and superseded the marked row out; this
+stage reverses that on the family's instruction:
+- the `SUPERSEDED` entry for `borosil-renewables` on 49794950 is removed, so the statement's listed
+  position (₹11.34 Cr) stands;
+- the review's Private-Investments line moves from `PRIVATE_INVESTMENT_HOLDERS` to
+  `PRIVATE_INVESTMENT_ELSEWHERE` ("listed since; the statement holds the shares"), so the review counts
+  the line ON that statement row rather than as a second at-cost position — exactly the ESDS and Sotefin
+  pattern. The Investorwise Private-Equity tie rebalances through `elsewhereCost`.
+
+The at-cost `borosil-renewables-preferential-equity-listing-awaited` row is gone, so the disambiguated
+name key and its Stage 10ak collision concern fall away: the only `borosil-renewables` rows are the ICICI
+statement's and the SVAN mandates' own, on distinct accounts, counted once each. Position count unchanged
+at 513 (one review row swapped for one statement row).
+
+`build-book`, `check:reads`, `test:ingest` (golden), `reconcile:review`, `test:family` and `tsc`+`vite`
+pass; `accounts-table` ties and carries 49794950 at **₹120.64 Cr** as on 2026-11-17 (+₹11.34 Cr). Total
+**₹1,103.25 Cr** (listed ₹827.07 Cr, private ₹276.18 Cr) — **+₹7.59 Cr**, exactly Borosil's ₹11.34 Cr
+listed mark less its ₹3.75 Cr cost, with no double-count.
+
+The batch's first CI run (the Stage 10qg/10qi ICICI NSDL Statement-of-Account documents had never
+been through `statements:verify`) failed the publication contract on those movement ledgers:
+`SECURITY_CONFLICT`/`SECURITY_SPLIT` on a locked-in lot's own depository ISIN (Insolation
+INE0LGX01016 beside the beneficiary INE0LGX01024) and the depository's furniture-named keys, and
+`EMPTY_EXTRACTION` on a dormant period block. A depository MOVEMENT LEDGER (`reportType:
+demat-transactions` — the NSDL SoA and the Motilal CDSL tape) is provenance, kept out of the book's
+canonical securityKey→ISIN map (Stage 10qi); `scripts/ingest/lib/publication.mjs` now treats it like
+a held-demat-share row — `isMovementLedger` takes its rows out of the identity map and off the
+split/conflict and empty-extraction checks, while every other contract (read gap, dates, cross-account)
+still applies. `publication.test.mjs` gains two cases proving the exemption is scoped to the ledger
+(a holdings report with the same conflict or emptiness still fails). `test:statements` (58) and
+`statements:verify` (verified, 0 issues) pass.
+
+`test:family` had not been run through Stages 10qg–10qk, so the batch's first CI run surfaced its
+accumulated debt — fixed here so the whole batch is green:
+- **share movements** — `BOOK_SHARE_MOVEMENTS` is the Motilal CDSL tape's FY opening→closing window
+  table; `build-book`'s `shareMovementsFrom` now skips the NSDL depository Statement of Account
+  (`\(NSDL demat\)` providers), whose multi-year non-FY periods, transit/lock blocks and depository
+  copies of AIF units and review-superseded holdings do not fit it. The SoA's value is its dated
+  transactions (ledger/dated-capital), not this table. 1,044 SoA window lines leave `glowData.ts`;
+  total, positions and every other figure are unchanged, and the suite's FY/walk/join invariants hold
+  on the Motilal set again.
+- **family taxonomy** — the stale `borosil-renewables-…-listing-trdg-aprvl-awaited` map entry is gone
+  (listed Borosil is classified by the default listed path, like the SVAN mandates'), and DSP's
+  redeemed-to-nil Liquid and Overnight funds (Stage 10qj) join `CASH_EQUIVALENT_KEYS` with a citation.
+- **private market** — the private-book counts drop Borosil's at-cost line (93 rows, ₹2,761,776,873.81;
+  one fewer fund and at-cost line; cost less ₹3.75 Cr).
+- **review as private-market source** — the review's own golden counts move Borosil from carried to
+  held-elsewhere: 57 Private-Investments lines carried (was 58), 70 holder rows (was 71), 4 held
+  elsewhere (ESDS, Borosil Renewables, SOTEFIN, Credit Fair), 88 review rows (70 PI + 18). The 87-line
+  total is unchanged (the line only moved category).
+- **holding flows** and **assumed book NAV** — both derived their 49794950 fixture from a fixed date;
+  rederived from the line's own as-of (now 17 Nov), and the NAV split example follows whichever demat
+  still carries a priced remainder (LKP Securities 98245) now that 49794950's whole listed sleeve
+  prices at closes.
+`test:family` (every suite), `build` (tsc + vite), `check:reads` and `reconcile:review` pass.
+
+Run end to end, four more suites still carried the old 49794950 snapshot — the local detector had
+missed indented and node:test-aborting failures, so these surfaced only on a full real-exit-code run;
+fixed so the batch is truly green:
+- **recovered purchase costs** — Yash Highvoltage's exact-match ICICI quantity 104,462 → 90,212 (the
+  17 Nov statement's own count); still no recovered cost, as the purchase records bought more.
+- **corporate-action live gate** — the constructed BSE quote is dated past the 17 Nov statement
+  (18 Nov) so it is no longer held back as predating the holding.
+- **sector return coverage** — the ICICI Polycab source row's statement date 31 Oct → 17 Nov.
+- **consolidated sheet** — the ring-fence now holds on the dated records too: the ICICI NSDL Statement
+  of Account and the demat transaction statements carry the family's Polycab promoter trades, keyed
+  `polycab-india` like the holding. `consolidatedSheet` strikes them from the Transactions tab (they
+  were already out of the holdings view via `excludedSecurities`), so Polycab is named on `/polycab`
+  and nowhere in the consolidated projection; the suite's trade/lot cross-check excludes the
+  ring-fenced block on the expected side to match.
+`test:family` (every suite, run end to end, 0 failures across 8,182 lines) and `build` (tsc + vite) pass.

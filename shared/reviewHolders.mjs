@@ -80,8 +80,13 @@ export const PRIVATE_INVESTMENT_HOLDERS = [
   { line: /^Innoviti Payment Solutions/, assetClass: "Unlisted",
     split: [{ owner: AJ, cost: 14999980.38 }, { owner: BH, cost: 4999993.46 }], why: `two holders; ${REG} records each one's payment` },
   { line: /^Oil Max$/, key: "oilmax-energy", assetClass: "Unlisted", ...one(AJ, "the ICICI Bank NSDL statement holds the 17,000 shares in Ajay's account") },
-  { line: /^Borosil Renewables$/, key: "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited", assetClass: "Unlisted",
-    name: "Borosil Renewables - Preferential Equity (listing awaited)", ...one(AJ) },
+  // Ajay's Borosil listed between the 31 Oct and 17 Nov 2026 statements, so it is no
+  // longer a review position: the 17 Nov ICICI Bank NSDL statement marks the 2,83,018
+  // shares at their depository close (₹11.34 Cr, `borosil-renewables`, listed), and
+  // that statement row carries them — the review's own line is counted on it
+  // (PRIVATE_INVESTMENT_ELSEWHERE, below), not duplicated here. Valuing a now-listed
+  // share at its market mark rather than the review's ₹3.75 Cr cost is the family's
+  // decision of 25 Nov 2026 ("value both at listed marks"; Stage 10ql).
   { line: /^BIG BANG BOOM$/, key: "big-bang-boom-solutions-private-limited-0-001-pref-12sp44", assetClass: "Unlisted",
     split: [{ owner: AJ, cost: 30240000 }, { owner: BH, cost: 10080000 }], why: `two holders; ${REG} records each one's payment` },
   { line: /^RAY's$/, key: "rays-power-experts", assetClass: "Unlisted", ...one(AJ) },
@@ -155,6 +160,7 @@ export const PRIVATE_INVESTMENT_ELSEWHERE = [
   { line: /^Fractual Analytics$/, why: "now listed — a statement holds the shares" },
   { line: /^Clean Max Solar$/, why: "now listed — a statement holds the shares" },
   { line: /^SOTEFIN$/, why: "listed since; the ICICI Bank NSDL statement of 31 Oct 2026 marks Ajay's 1,71,879 shares (pre-IPO shares, locked in to 24 Jul 2027) at ₹4,26,25,992, and they stay on the statement" },
+  { line: /^Borosil Renewables$/, why: "listed since; Ajay's 2,83,018 shares (the review's warrants, converted to equity — `borosil-renewables`, ISIN INE666D01022) are marked by the depository on the ICICI Bank NSDL statement of 17 Nov 2026 at ₹11,33,91,161.70, and they stay on the statement. The family's 25 Nov 2026 decision values the listed share at its market mark, not the review's ₹3.75 Cr cost" },
 ];
 
 /**
@@ -249,7 +255,6 @@ export const SUPERSEDED = [
     "india-sme-investments-fund-ii-class-a2", "tocf-i-class-a2", "cheelizza-ind",
   ].map((securityKey) => ({ accountId: "motilal-oswal-financial-services-demat-1201090012838316", securityKey, kind: "unvalued" })),
   ...[
-    "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability",
     "india-sme-investments-aif-trust-ii-cl-a2-restricted-transferability",
     "everest-fleet", "everest-fleet-private-limited-0-001-series-b-new-pref-18ap43",
     "urb-ventures", "urb-ventures-private-limited-0-001-pref-07jl42", "integris-medtech", "sks-fasteners",
@@ -261,9 +266,18 @@ export const SUPERSEDED = [
   // Marked by the depository since it listed; the family's decision keeps the
   // review's value on the statement basis (see its line above).
   { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "national-stock-exchange-of-india", kind: "position" },
-  // The 2,83,018 warrants of 31 Mar are 2,83,018 equity shares on 31 Oct 2026 —
-  // a preferential allotment awaiting listing, carried at its ₹1 face value.
-  { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "borosil-renewables-limited-eq-new-fv-re-1-listing-trdg-aprvl-awaited", kind: "unvalued" },
+  // SKY CAPITAL ONCARE A3 was unvalued on the 31 Jul/31 Oct statements and the
+  // depository marks it on the 17 Nov 2026 statement (₹1.46 Cr). It is the same
+  // units the Sky Capital fund's own account (SKY022) already carries, so the
+  // demat copy is taken out either way; `kind: "position"` removes the now-valued
+  // row rather than the unvalued one, the family's decision keeping the review's
+  // basis (Stage 10qk).
+  { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "sky-capital-rising-titans-fund-i-skycrtf-oncarea3-restricted-transferability", kind: "position" },
+  // BOROSIL's 2,83,018 warrants of 31 Mar are 2,83,018 equity shares from 31 Oct, and
+  // the depository MARKS them on the 17 Nov 2026 statement (₹11.34 Cr, `borosil-renewables`).
+  // The share has listed, so the family's 25 Nov 2026 decision values it at that market
+  // mark: the statement row stands (NOT superseded) and the review's own line is counted
+  // on it via PRIVATE_INVESTMENT_ELSEWHERE, so nothing is double-counted (Stage 10ql).
   { accountId: "icici-bank-nsdl-demat-49794950", securityKey: "blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability", kind: "position" },
   ...["india-sme-investments-175962", "india-sme-investments-175964", "india-sme-investments-177302"]
     .map((accountId) => ({ accountId, securityKey: "india-sme-investments-fund-ii-class-a2", kind: "unvalued" })),

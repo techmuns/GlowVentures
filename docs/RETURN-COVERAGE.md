@@ -1,6 +1,6 @@
 # Return source coverage
 
-20 of 96 accounts have verified opening values, dated external capital and a closing valuation.
+20 of 98 accounts have verified opening values, dated external capital and a closing valuation.
 
 Each account ends at its own verified valuation date. The consolidated return must not include an uncovered account’s closing value without its opening stake and cash history.
 
@@ -30,6 +30,8 @@ Historical opening NAVs come from AMFI’s [31 March 2026 published file](https:
 | Buoyant Capital | 103473 | Ajay Jaisinghani | 2026-09-30 | — | Opening valuation and complete dated cash flows are missing |
 | Carnelian Asset Management and Advisors Pvt Ltd | 3517383 | Ajay Jaisinghani | 2026-10-07 | 2026-10-07 | Complete through the selected date |
 | Carnelian Bharat Amritkaal Fund | 4551 | Ankita Jaisinghani | 2026-10-31 | — | Opening valuation and complete dated cash flows are missing |
+| DSP Mutual Fund | 5799104 | Ajay Jaisinghani | 2026-11-19 | — | Opening valuation and complete dated cash flows are missing |
+| DSP Mutual Fund | 5827311 | Ankita Jaisinghani | 2026-11-19 | — | Opening valuation and complete dated cash flows are missing |
 | Franklin India Credit AIF | 10387 | Ajay Jaisinghani | 2026-10-22 | — | Its capital arrived on 2026-10-22, after its only valuation (the NAV as on 2026-10-21); a later valuation measures it |
 | Goldstandard Wealth Private Limited | 100022 | Ankita Jaisinghani | 2026-10-06 | 2026-10-06 | Complete through the selected date |
 | Goldstandard Wealth Private Limited | 100023 | Ajay Jaisinghani | 2026-10-06 | 2026-10-06 | Complete through the selected date |
@@ -50,7 +52,7 @@ Historical opening NAVs come from AMFI’s [31 March 2026 published file](https:
 | Helios Mutual Fund | 10063876 | Bharat Jaisinghani | 2026-11-03 | 2026-11-02 | Complete through the selected date |
 | Helios Mutual Fund | 10355977 | Ajay Jaisinghani | 2026-11-03 | 2026-11-02 | Complete through the selected date |
 | ICICI Bank (NSDL demat) | 36773776 | Aarti Jaisinghani | 2026-11-17 | — | this account's holdings are the family's ring-fenced promoter block — carried apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here |
-| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-11-03 | — | Opening valuation and complete dated cash flows are missing |
+| ICICI Bank (NSDL demat) | 49794950 | Ajay Jaisinghani | 2026-11-17 | — | Opening valuation and complete dated cash flows are missing |
 | ICICI Prudential Mutual Fund | 14320536 | Ankita Jaisinghani | 2026-10-01 | — | Opening valuation and complete dated cash flows are missing |
 | ICICI Prudential Mutual Fund | 36378950 | Ajay Jaisinghani | 2026-10-05 | 2026-10-01 | Complete through the selected date |
 | ICICI Prudential Mutual Fund | 36379637 | Bharat Jaisinghani | 2026-10-05 | 2026-10-01 | Complete through the selected date |

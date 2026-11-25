@@ -161,6 +161,96 @@ assert.equal(book.extract({ grid: sheetOf("a,b,c\n1,2,3\n"), meta: {} }), null);
   assert.match(fed.description, /^FEDERALBNK: /);
 }
 
+// ── ICICI Direct's trade book (Stage 10qg): the order book's trades in another layout ──
+// Charges print as Brokerage + Taxes ("inclusive all charges") with no all-in column to
+// check them against, and STT is not printed apart — so it stays unknown, never zero.
+const TB_HEAD = "Trade Date\tStock\tProduct\tBuy/Sell\tQty.\tTrade Price\tLTP\tTrade Value\tBrokerage\tTaxes\tOrdref\tSettlement\tExchange\tSegment\tDP-ID\tMatch";
+const TB = [TB_HEAD,
+  row("", "", "", "", "", "", "", "", "", "(inclusive"),
+  row("", "", "", "", "", "", "", "", "", "all charges)"),
+  row("13-Mar-2026", "KRBL", "DELIVERY", "Sell", "13000", "314.52", "412.95", "4,088,783.65", "2,862.14", "4,687.64", "T1", "2026050", "NSE", "Rolling T1", "IN302679-36773776", "M1"),
+  row("02-Sep-2025", "BLSINT", "DELIVERY", "Buy", "100", "300.00", "227.89", "30,000.00", "21.00", "34.50", "T2", "2025170", "NSE", "Rolling T1", "IN302679-36773776", "M2"),
+].join("\n");
+const tbc = classify({ fileName: "TradeBook_1.xls", text: flat(TB) });
+assert.deepEqual([tbc.provider, tbc.accountNo, tbc.reportType], ["ICICI Bank (NSDL demat)", "36773776", "transaction-statement"]);
+{
+  const tb = book.extract({ grid: sheetOf(TB), meta: { docKey: "tb" } });
+  assert.deepEqual([tb.accountNo, tb.asOf, tb.transactions.length], ["36773776", "2026-03-13", 2]);
+  const [krbl, bls] = tb.transactions;
+  assert.deepEqual([krbl.date, krbl.side, krbl.quantity, krbl.isin, krbl.stt, krbl.otherCharges],
+    ["2026-03-13", "sell", 13000, "INE001B01026", null, 7549.78]);
+  assert.ok(Math.abs(krbl.unitPrice * krbl.quantity - 4088783.65) < 1e-6, "the trade value is the consideration");
+  // BLSINT is no symbol the exchange master keys; the account's own statements pin it.
+  assert.deepEqual([bls.side, bls.isin, bls.stt, bls.otherCharges], ["buy", "INE153T01027", null, 55.5]);
+  // The order book's own all-in check is untouched by the second layout.
+  assert.equal(book.extract({ grid: sheetOf(BOOK.replace("\t8459.59", "\t8460.59")), meta: { docKey: "ob" } }).transactions.length, 2);
+}
+
+// A trade book whose every trade is an order book's is its witness: no second set of trades.
+{
+  const OB2 = [HEAD,
+    row("24-Jun-26", "YASHHV", "Sell", "1000", "886", "885750", "O1", "2026117", "Rolling T1", "IN302902-49794950", "BSE", "885.28", "20", "0", "741.42", "1646.7"),
+    row("25-Jun-26", "YASHHV", "Sell", "500", "880", "440000", "O2", "2026118", "Rolling T1", "IN302902-49794950", "BSE", "440", "10", "0", "368.2", "818.2"),
+  ].join("\n");
+  const TB2 = [TB_HEAD,
+    row("24-Jun-2026", "YASHIG", "DELIVERY", "Sell", "1000", "885.75", "900", "885,750.00", "741.42", "905.28", "O1", "2026117", "BSE", "Rolling T1", "IN302902-49794950", "M"),
+    row("25-Jun-2026", "YASHIG", "DELIVERY", "Sell", "500", "880.00", "900", "440,000.00", "368.20", "450.00", "O2", "2026118", "BSE", "Rolling T1", "IN302902-49794950", "M"),
+  ].join("\n");
+  const docsOf = (tbText, obText = OB2) => [
+    { ...book.extract({ grid: sheetOf(obText), meta: { docKey: "ob2" } }), docKey: "ob2", sourcePath: "x/ob.xls" },
+    { ...book.extract({ grid: sheetOf(tbText), meta: { docKey: "tb2" } }), docKey: "tb2", sourcePath: "y/tb.xls" },
+  ];
+  const pairedOf = (tbText) => { const d = docsOf(tbText); book.pairTradeBooks(d); return d; };
+  {
+    const docs = docsOf(TB2);
+    assert.equal(book.pairTradeBooks(docs), 1);
+    const [ob2, tb2] = docs;
+    assert.deepEqual([tb2.twinOf, tb2.docKey, tb2.transactions.length, ob2.transactions.length], ["ob2", "ob2-trade-book", 0, 2]);
+    assert.equal(tb2.warnings[0].code, "witness-of");
+    assert.match(tb2.warnings[0].detail, /YASHIG = YASHHV/);
+    assert.equal(tb2.sections["trade-book"].rows.length, 3, "a header and both trades, browsable");
+  }
+  {
+    // One trade the order book does not carry: refused whole, never unioned.
+    const extra = TB2 + "\n" + row("26-Jun-2026", "YASHIG", "DELIVERY", "Sell", "10", "1.00", "900", "10.00", "0.10", "0.20", "O9", "2026119", "BSE", "Rolling T1", "IN302902-49794950", "M");
+    const [, tb2] = pairedOf(extra);
+    assert.equal(tb2.twinOf, undefined);
+    assert.equal(tb2.transactions.length, 0);
+    assert.ok(tb2.warnings.some((w) => w.code === "trade-book-overlaps-order-book"));
+  }
+  {
+    // A consideration a rupee off is not the same trade.
+    const [, tb2] = pairedOf(TB2.replace("885,750.00", "885,751.00"));
+    assert.equal(tb2.twinOf, undefined);
+    assert.ok(tb2.warnings.some((w) => w.code === "trade-book-overlaps-order-book"));
+  }
+  {
+    // Order books that overlap each other: the witness names the one carrying EVERY trade.
+    const early = [HEAD, OB2.split("\n")[1]].join("\n");
+    const docs = [
+      { ...book.extract({ grid: sheetOf(early), meta: { docKey: "ob-early" } }), docKey: "ob-early", sourcePath: "x/early.csv" },
+      ...docsOf(TB2),
+    ];
+    assert.equal(book.pairTradeBooks(docs), 1);
+    assert.equal(docs[2].twinOf, "ob2");
+    // …and where no one order book carries them all, nothing is read.
+    const split = [
+      { ...book.extract({ grid: sheetOf(early), meta: { docKey: "ob-a" } }), docKey: "ob-a" },
+      { ...book.extract({ grid: sheetOf([HEAD, OB2.split("\n")[2]].join("\n")), meta: { docKey: "ob-b" } }), docKey: "ob-b" },
+      { ...book.extract({ grid: sheetOf(TB2), meta: { docKey: "tb2" } }), docKey: "tb2" },
+    ];
+    assert.equal(book.pairTradeBooks(split), 0);
+    assert.equal(split[2].transactions.length, 0);
+    assert.match(split[2].warnings.at(-1).detail, /no one order book carries all of them/);
+  }
+  {
+    // No order book of its own account: the trade book is the record.
+    const docs = [{ ...book.extract({ grid: sheetOf(TB), meta: { docKey: "tb" } }), docKey: "tb" }];
+    assert.equal(book.pairTradeBooks(docs), 0);
+    assert.equal(docs[0].transactions.length, 2);
+  }
+}
+
 // ── HDFC Securities' equity trade details report ──────────────────────────────
 const TD_HEAD = ["Scrip Name", "Trade Date", "Trade No.", "Order No.", "Exchange", "Sett No.", "Sett Type", "Trade Time", "Order Time",
   "Buy/Sell", "Qty", "Market Price", "Market Value", "Squp/Del", "Brok Amount", "GST", "Stamp Duty", "Transaction Charges",
@@ -236,6 +326,17 @@ if (fs.existsSync(`${AUDIT}/${TD_KEY}`)) {
   for (const k of ["vedanta-iron-and-steel", "vedanta-power", "vedanta-oil-and-gas"]) assert.equal(sold(k), 177000, k);
   const held = read("hdfc-securities-3110320-2026-11-02-holdings").holdings.map((h) => h.securityKey);
   assert.ok(held.includes("man-industries-india") && held.includes("vedanta"), "the trades join the account's own holdings");
+}
+const TB_KEY = "icici-bank-nsdl-demat-36773776-2026-03-13-transaction-statement";
+if (fs.existsSync(`${AUDIT}/${TB_KEY}`)) {
+  const tb = read(TB_KEY);
+  assert.deepEqual([tb.status, tb.ownerId, tb.transactions.length], ["ok", "aarti-jaisinghani", 29]);
+  const qty = (isin, side) => tb.transactions.filter((x) => x.isin === isin && x.side === side).reduce((s, x) => s + x.quantity, 0);
+  // KRBL and BLS International bought and sold in full inside FY2025-26 — nothing of
+  // either is on her 17 Nov holding statement; 7,000 Polycab (62,500 → 55,500) sold.
+  assert.deepEqual([qty("INE001B01026", "buy"), qty("INE001B01026", "sell")], [113000, 113000]);
+  assert.deepEqual([qty("INE153T01027", "buy"), qty("INE153T01027", "sell")], [30000, 30000]);
+  assert.deepEqual([qty("INE455K01017", "buy"), qty("INE455K01017", "sell")], [0, 7000]);
 }
 
 console.log("brokerExports: ok");

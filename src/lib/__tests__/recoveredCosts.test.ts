@@ -69,11 +69,11 @@ for (const p of recovered) {
   assert.ok(p.recoveredCost!.evidence.every(e => e.rows.length > 0 && e.sheet && e.path.startsWith("source/")));
   near(p.returnPct, fifoReturnPct(p.marketValue, cost, p.realizedPnL, p.costOfUnitsSold, p.dividendReceived)!);
 }
-assert.equal(BOOK_ACCOUNTS.find(a => a.accountId === recovered[0].accountId)!.asOf, "2026-10-31");
-// The 31 Oct statement holds fewer EMA Partners and Yash Highvoltage shares than
+assert.equal(BOOK_ACCOUNTS.find(a => a.accountId === recovered[0].accountId)!.asOf, "2026-11-17");
+// The 17 Nov statement holds fewer EMA Partners and Yash Highvoltage shares than
 // the purchase records bought: no exact match, so no recovered cost — never the
 // old record divided down to the new count.
-for (const [isin, units] of [["INE0ZOL01023", 643], ["INE00GK01023", 104462]] as const) {
+for (const [isin, units] of [["INE0ZOL01023", 643], ["INE00GK01023", 90212]] as const) {
   const p = icici.find(p => p.isin === isin)!;
   assert.equal(p.quantity, units);
   assert.equal(p.recoveredCost ?? null, null);

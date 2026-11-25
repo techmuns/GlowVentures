@@ -1,0 +1,9 @@
+{
+ "name": "pages",
+ "pages": [
+  {
+   "page": 1,
+   "text": "Trade Date\tStock\tProduct\tBuy/Sell\tQty.\tTrade Price\tLTP\tTrade Value\tBrokerage\tTaxes\tOrdref\tSettlement\tExchange\tSegment\tDP-ID\tMatch\te-ATM withheld amount\tCash withheld amount\tIP Address\n\t\t\t\t\t\t\t\t\t(inclusive\n\t\t\t\t\t\t\t\t\tall charges)\n20-Apr-2011\tICIBAN\tBracket\tBuy\t20\t1,111.45\t1598.7\t22,229.00\t15.01\t2.77\t20110420N100016620\t2011074\tNSE\tRolling\tIN302679-36773776\t8502123321\tNA\t0.00\tNA\n20-Apr-2011\tICIBAN\tBracket\tSell\t20\t1,111.51\t1598.7\t22,230.20\t15.00\t8.77\t20110420N100016621\t2011074\tNSE\tRolling\tIN302679-36773776\t8502123321\tNA\t0.00\tNA\nTotal\t\t\t\t\t\t\t44,459.20\t30.00\t11.54"
+  }
+ ]
+}

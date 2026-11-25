@@ -180,22 +180,25 @@ const run = (b: AssumedReturnBook = book, units: NavUnit[] = [other, unit]) =>
   ok("each demat's end value moves by exactly what its published closes add", ties);
   ok("…and the investments outside the demats are untouched", WHOLE_BOOK_NAV.coverage.units.every((u) =>
     byAccount.has(u.accountId) || Math.abs((r.series.coverage.units.find((x) => x.key === u.key)?.endValue ?? 0) - (u.endValue ?? 0)) <= 1e-6));
-  // The ICICI demat is first valued at its shares' own 31 Oct statement. Its
-  // "31 March" statement prices the 31 March balances at 20 July's closes, so
-  // the reader carries those balances with no value (Stage 10ku). With nothing
-  // valued earlier, it splits like any demat: the listings no published price
-  // reaches stay one investment at the statement's own date, and the shares are
-  // a second one at their closes through the series' end. (Until Stage 10ku
-  // that misdated 31 March figure held the account together as one investment.
-  // The constructed case above keeps that branch covered.)
-  const iciciId = "icici-bank-nsdl-demat-49794950";
-  const iciciAsOf = BOOK_ACCOUNTS.find((a) => a.accountId === iciciId)?.asOf;
-  const icici = r.series.coverage.units.filter((u) => u.accountId === iciciId);
-  const iciciKept = icici.find((u) => u.key === iciciId);
-  const iciciShares = icici.find((u) => u.key === `${iciciId}${ASSUMED_KEY}`);
+  // A DEMAT WHOSE STATEMENT PRICES ONLY SOME OF ITS LISTINGS SPLITS: the listings no
+  // published price reaches stay one investment at the statement's own date, and the
+  // priced shares are a second at their closes through the series' end — two units,
+  // keyed `<id>` and `<id>|assumed`. 49794950 split until the 17 Nov 2026 batch valued
+  // its whole listed sleeve at closes (its remainder fell to ≈ 0, so it is now one
+  // unit at the end, not two); LKP Securities 98245, whose 31 Mar statement leaves an
+  // unpriced remainder, is the real-book example of the split now (Stage 10ql). Where
+  // an account was valued BEFORE the shares' statement its earlier value is the whole
+  // account's and cannot be split; the constructed cases above keep that branch
+  // covered. Found dynamically so the check follows whichever demat still splits.
+  const splitId = [...new Set(r.series.coverage.units.filter((u) => u.key.endsWith(ASSUMED_KEY)).map((u) => u.accountId))]
+    .find((id) => r.series.coverage.units.some((u) => u.key === id && u.accountId === id));
+  const splitUnits = r.series.coverage.units.filter((u) => u.accountId === splitId);
+  const splitKept = splitUnits.find((u) => u.key === splitId);
+  const splitShares = splitUnits.find((u) => u.key === `${splitId}${ASSUMED_KEY}`);
+  const splitAsOf = BOOK_ACCOUNTS.find((a) => a.accountId === splitId)?.asOf;
   ok("a demat first valued at its shares' own statement splits: the rest at that date, the shares at the closes",
-    icici.length === 2 && !!iciciKept && !!iciciShares && iciciKept.lastValued === iciciAsOf && iciciShares.lastValued === end,
-    icici.map((u) => `${u.key} ${((u.endValue ?? 0) / 1e7).toFixed(2)} Cr to ${u.lastValued}`).join("; "));
+    !!splitId && splitUnits.length === 2 && !!splitKept && !!splitShares && splitKept.lastValued === splitAsOf && splitShares.lastValued === end,
+    `${splitId?.slice(-16) ?? "none"}: ` + splitUnits.map((u) => `${u.key.endsWith(ASSUMED_KEY) ? "shares" : "kept"} ${((u.endValue ?? 0) / 1e7).toFixed(2)} Cr to ${u.lastValued}`).join("; "));
   ok("every holding not valued this way says why", r.holdings.every((h) => h.status === "assumed" ? h.reason === null : !!h.reason));
   ok("the start days still include the series' first", r.starts[0] === WHOLE_BOOK_NAV.coverage.from);
 }

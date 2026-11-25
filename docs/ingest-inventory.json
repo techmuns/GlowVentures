@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-24T07:12:44.515Z",
+  "generatedAt": "2026-11-25T05:15:04.859Z",
   "sourceDir": "source",
   "counts": {
-    "files": 529,
-    "pdfs": 516,
+    "files": 541,
+    "pdfs": 528,
     "nonPdf": 13,
-    "classified": 441,
+    "classified": 453,
     "unclassified": 88,
-    "encrypted": 48,
+    "encrypted": 50,
     "fromArchives": 413,
     "archivesExpanded": 54,
-    "pages": 2264
+    "pages": 2324
   },
   "reportTypes": [
     "holdings",
@@ -10436,6 +10436,270 @@
       "matchedBy": "equity trade details report for trading ID 3110320, the account an InvestRight equity portfolio prints"
     },
     {
+      "path": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+      "fileName": "AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+      "bytes": 357572,
+      "size": "349.2 KB",
+      "pages": 8,
+      "fromArchive": false,
+      "encrypted": true,
+      "readError": null,
+      "provider": "DSP Mutual Fund",
+      "ownerName": null,
+      "accountNo": "5799104",
+      "asOfDate": "2019-06-03",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+      "fileName": "ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+      "bytes": 158273,
+      "size": "154.6 KB",
+      "pages": 8,
+      "fromArchive": false,
+      "encrypted": true,
+      "readError": null,
+      "provider": "DSP Mutual Fund",
+      "ownerName": null,
+      "accountNo": "5827311",
+      "asOfDate": "2019-07-12",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2011 to 31st March 2015.pdf",
+      "fileName": "Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2011 to 31st March 2015.pdf",
+      "bytes": 91669,
+      "size": "89.5 KB",
+      "pages": 2,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "medium",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2015 to 31st March 2019.pdf",
+      "fileName": "Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2015 to 31st March 2019.pdf",
+      "bytes": 89357,
+      "size": "87.3 KB",
+      "pages": 2,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "medium",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2019 to 31st March 2023.pdf",
+      "fileName": "Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2019 to 31st March 2023.pdf",
+      "bytes": 92272,
+      "size": "90.1 KB",
+      "pages": 2,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "medium",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2023 to 17th Nov 2026.pdf",
+      "fileName": "Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2023 to 17th Nov 2026.pdf",
+      "bytes": 101169,
+      "size": "98.8 KB",
+      "pages": 4,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "medium",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2011-12.xls",
+      "fileName": "Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2011-12.xls",
+      "bytes": 30208,
+      "size": "29.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302679-36773776"
+    },
+    {
+      "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "fileName": "Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "bytes": 125440,
+      "size": "122.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "36773776",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302679-36773776"
+    },
+    {
+      "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+      "fileName": "Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+      "bytes": 101392,
+      "size": "99.0 KB",
+      "pages": 3,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": "2026-11-16",
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+      "fileName": "Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+      "bytes": 197362,
+      "size": "192.7 KB",
+      "pages": 27,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "ICICI Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": null,
+      "asOfDate": "2026-11-16",
+      "reportType": "corporate-action",
+      "sections": [
+        "corporate-action"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "fileName": "Trade Book - DEMAT Transaction Details FY2025-26.xls",
+      "bytes": 132608,
+      "size": "129.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302902-49794950"
+    },
+    {
+      "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+      "fileName": "Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+      "bytes": 287232,
+      "size": "280.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "ownerName": null,
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "provider": "ICICI Bank (NSDL demat)",
+      "accountNo": "49794950",
+      "asOfDate": null,
+      "reportType": "transaction-statement",
+      "sections": [
+        "transaction-statement"
+      ],
+      "matchedBy": "equity trade book settling into IN302902-49794950"
+    },
+    {
       "path": "source/november-2026/HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "fileName": "HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "bytes": 280671,
@@ -16491,6 +16755,38 @@
     },
     "ICICI Bank (NSDL demat)": {
       "accounts": {
+        "36773776": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "(unidentified)": {
+              "reportTypes": {
+                "transaction-statement": [
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2011-12.xls",
+                    "pages": 1,
+                    "size": "29.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - Trade Book - DEMAT Transaction Details FY2025-26.xls",
+                    "pages": 1,
+                    "size": "122.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 2
+            }
+          },
+          "fileCount": 2
+        },
         "49794950": {
           "owner": null,
           "strategy": null,
@@ -16515,13 +16811,31 @@
                     "sections": [
                       "transaction-statement"
                     ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details FY2025-26.xls",
+                    "pages": 1,
+                    "size": "129.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Trade Book - DEMAT Transaction Details till 17th Nov 2026.xls",
+                    "pages": 1,
+                    "size": "280.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
                   }
                 ]
               },
-              "fileCount": 2
+              "fileCount": 4
             }
           },
-          "fileCount": 2
+          "fileCount": 4
         },
         "(unidentified)": {
           "owner": null,
@@ -16570,16 +16884,79 @@
                     "sections": [
                       "transaction-statement"
                     ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Holding Statement as on 17th Nov 2026.pdf",
+                    "pages": 3,
+                    "size": "99.0 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  }
+                ],
+                "corporate-action": [
+                  {
+                    "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+                    "pages": 27,
+                    "size": "192.7 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "corporate-action"
+                    ]
                   }
                 ]
               },
-              "fileCount": 1
+              "fileCount": 3
+            },
+            "(unidentified)": {
+              "reportTypes": {
+                "transaction-statement": [
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2011 to 31st March 2015.pdf",
+                    "pages": 2,
+                    "size": "89.5 KB",
+                    "confidence": "medium",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2015 to 31st March 2019.pdf",
+                    "pages": 2,
+                    "size": "87.3 KB",
+                    "confidence": "medium",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2019 to 31st March 2023.pdf",
+                    "pages": 2,
+                    "size": "90.1 KB",
+                    "confidence": "medium",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  },
+                  {
+                    "path": "source/november-2026-n/icici-aarti/Mrs Aarti Jaisinghani - DEMAT Transaction Statement 1st April 2023 to 17th Nov 2026.pdf",
+                    "pages": 4,
+                    "size": "98.8 KB",
+                    "confidence": "medium",
+                    "sections": [
+                      "transaction-statement"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 4
             }
           },
-          "fileCount": 3
+          "fileCount": 9
         }
       },
-      "fileCount": 5
+      "fileCount": 15
     },
     "ICICI Prudential Mutual Fund": {
       "accounts": {
@@ -17826,6 +18203,57 @@
       },
       "fileCount": 4
     },
+    "DSP Mutual Fund": {
+      "accounts": {
+        "5799104": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2019-06-03": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-n/dsp/AJAY DSP ACCOUNT STATEMENT 3-JUNE-2019 TO 19-NOV-26.pdf",
+                    "pages": 8,
+                    "size": "349.2 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        },
+        "5827311": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2019-07-12": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-n/dsp/ANKITA DSP ACCOUNT STATEMENT 10-JULY-19 TO 19-NOV-26.pdf",
+                    "pages": 8,
+                    "size": "154.6 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        }
+      },
+      "fileCount": 2
+    },
     "Adviser transaction report (not a statement)": {
       "accounts": {
         "(unidentified)": {
@@ -18554,6 +18982,30 @@
       ]
     },
     {
+      "provider": "ICICI Bank (NSDL demat)",
+      "account": "49794950",
+      "asOf": "(unidentified)",
+      "fileCount": 4,
+      "reportTypes": [
+        "transaction-statement"
+      ],
+      "duplicateTypes": [
+        "transaction-statement"
+      ]
+    },
+    {
+      "provider": "ICICI Bank (NSDL demat)",
+      "account": "(unidentified)",
+      "asOf": "(unidentified)",
+      "fileCount": 4,
+      "reportTypes": [
+        "transaction-statement"
+      ],
+      "duplicateTypes": [
+        "transaction-statement"
+      ]
+    },
+    {
       "provider": "Marathon Trends Advisory Pvt Ltd",
       "account": "5110758",
       "asOf": "2026-09-09",
@@ -18709,6 +19161,19 @@
       ],
       "duplicateTypes": [
         "performance-history"
+      ]
+    },
+    {
+      "provider": "ICICI Bank (NSDL demat)",
+      "account": "(unidentified)",
+      "asOf": "2026-11-16",
+      "fileCount": 3,
+      "reportTypes": [
+        "transaction-statement",
+        "corporate-action"
+      ],
+      "duplicateTypes": [
+        "transaction-statement"
       ]
     },
     {
@@ -19071,7 +19536,7 @@
     },
     {
       "provider": "ICICI Bank (NSDL demat)",
-      "account": "49794950",
+      "account": "36773776",
       "asOf": "(unidentified)",
       "fileCount": 2,
       "reportTypes": [
