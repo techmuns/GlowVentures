@@ -7,7 +7,7 @@ Generated — **do not edit by hand**.
 
 | | |
 | --- | ---: |
-| Consolidated market value | 10,95,66,32,362.29 |
+| Consolidated market value | 11,03,25,23,638.99 |
 | Positions | 513 |
 | Accounts | 98 |
 | Owners | 11 |
@@ -59,7 +59,7 @@ Generated — **do not edit by hand**.
 | 10063876 | Helios Mutual Fund | Bharat Jaisinghani | — | 2026-11-03 | 1 | 3,76,60,829.96 |
 | 10355977 | Helios Mutual Fund | Ajay Jaisinghani | — | 2026-11-03 | 1 | 29,90,84,367.18 |
 | 36773776 | ICICI Bank (NSDL demat) | Aarti Jaisinghani | — | 2026-11-17 | 0 | 0 |
-| 49794950 | ICICI Bank (NSDL demat) | Ajay Jaisinghani | — | 2026-11-17 | 16 | 1,09,30,19,970.35 |
+| 49794950 | ICICI Bank (NSDL demat) | Ajay Jaisinghani | — | 2026-11-17 | 17 | 1,20,64,11,132.05 |
 | 14320536 | ICICI Prudential Mutual Fund | Ankita Jaisinghani | — | 2026-10-01 | 3 | 0 |
 | 36378950 | ICICI Prudential Mutual Fund | Ajay Jaisinghani | — | 2026-10-05 | 1 | 56,29,906.02 |
 | 36379637 | ICICI Prudential Mutual Fund | Bharat Jaisinghani | — | 2026-10-05 | 1 | 37,53,270.69 |
@@ -94,7 +94,7 @@ Generated — **do not edit by hand**.
 | 90410014574 | Motilal Oswal Hedged Equity Multi Factor Strategy | Ajay Jaisinghani | — | 2026-07-31 | 2 | 0 |
 | 90414963315 | Motilal Oswal Mutual Fund | Ajay Jaisinghani | — | 2026-09-30 | 3 | 0 |
 | 9039920536 | Neo Infra Income Opportunities Fund | Ajay Jaisinghani | — | 2026-06-30 | 1 | 5,54,98,303.25 |
-| MOPWM | Consolidated review (MOPWM) | Ajay Jaisinghani | — | 2026-06-30 | 26 | 1,23,39,86,365.57 |
+| MOPWM | Consolidated review (MOPWM) | Ajay Jaisinghani | — | 2026-06-30 | 25 | 1,19,64,86,480.57 |
 | MOPWM | Consolidated review (MOPWM) | Ankita Jaisinghani | — | 2026-06-30 | 12 | 29,64,34,872 |
 | MOPWM | Consolidated review (MOPWM) | Bharat Jaisinghani | — | 2026-06-30 | 32 | 37,90,33,638.62 |
 | MOPWM | Consolidated review (MOPWM) | Bharat Jaisinghani Family Trust 2 | — | 2026-06-30 | 1 | 1,35,00,875 |
@@ -152,7 +152,6 @@ Stage 10dh: the review (MOPWM, 30 Jun 2026) is the source for private-market hol
 | icici-bank-nsdl-demat-49794950 | ASSETGRO FINTECH LIMITED - EQ NEW FV RS. 2/ | unvalued | 20797 | Assetgro Fintech Private Limited |
 | icici-bank-nsdl-demat-49794950 | NATIONAL STOCK EXCHANGE OF INDIA LTD - EQ NEW FV RE.1/ | position | 125000 | National Stock Exchange |
 | icici-bank-nsdl-demat-49794950 | SKY CAPITAL RISING TITANS FUND I - SKYCRTF ONCAREA3 - Restricted Transferability | position | 15000 | Sky Capital Titan Rising Funds 1 |
-| icici-bank-nsdl-demat-49794950 | BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/ | position | 283018 | Borosil Renewables |
 | icici-bank-nsdl-demat-49794950 | BLUE ASHVA VARENYA FUND - BAVF-SER20-C6 - Restricted Transferability | position | 856.736 | Blue Ashva Varenya Account |
 | india-sme-investments-175962 | India SME Investments Fund II — Class A2 | unvalued | 81000 | India SME |
 | india-sme-investments-175964 | India SME Investments Fund II — Class A2 | unvalued | 27000 | India SME |
@@ -228,7 +227,7 @@ The review's dated rows behind the holdings it values (67 rows, `BOOK_REVIEW_FLO
 
 | Owner | Accounts | Positions | Market value |
 | --- | ---: | ---: | ---: |
-| Ajay Jaisinghani | 38 | 254 | 6,57,67,22,136.67 |
+| Ajay Jaisinghani | 38 | 254 | 6,65,26,13,413.37 |
 | Ankita Jaisinghani | 23 | 122 | 1,72,41,99,277.14 |
 | Bharat Jaisinghani | 16 | 103 | 80,85,68,088.16 |
 | Aarti Jaisinghani | 5 | 10 | 1,07,49,30,360.06 |
@@ -277,7 +276,7 @@ page alone. `BOOK_POLYCAB` is its only reader; remove its key from
 | POLYCAB INDIA LIMITED - EQ | Aarti Jaisinghani | ICICI Bank (NSDL demat) 36773776 | 2026-11-17 | 55,500 | 44,15,30,250 |
 | POLYCAB INDIA LIMITED - EQ | Ajay Jaisinghani | ICICI Bank (NSDL demat) 49794950 | 2026-11-17 | 1,39,01,229 | 1,10,59,12,27,309.5 |
 
-Together **1,11,03,27,57,559.5**, excluded from the 10,95,66,32,362.29 consolidated market value above.
+Together **1,11,03,27,57,559.5**, excluded from the 11,03,25,23,638.99 consolidated market value above.
 
 ## The family's own dated investments
 
@@ -330,7 +329,7 @@ A per-contribution breakdown is published for **36** position(s), of which **15*
 
 ## When each holding was bought (Stage 10fm)
 
-Of **436** holdings, **324** carry the date their units were bought: 36 by the fund's own dated allotments, 23 by a lot register, 179 by their account's own dated trades (every unit held matched to a buy, first-in, first-out) and 86 by the family's review's investment dates. A drawdown fund's dated calls date a few more on the page.
+Of **436** holdings, **323** carry the date their units were bought: 36 by the fund's own dated allotments, 23 by a lot register, 179 by their account's own dated trades (every unit held matched to a buy, first-in, first-out) and 85 by the family's review's investment dates. A drawdown fund's dated calls date a few more on the page.
 
 **2684** dated buys and sells sit behind **230** holdings (`BOOK_HOLDING_TRADES`); **100** of the sales also carry the purchase dates of the lots their capital gain statement settles them with.
 
@@ -338,7 +337,7 @@ The rest are undated on the page, each with its reason:
 
 - Goldstandard Wealth Private Limited 100022 — no trade in the transaction statements' window: 23
 - Goldstandard Wealth Private Limited 100023 — no trade in the transaction statements' window: 23
-- ICICI Bank (NSDL demat) 49794950 — no transaction statement or dated allotment reaches it: 16
+- ICICI Bank (NSDL demat) 49794950 — no transaction statement or dated allotment reaches it: 17
 - V.E.C Assago Capital Management LLP 128005 — the trades do not account for every unit held: 9
 - V.E.C Assago Capital Management LLP 128005 — no trade in the transaction statements' window: 5
 - Carnelian Asset Management and Advisors Pvt Ltd 3517383 — no trade in the transaction statements' window: 4
@@ -366,15 +365,15 @@ The rest are undated on the page, each with its reason:
 
 | Sector | Market value | Share |
 | --- | ---: | ---: |
-| Unclassified | 9,54,84,49,293.84 | 87.15% |
-| Financials | 65,23,65,261.42 | 5.95% |
-| Health Care | 18,25,47,786.1 | 1.67% |
-| Consumer Discretionary | 18,07,07,727.82 | 1.65% |
-| Industrials | 14,70,50,797.65 | 1.34% |
+| Unclassified | 9,62,43,40,570.54 | 87.24% |
+| Financials | 65,23,65,261.42 | 5.91% |
+| Health Care | 18,25,47,786.1 | 1.65% |
+| Consumer Discretionary | 18,07,07,727.82 | 1.64% |
+| Industrials | 14,70,50,797.65 | 1.33% |
 | Information Technology | 9,34,24,695.48 | 0.85% |
-| Cash | 8,06,24,440.93 | 0.74% |
+| Cash | 8,06,24,440.93 | 0.73% |
 | Materials | 2,37,31,146.25 | 0.22% |
-| Consumer Staples | 2,24,78,869.8 | 0.21% |
+| Consumer Staples | 2,24,78,869.8 | 0.20% |
 | Communication Services | 1,05,04,208.2 | 0.10% |
 | Utilities | 91,44,294.8 | 0.08% |
 | Real Estate | 56,03,840 | 0.05% |
@@ -1039,7 +1038,7 @@ never guessed into the nearest plausible bucket.
 - review: Transition Venture Capital Fund I — Class A1 — Ankita Jaisinghani's ₹25,00,000 purchase (review Transactions row 82, dated 2025-08-01) is dated 2024-12-20, the family's investment register's FUND HOUSE row 91 — the family's decision of 12 Nov 2026
 - review: National Stock Exchange of India — Ankita Jaisinghani's line is dated by the family's investment register (PVT INV rows 74 and 75: ₹4,27,63,713 for 15,000 shares), carried to 75,000 by the 60,000-share bonus of 2024-11-02 in MOPWM's transaction report
 - review: Zepto — Ajay Jaisinghani's ₹15,00,15,960 purchase (review Transactions row 443, dated 2025-02-24) is dated 2024-11-13, the family's investment register's AJAY SIR - AARTI row 65 — the family's decision of 12 Nov 2026
-- review: 89 private-market rows from the consolidated review (MOPWM, 30 Jun 2026) — 62 statement rows superseded, 22 written-off lines named
+- review: 88 private-market rows from the consolidated review (MOPWM, 30 Jun 2026) — 61 statement rows superseded, 22 written-off lines named
 - review: 67 dated rows (purchases, sales, income) behind 17 valued holdings
 - review-ajay-jaisinghani: everest-fleet dated by the investment register — 3 payment(s), 2022-01-10 to 2023-05-15, adding to the review's cost, inside its Jan 2022 – May 2023
 - review-ankita-jaisinghani: everest-fleet dated by the investment register — 2 payment(s), 2022-01-11 to 2023-05-15, adding to the review's cost, inside its Jan 2022 – May 2023
@@ -1059,7 +1058,7 @@ never guessed into the nearest plausible bucket.
 - 3 ring-fenced holding(s) — POLYCAB INDIA LIMITED - EQ, POLYCAB INDIA LIMITED - EQ, POLYCAB INDIA LIMITED - EQ, 1,11,03,27,57,559.5 — are carried in the archive and in BOOK_POLYCAB, and OUT of every consolidated total, listed/private split, allocation, sector, entity and holdings table. This is the family's PROMOTER stock, shown only on the Polycab page. Remove the key from RINGFENCED_SECURITY_KEYS in build-book.mjs to fold it back into the book.
 - separate investments, confirmed by the family on 2026-09-28: 360 ONE Special Opportunities Fund — Series 8 — Class A3 (AIF Category II) under Ajay Jaisinghani (37702) and Bharat Jaisinghani (60117) — each counted in full, 2,91,60,825.51 across 2 account(s).
 - separate investments, confirmed by the family on 2026-09-28: Transition Venture Capital Fund I — Class A1 under Bharat Jaisinghani Family Trust 2 (TVC262) and Bharat Jaisinghani Family Trust 3 (TVC263) — each counted in full, 1,93,61,508 across 2 account(s).
-- market side: listed 8,15,73,55,603.48 over 415 holding(s), private 2,79,92,76,758.81 over 94, and 0 over 4 that nothing places on either side. An AIF is placed first by the family's own classification of what the fund invests in (FAMILY_MARKET_SIDE in shared/aifCategory.mjs), then by a fund naming its own discipline as private equity or venture, then by the SEBI category the statements print: Category III trades LISTED securities, Categories I and II are private capital. The three are summed from the positions and none is the remainder of the other two.
+- market side: listed 8,27,07,46,765.18 over 416 holding(s), private 2,76,17,76,873.81 over 93, and 0 over 4 that nothing places on either side. An AIF is placed first by the family's own classification of what the fund invests in (FAMILY_MARKET_SIDE in shared/aifCategory.mjs), then by a fund naming its own discipline as private equity or venture, then by the SEBI category the statements print: Category III trades LISTED securities, Categories I and II are private capital. The three are summed from the positions and none is the remainder of the other two.
 - market side: 23 AIF holding(s) placed by the family's own classification of what the fund invests in; 6 of them, in 3 fund(s), differ from what the printed SEBI category alone would say — India SME Investments Fund II — Class A2 (no category printed → private: private equity in early-growth SMEs); Motilal Oswal Founders Fund Series II — Class G1 (no category printed → listed: listed Indian equities); Motilal Oswal Wealth Delphi Equity Fund (no category printed → listed: Category III equity managers, as a fund of funds). The statement's category is unchanged; only the side is taken from the family.
 - market side: 3 fund(s) print NO SEBI category and the family have not classified them, so they are on neither side and are counted apart rather than defaulted to one: ASK Absolute Return Fund — Class A6 Series 31/01/2025; Motilal Oswal Hedged Equity Multi Factor Strategy — Class B2; Motilal Oswal Hedged Equity Multi Factor Strategy — Class F1. Putting them private would claim they are private capital and putting them listed would claim the opposite, and no document in this archive makes either claim. One line from the family, or a fund's own SEBI registration, settles each one.
 - market side: 2 holding(s) take a SEBI category the FAMILY declared, because no statement for them prints one — Motilal Oswal Wealth Delphi Equity Fund; VANTAGE OAK FUND - VOF I CL A2 - Restricted Transferability. A declaration only ever fills a category the statements leave empty and never overrides one they print; which side of the book each sits on is the family's own placing where they gave one (noted above), and otherwise the side its category gives.
@@ -1072,7 +1071,7 @@ never guessed into the nearest plausible bucket.
 - navHistory: icici-bank-nsdl-demat-49794950 2026-10-31 → 2026-11-17 is NOT PROVEN to be performance — no statement prints the capital that moved between these two marks. Its move over the step is named on screen as the part of the return that might be capital.
 - navHistory: kotak-mahindra-mutual-fund-4295974 2026-07-01 → 2026-08-03 is NOT PROVEN to be performance — no statement prints the capital that moved between these two marks. Its move over the step is named on screen as the part of the return that might be capital.
 - navHistory: kotak-mahindra-mutual-fund-4295974 2026-08-03 → 2026-10-05 is NOT PROVEN to be performance — no statement prints the capital that moved between these two marks. Its move over the step is named on screen as the part of the return that might be capital.
-- attribution: 31 account(s) publish a valued holdings statement at two or more dates, so 278 holding(s) are priced at both ends of a window. Over 2026-05-31 → 2026-11-17 the covered set runs ₹748.81 Cr → ₹790.84 Cr, of which price ₹10.75 Cr, trading ₹8.44 Cr, bought in ₹30.20 Cr, sold out ₹9.99 Cr. Largest detractor Bandhan Large & Mid Cap Fund-Direct Plan-Growth ₹-162.74 L. It covers ₹669.42 Cr of the book's ₹1095.66 Cr; every other account publishes one statement, and one statement is a level rather than a change.
+- attribution: 31 account(s) publish a valued holdings statement at two or more dates, so 278 holding(s) are priced at both ends of a window. Over 2026-05-31 → 2026-11-17 the covered set runs ₹748.81 Cr → ₹790.84 Cr, of which price ₹10.75 Cr, trading ₹8.44 Cr, bought in ₹30.20 Cr, sold out ₹9.99 Cr. Largest detractor Bandhan Large & Mid Cap Fund-Direct Plan-Growth ₹-162.74 L. It covers ₹680.76 Cr of the book's ₹1103.25 Cr; every other account publishes one statement, and one statement is a level rather than a change.
 - unrealised short/long-term split is populated on 17 of 513 position(s), across 2 of 98 account(s) (lkp-securities-98245, v-e-c-assago-capital-management-llp-128004): those are the accounts whose broker publishes a LOT REGISTER with dated acquisitions. It is NULL on the rest, because the capital register the managed accounts issue is a capital-account ledger (contributions, withdrawals, TDS transfers) and carries no purchase dates.
 - realised is NULL, not ₹0, on BELRISE INDUSTRIES LIMITED (lkp-securities-98245): every one of its 1 capital-gain lot(s) was sold after the holding's own statement date, so the record holds no sale of it up to that date — a zero there would read as "sold nothing" where the record simply does not reach the holding.
 - realised is NULL, not ₹0, on CAPRI GLOBAL CAPITAL LIMITED (lkp-securities-98245): every one of its 2 capital-gain lot(s) was sold after the holding's own statement date, so the record holds no sale of it up to that date — a zero there would read as "sold nothing" where the record simply does not reach the holding.
@@ -1270,9 +1269,9 @@ never guessed into the nearest plausible bucket.
 - FIFO and the class-switch carry disagree on HDFC Balanced Advantage Fund - Regular Plan - Growth (hdfc-mutual-fund-15644806): FIFO over the unit record holds 25000000 of cost, and the switch carry did not restate the statement's 25000000. The statement's cost stands; see the switch notes above for why it was not carried.
 - FIFO and the class-switch carry disagree on HDFC Balanced Advantage Fund - Regular Plan - Growth (hdfc-mutual-fund-16002141): FIFO over the unit record holds 15000000 of cost, and the switch carry did not restate the statement's 15000000. The statement's cost stands; see the switch notes above for why it was not carried.
 - FIFO and the class-switch carry disagree on Kotak Flexi Cap Fund Direct Growth (kotak-mahindra-mutual-fund-5372722): FIFO over the unit record holds 500000 of cost, and the switch carry did not restate the statement's 500000. The statement's cost stands; see the switch notes above for why it was not carried.
-- share movements: 152 holding-window(s) from the demat statements, 151 of which walk their own printed opening balance to their own printed closing balance and carry an opening-to-closing split. 20 join a position this book carries and 26 a holding it carries as a quantity with no value; 58 close at nil, securities the account sold out of during the window; 0 close with units still held on an account that sent no holding statement, so the tape's closing balance is the only record of them; 48 sit on an account whose own holding statement is in the drop and are deliberately not carried as positions — a fund reporting its own units, or a row with no mark. 0 movement row(s) matched no known particular and are counted in the in/out totals by their own balance change.
-- share movements: 38 window(s) in an account that carries no position for the security are filed under the key the rest of the book carries for the same ISIN, so the company's page shows them (14 close at nil; 24 close with units still held on an account that sent no holding statement); 0 ISIN(s) the book files under two keys keep the statement's own name rather than picking one; 17 window(s) are the depository's copy of AIF units a fund's own statement reports and stay off the fund's page; 2 block(s) would have landed on a key their account already filed and keep their own name instead; 5 window(s) were overwritten by a second block under one key.
-- cost recovery: 55 exact account/ISIN/quantity records from the saved workbooks; 48 recorded security balances still require acquisition or movement evidence. See docs/COST-RECOVERY.md.
+- share movements: 152 holding-window(s) from the demat statements, 151 of which walk their own printed opening balance to their own printed closing balance and carry an opening-to-closing split. 21 join a position this book carries and 26 a holding it carries as a quantity with no value; 58 close at nil, securities the account sold out of during the window; 0 close with units still held on an account that sent no holding statement, so the tape's closing balance is the only record of them; 47 sit on an account whose own holding statement is in the drop and are deliberately not carried as positions — a fund reporting its own units, or a row with no mark. 0 movement row(s) matched no known particular and are counted in the in/out totals by their own balance change.
+- share movements: 37 window(s) in an account that carries no position for the security are filed under the key the rest of the book carries for the same ISIN, so the company's page shows them (14 close at nil; 23 close with units still held on an account that sent no holding statement); 0 ISIN(s) the book files under two keys keep the statement's own name rather than picking one; 17 window(s) are the depository's copy of AIF units a fund's own statement reports and stay off the fund's page; 2 block(s) would have landed on a key their account already filed and keep their own name instead; 5 window(s) were overwritten by a second block under one key.
+- cost recovery: 55 exact account/ISIN/quantity records from the saved workbooks; 49 recorded security balances still require acquisition or movement evidence. See docs/COST-RECOVERY.md.
 - MOPWM's transaction report: its demat-folio fund "redemptions" of 2026-10-01 reappear unit for unit on later statements of the same owners — transfers of custody, which no roll applies as sales
 - motilal-oswal-financial-services-demat-1201090012539150: IFB Industries Ltd (INE559A01017) carried from 15772 on 2026-07-31 to 0 on 2026-09-09 by 2 exchange trade(s) on MOPWM's transaction report of 2026-10-23, live basis only (the report's own record holds the statement's units on 2026-07-31)
 - motilal-oswal-financial-services-demat-1201090012539150: KRBL Ltd (INE001B01026) carried from 0 on 2026-07-31 to 67500 on 2026-08-28 by 2 exchange trade(s) on MOPWM's transaction report of 2026-10-23, live basis only (the report's own record holds the statement's units on 2026-07-31)

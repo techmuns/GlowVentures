@@ -18,10 +18,10 @@ export const BOOK_AS_OF = "2026-11-19";
 
 export const BOOK_SUMMARY: BookSummary = {
   "asOf": "2026-11-19",
-  "listedValue": 8157355603.48,
-  "privateValue": 2799276758.81,
+  "listedValue": 8270746765.18,
+  "privateValue": 2761776873.81,
   "unplacedValue": 0,
-  "totalValue": 10956632362.29,
+  "totalValue": 11032523638.99,
   "positionsCount": 513,
   "entitiesCount": 11,
   "startupsCount": 0,
@@ -20690,6 +20690,70 @@ export const BOOK_POSITIONS: Position[] = [
   {
     "statementRecord": {
       "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+      "pointer": "/holdings/4"
+    },
+    "securityKey": "borosil-renewables",
+    "security": "BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/",
+    "symbol": "BORORENEW",
+    "isin": "INE666D01022",
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "memberId": null,
+    "sector": "Unclassified",
+    "providerSector": null,
+    "assetClass": "Equity",
+    "marketSide": "listed",
+    "quantity": 283018,
+    "avgCost": null,
+    "currentPrice": null,
+    "costBasis": null,
+    "marketValue": 113391161.7,
+    "unrealizedPnL": null,
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "returnPct": null,
+    "stCostBasis": null,
+    "ltCostBasis": null,
+    "daysToLT": null,
+    "heldSince": null,
+    "priceAsOf": "2026-11-16",
+    "accruedIncome": null,
+    "dividendReceived": null,
+    "positionIrrPct": null,
+    "integrity": {
+      "positionId": "position-fcaa2198e2c5653c1494c5a6",
+      "quantityAsOf": "2026-11-17",
+      "formulaVersion": "financial-integrity-v1",
+      "metrics": {
+        "quantity": {
+          "status": "source-backed",
+          "basis": "statement-unit-balance",
+          "effectiveDate": "2026-11-17",
+          "exceptions": []
+        },
+        "costBasis": {
+          "status": "missing",
+          "basis": "statement-or-family-review",
+          "effectiveDate": "2026-11-17",
+          "exceptions": []
+        },
+        "marketValue": {
+          "status": "source-backed",
+          "basis": "statement-valuation",
+          "effectiveDate": "2026-11-16",
+          "exceptions": []
+        },
+        "unrealizedPnL": {
+          "status": "missing",
+          "basis": "derived",
+          "effectiveDate": "2026-11-16",
+          "exceptions": []
+        }
+      }
+    }
+  },
+  {
+    "statementRecord": {
+      "document": "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
       "pointer": "/holdings/5"
     },
     "securityKey": "city-union",
@@ -27068,83 +27132,6 @@ export const BOOK_POSITIONS: Position[] = [
     "reviewNote": "Held at cost on the family's consolidated review (MOPWM, 30 Jun 2026), Private Investments row 65 — Ajay Jaisinghani's ₹1,00,000 of the line. Two holders; the family's investment register records ₹1 L each. A statement says otherwise: the ICICI Bank NSDL statement of 31 Oct 2026 values Ajay's 856.736 units at ₹84,595.83.",
     "integrity": {
       "positionId": "position-3a3b0fb725c9fc2e68ac9509",
-      "quantityAsOf": "2026-06-30",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "missing",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-06-30",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "source-backed",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-06-30",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "at-cost",
-          "basis": "carrying-cost",
-          "effectiveDate": "2026-06-30",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-06-30",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "securityKey": "borosil-renewables-preferential-equity-listing-awaited",
-    "security": "Borosil Renewables - Preferential Equity (listing awaited)",
-    "symbol": null,
-    "accountId": "review-ajay-jaisinghani",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Unlisted",
-    "marketSide": "private",
-    "quantity": null,
-    "avgCost": null,
-    "currentPrice": null,
-    "costBasis": 37499885,
-    "costBasisSource": "review",
-    "marketValue": 37499885,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "priceAsOf": "2026-06-30",
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "review": true,
-    "valuedAtCost": true,
-    "reviewTaxonomy": {
-      "assetClass": "Alternate",
-      "basket": "Entrepreneurial Growth"
-    },
-    "reviewSource": {
-      "sheet": "Private Investments",
-      "block": "Private Investments",
-      "row": 19
-    },
-    "investedDates": {
-      "from": "2025-02-12",
-      "to": "2025-02-12",
-      "text": "12 Feb 2025"
-    },
-    "reviewNote": "Held at cost on the family's consolidated review (MOPWM, 30 Jun 2026), Private Investments row 19. One holder on the review's own Transactions and on the register.",
-    "integrity": {
-      "positionId": "position-59b7cf6f1dccc97d976d4697",
       "quantityAsOf": "2026-06-30",
       "formulaVersion": "financial-integrity-v1",
       "metrics": {
@@ -49418,15 +49405,6 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
-    "securityKey": "borosil-renewables",
-    "kind": "position",
-    "reviewLine": "Borosil Renewables",
-    "security": "BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/",
-    "quantity": 283018,
-    "marketValue": 113391161.7
-  },
-  {
-    "accountId": "icici-bank-nsdl-demat-49794950",
     "securityKey": "blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability",
     "kind": "position",
     "reviewLine": "Blue Ashva Varenya Account",
@@ -52236,7 +52214,7 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "first": "2026-10-31",
       "last": "2026-11-17",
       "latestValue": 2307810371.48,
-      "bookValue": 1093019970.35,
+      "bookValue": 1206411132.05,
       "flowBasis": "unreported",
       "steps": [
         {
@@ -52862,7 +52840,7 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "provider": "Consolidated review (MOPWM)",
       "accountNo": "MOPWM",
       "date": "2026-06-30",
-      "bookValue": 1233986365.57
+      "bookValue": 1196486480.57
     },
     {
       "accountId": "review-ankita-jaisinghani",
@@ -53068,8 +53046,8 @@ export const BOOK_ATTRIBUTION: Attribution = {
   "enteredValue": 302007760.26,
   "exitedValue": 99872612.94,
   "undecomposedValue": 26335028.43,
-  "bookValue": 10956632362.29,
-  "coveredBookValue": 6694219480.01,
+  "bookValue": 11032523638.99,
+  "coveredBookValue": 6807610641.71,
   "accounts": [
     {
       "accountId": "360-one-private-wealth-37702",

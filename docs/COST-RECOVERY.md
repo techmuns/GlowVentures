@@ -96,6 +96,7 @@ Full HPR is withheld on 1 recovered-cost record(s) with unverified sale proceeds
 | Ajay Jaisinghani | 49794950 | THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/ | INE171A01029 | 90361 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 49794950 | CITY UNION BANK LIMITED - EQ NEW RS. 1/ | INE491A01021 | 104400 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 49794950 | INDIAN BANK - EQ | INE562A01011 | 27200 | No quantity-matched owner-specific acquisition record in the saved workbooks |
+| Ajay Jaisinghani | 49794950 | BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/ | INE666D01022 | 283018 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Ajay Jaisinghani | 49794950 | RBL BANK LIMITED - EQ | INE976G01028 | 40900 | No quantity-matched owner-specific acquisition record in the saved workbooks |
 | Hope India Trust | 4295974 | Kotak Liquid Fund Direct Plan Daily - IDCW # | INF174K01NH1 | 641.954 | 0 review folio blocks match 641.954 units; recorded closings: 632.5; MOPWM transaction report: FIFO holds 541.289 units; custodian records 641.954 |
 | Bharat Jaisinghani | 98245 | NIP ETNF1D RTLIQBEES | INF732E01037 | 17.111 | 0 review folio blocks match 17.111 units; recorded closings: 3816.251 |

@@ -623,3 +623,32 @@ REVIEW's value on both (as for National Stock Exchange):
 pass; `accounts-table` ties and carries 49794950 at ₹109.30 Cr as on 2026-11-17. Total **₹1,095.66 Cr**.
 NOTE: Borosil is now a listed holding the depository marks at ₹11.34 Cr; it is carried at the review's
 ₹3.75 Cr cost per the family's "keep the review value" decision, pending their call to value it as listed.
+
+### Stage 10ql — Borosil is valued at its listed mark: the family's "value both at listed marks" call
+
+*"value both at listed marks and reship"* — the family, 25 Nov 2026, after confirming National Stock
+Exchange and Borosil Renewables have both listed. NSE was already carried listed at the review's
+₹2,075 a share (₹41.5 Cr for the 2,00,000 — Ajay's 1,25,000 and Ankita's 75,000; the live basis shows
+the real BSE quote), within ₹6 L of the 17 Nov statement's ₹2,070.05, and its member-by-member
+Investorwise tie locks the line's total, so it is left as the established listed mark. Only Borosil moved.
+
+Borosil's 2,83,018 shares (the review's warrants, converted to equity, `borosil-renewables`, ISIN
+INE666D01022) are MARKED by the depository on Ajay's 17 Nov 2026 ICICI Bank NSDL statement at
+₹11,33,91,161.70. Stage 10qk kept the review's ₹3.75 Cr cost and superseded the marked row out; this
+stage reverses that on the family's instruction:
+- the `SUPERSEDED` entry for `borosil-renewables` on 49794950 is removed, so the statement's listed
+  position (₹11.34 Cr) stands;
+- the review's Private-Investments line moves from `PRIVATE_INVESTMENT_HOLDERS` to
+  `PRIVATE_INVESTMENT_ELSEWHERE` ("listed since; the statement holds the shares"), so the review counts
+  the line ON that statement row rather than as a second at-cost position — exactly the ESDS and Sotefin
+  pattern. The Investorwise Private-Equity tie rebalances through `elsewhereCost`.
+
+The at-cost `borosil-renewables-preferential-equity-listing-awaited` row is gone, so the disambiguated
+name key and its Stage 10ak collision concern fall away: the only `borosil-renewables` rows are the ICICI
+statement's and the SVAN mandates' own, on distinct accounts, counted once each. Position count unchanged
+at 513 (one review row swapped for one statement row).
+
+`build-book`, `check:reads`, `test:ingest` (golden), `reconcile:review`, `test:family` and `tsc`+`vite`
+pass; `accounts-table` ties and carries 49794950 at **₹120.64 Cr** as on 2026-11-17 (+₹11.34 Cr). Total
+**₹1,103.25 Cr** (listed ₹827.07 Cr, private ₹276.18 Cr) — **+₹7.59 Cr**, exactly Borosil's ₹11.34 Cr
+listed mark less its ₹3.75 Cr cost, with no double-count.

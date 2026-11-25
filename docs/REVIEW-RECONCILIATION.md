@@ -18,7 +18,7 @@ institution that struck it, and this report is the independent check on those, t
 
 | | Review (30 Jun 2026) | Book |
 | --- | ---: | ---: |
-| Managed portfolio total | **₹1,300.05 Cr** | **₹1,095.66 Cr** |
+| Managed portfolio total | **₹1,300.05 Cr** | **₹1,103.25 Cr** |
 | Promoter holding — outside the total | — (own tab, carried at zero) | ₹0.00 Cr (own page, ring-fenced) |
 
 **1. THE PROMOTER STOCK IS OUTSIDE THE TOTAL ON BOTH SIDES.**
@@ -89,7 +89,7 @@ review's own figures (section C0), so on them the two agree by construction.
 
 | Holder | Review | Book (ex-promoter) | Difference |
 | --- | ---: | ---: | ---: |
-| Ajay Jaisinghani | ₹827.60 Cr | ₹657.67 Cr | -169.93 Cr |
+| Ajay Jaisinghani | ₹827.60 Cr | ₹665.26 Cr | -162.34 Cr |
 | Aarti Ajay Jaisinghani <br><sub>book: Aarti Jaisinghani</sub> | ₹131.59 Cr | ₹107.49 Cr | -24.10 Cr |
 | Bharat Jaisinghani | ₹105.49 Cr | ₹80.86 Cr | -24.64 Cr |
 | Ankita Jaisinghani | ₹212.78 Cr | ₹172.42 Cr | -40.36 Cr |
@@ -100,7 +100,7 @@ review's own figures (section C0), so on them the two agree by construction.
 | — *not a review column* | — | ₹15.87 Cr | — |
 | — *not a review column* | — | ₹47.62 Cr | — |
 | — *not a review column* | — | ₹7.26 Cr | — |
-| **Total** | **₹1,300.05 Cr** | **₹1,095.66 Cr** | **-204.39 Cr** |
+| **Total** | **₹1,300.05 Cr** | **₹1,103.25 Cr** | **-196.80 Cr** |
 
 
 Every book figure here is ex-promoter by construction: Polycab is ring-fenced into
@@ -132,19 +132,20 @@ construction and none of them is missing from the book or drift against it.
 | National Stock Exchange | Equity · 69 | 2 | ₹41.50 Cr | ₹41.50 Cr |
 | Zepto | Equity · 70 | 1 | ₹22.83 Cr | ₹22.83 Cr |
 | 15% K M Global - Credit Private Limited | Debt · 11 | 1 | ₹1.04 Cr | ₹1.04 Cr |
-| Private Equity | Alternate · 5 | 71 | ₹136.16 Cr | ₹130.20 Cr |
+| Private Equity | Alternate · 5 | 70 | ₹136.16 Cr | ₹126.45 Cr |
 | India SME | Alternate · 8 | 3 | ₹15.93 Cr | ₹15.93 Cr |
 | Baring PE India Fund 6 | Alternate · 9 | 1 | ₹1.88 Cr | ₹1.88 Cr |
 | 360 One Special Opportunities Fund - Series 8 - Class A3 (AIF Category II) | Alternate · 10 | 2 | ₹2.92 Cr | ₹2.92 Cr |
 | Sky Capital Titan Rising Funds 1 | Alternate · 11 | 4 | ₹4.72 Cr | ₹4.72 Cr |
 | Assetgro Fintech Private Limited | Alternate · 12 | 1 | ₹5.00 Cr | ₹5.00 Cr |
 | Transition Venture Capital fund I | Alternate · 13 | 3 | ₹2.26 Cr | ₹2.26 Cr |
-| **Total** | | **89** | **₹234.24 Cr** | **₹228.29 Cr** |
+| **Total** | | **88** | **₹234.24 Cr** | **₹224.54 Cr** |
 
-The `Private Equity` line is carried less three of its own `Private Investments` lines, each named
+The `Private Equity` line is carried less four of its own `Private Investments` lines, each named
 rather than taken as a difference:
 
 - **ESDS**, ₹5.00 Cr — listed since; the ICICI Bank NSDL statement holds the 3,30,898 shares (pre-IPO shares, locked in to 4 Mar 2027), marked on 31 Oct 2026 at ₹38,38,41,680, and they stay on the statement. The book carries the statement's ₹39.63 Cr.
+- **Borosil Renewables**, ₹3.75 Cr — listed since; Ajay's 2,83,018 shares (the review's warrants, converted to equity — `borosil-renewables`, ISIN INE666D01022) are marked by the depository on the ICICI Bank NSDL statement of 17 Nov 2026 at ₹11,33,91,161.70, and they stay on the statement. The family's 25 Nov 2026 decision values the listed share at its market mark, not the review's ₹3.75 Cr cost. The book carries the statement's ₹11.79 Cr.
 - **SOTEFIN**, ₹2.00 Cr — listed since; the ICICI Bank NSDL statement of 31 Oct 2026 marks Ajay's 1,71,879 shares (pre-IPO shares, locked in to 24 Jul 2027) at ₹4,26,25,992, and they stay on the statement. The book carries the statement's ₹4.07 Cr.
 - **Credit Fair-K M Global Credit Private Limited**, ₹0.20 Cr — the review counts it twice: here, and inside its own 15% K M Global credit line on the Debt tab, which the book carries once. Its own step in section F.
 
@@ -291,7 +292,7 @@ than a number this book will publish when the statements arrive.
 
 | Provider | Positions | Market value |
 | --- | ---: | ---: |
-| ICICI Bank (NSDL demat) | 14 | ₹82.60 Cr |
+| ICICI Bank (NSDL demat) | 15 | ₹93.94 Cr |
 | HDFC Bank (NSDL demat) | 4 | ₹63.50 Cr |
 | HDFC Securities | 5 | ₹37.44 Cr |
 | Motilal Oswal Active Momentum Fund | 1 | ₹21.42 Cr |
@@ -309,7 +310,7 @@ than a number this book will publish when the statements arrive.
 | Invesco Mutual Fund | 5 | ₹0.00 Cr |
 | Motilal Oswal Hedged Equity Multi Factor Strategy | 2 | ₹0.00 Cr |
 | Motilal Oswal Mutual Fund | 3 | ₹0.00 Cr |
-| **Total** | **106** | **₹245.96 Cr** |
+| **Total** | **107** | **₹257.30 Cr** |
 
 A holding here and not in the review is not automatically an error on either side: the
 review is drawn on 30 June 2026 and most statements here are dated after it, so a holding
@@ -326,8 +327,8 @@ most actionable thing here, because the two halves need different documents.
 | | |
 | --- | ---: |
 | Review, invested at cost (its own tab totals) | **₹1,076.01 Cr** |
-| Book, invested at cost | **₹873.26 Cr** |
-| **Shortfall** | **₹202.75 Cr** |
+| Book, invested at cost | **₹869.51 Cr** |
+| **Shortfall** | **₹206.50 Cr** |
 
 Per tab, so the shortfall can be attributed rather than asserted:
 
@@ -351,16 +352,16 @@ does not hold in general. Split on exactly that line:
 
 | Cause | Invested | NAV | Size |
 | --- | :---: | :---: | ---: |
-| **A. Held, valued, and no cost reported** — 42 of 513 positions | understated | **not affected** | ₹68.74 Cr of market value already in NAV |
+| **A. Held, valued, and no cost reported** — 43 of 513 positions | understated | **not affected** | ₹80.08 Cr of market value already in NAV |
 | **B. On no statement in `source/`** — section D | understated | understated | ₹61.18 Cr at the review's marks |
 | **B2. On a statement as a quantity this book does not value** — section D | understated | understated | ₹135.69 Cr at the review's marks |
 
 **CAUSE A IS THE WHOLE OF WHY INVESTED CAPITAL LOOKS WRONG WITHOUT NAV LOOKING WRONG.**
-14 of those 42 positions carry a value; by account:
+15 of those 43 positions carry a value; by account:
 
 | Account | Costless rows | Their market value |
 | --- | ---: | ---: |
-| ICICI Bank (NSDL demat) 49794950 | 10 | ₹68.51 Cr |
+| ICICI Bank (NSDL demat) 49794950 | 11 | ₹79.85 Cr |
 | HDFC Securities 3110320 | 2 | ₹0.15 Cr |
 | Kotak Mahindra Mutual Fund 4295974 | 6 | ₹0.08 Cr |
 | LKP Securities 98245 | 1 | ₹0.00 Cr |
@@ -387,7 +388,7 @@ for those accounts — the buy prices, not another holding statement.
 The family's own investment register already covers part of it: `npm run reconcile:register`
 measures which, in `docs/REGISTER-RECONCILIATION.md`.
 
-**AND CAUSE A CANNOT RAISE NAV.** Those rows are already in the ₹1,095.66 Cr at their
+**AND CAUSE A CANNOT RAISE NAV.** Those rows are already in the ₹1,103.25 Cr at their
 statement marks. Supplying their cost raises invested capital, lowers the reported return on
 cost, and leaves NAV where it is. NAV rises only on B and B2 — the holdings that are absent or not valued.
 
@@ -404,8 +405,8 @@ is NAMED rather than plugged: no step below is fitted to make the arithmetic wor
 | less: lines a statement reports as a quantity this book does not value | −₹135.69 Cr | ₹1,103.18 Cr | section D — on a statement, but as a quantity with no value: a depository's last-movement rate, a face value, a transaction tape with no holding statement |
 | less: a line the review counts twice | −₹0.20 Cr | ₹1,102.98 Cr | `Credit Fair-K M Global Credit Private Limited` — on the `Private Investments` tab and again inside the review's own 15% K M Global credit line on its Debt tab, which the book carries once (C0) |
 | **What the book would carry on those four adjustments alone** | | **₹1,102.98 Cr** | |
-| **What the book actually carries (ex-promoter)** | | **₹1,095.66 Cr** | |
-| **Residual** | | **−₹7.31 Cr** | see below |
+| **What the book actually carries (ex-promoter)** | | **₹1,103.25 Cr** | |
+| **Residual** | | **+₹0.27 Cr** | see below |
 
 ### F1. The part of the residual where the money LEFT, and is not a price
 
