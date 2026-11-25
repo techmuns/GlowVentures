@@ -34,20 +34,12 @@
   {
    "code": "security-name-from-isin",
    "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
-  },
-  {
-   "code": "security-name-from-isin",
-   "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
-  },
-  {
-   "code": "security-name-from-isin",
-   "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
   }
  ],
  "holdings": [
   {
    "security": "SWAPECO SOLUTIONS PRIVATE LIMITED - 0.01% PRE SERIES A PREF 01SP45",
-   "securityKey": "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45",
+   "securityKey": "swapeco-solutions",
    "isin": "INE2DT103015",
    "symbol": null,
    "printedSecurity": "SWAPECO SOLUTIONS PRIVATE LIMITED",

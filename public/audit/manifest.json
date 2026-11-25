@@ -7120,7 +7120,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 4,
+  "warnings": 3,
   "fileKey": "icici-bank-nsdl-demat-49794950-2026-10-27-transaction-statement",
   "label": "ICICI Bank (NSDL demat) · 49794950 · transaction-statement",
   "fy": "2026-10-27",
@@ -13711,7 +13711,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 6,
+  "warnings": 4,
   "fileKey": "hdfc-bank-nsdl-demat-67786547-2026-08-29-holdings",
   "label": "HDFC Bank (NSDL demat) · 67786547 · holdings",
   "fy": "2026-08-29",
@@ -13741,7 +13741,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 6,
+  "warnings": 4,
   "fileKey": "hdfc-bank-nsdl-demat-67786137-2026-08-29-holdings",
   "label": "HDFC Bank (NSDL demat) · 67786137 · holdings",
   "fy": "2026-08-29",
@@ -15134,7 +15134,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 4,
+  "warnings": 3,
   "fileKey": "icici-bank-nsdl-demat-49794950-2026-11-03-transaction-statement",
   "label": "ICICI Bank (NSDL demat) · 49794950 · transaction-statement",
   "fy": "2026-11-03",
@@ -15932,7 +15932,7 @@
    "pages"
   ],
   "status": "ok",
-  "warnings": 3,
+  "warnings": 2,
   "fileKey": "icici-bank-nsdl-demat-36773776-2026-03-13-transaction-statement",
   "label": "ICICI Bank (NSDL demat) · 36773776 · transaction-statement",
   "fy": "2026-03-13",

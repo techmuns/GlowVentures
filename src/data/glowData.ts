@@ -34550,6 +34550,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "swapeco-solutions",
     "security": "Swapeco Solutions Private Limited",
     "symbol": null,
+    "isin": "INE2DT103015",
     "accountId": "review-bharat-jaisinghani-family-trust-2",
     "memberId": null,
     "sector": "Unclassified",
@@ -34627,6 +34628,7 @@ export const BOOK_POSITIONS: Position[] = [
     "securityKey": "swapeco-solutions",
     "security": "Swapeco Solutions Private Limited",
     "symbol": null,
+    "isin": "INE2DT103015",
     "accountId": "review-bharat-jaisinghani-family-trust-3",
     "memberId": null,
     "sector": "Unclassified",
@@ -51606,7 +51608,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-67786547",
-    "securityKey": "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45",
+    "securityKey": "swapeco-solutions",
     "kind": "unvalued",
     "reviewLine": "Swapeco Solutions Private Limited",
     "security": "SWAPECO SOLUTIONS PRIVATE LIMITED - 0.01% PRE SERIES A PREF 01SP45",
@@ -51615,7 +51617,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-67786137",
-    "securityKey": "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45",
+    "securityKey": "swapeco-solutions",
     "kind": "unvalued",
     "reviewLine": "Swapeco Solutions Private Limited",
     "security": "SWAPECO SOLUTIONS PRIVATE LIMITED - 0.01% PRE SERIES A PREF 01SP45",

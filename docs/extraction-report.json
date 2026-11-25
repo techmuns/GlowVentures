@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-25T11:39:41.864Z",
+  "generatedAt": "2026-11-25T12:57:35.195Z",
   "summary": {
     "documents": 510,
     "parsed": 500,
@@ -678460,7 +678460,7 @@
     },
     {
       "security": "SWAPECO SOLUTIONS PRIVATE LIMITED - 0.01% PRE SERIES A PREF 01SP45",
-      "securityKey": "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45",
+      "securityKey": "swapeco-solutions",
       "quantity": 347,
       "owners": [
         "bharat-jaisinghani-family-trust-2",

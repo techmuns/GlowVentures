@@ -26,10 +26,6 @@
   {
    "code": "owner-from-account-number",
    "detail": "this report does not print the client name where it can be read; taken from other statements for ICICI Bank (NSDL demat) account 36773776, which all name Aarti Jaisinghani"
-  },
-  {
-   "code": "security-name-from-isin",
-   "detail": "the export names each trade by its symbol; named as a statement in this drop prints the symbol's ISIN: BLSINT → BLS INTERNATIONAL SERVICES LIMITED; POLI → POLYCAB INDIA LIMITED - EQ"
   }
  ],
  "holdings": [],

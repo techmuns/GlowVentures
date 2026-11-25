@@ -35,7 +35,7 @@ export const REVIEW_PRIVATE_JOIN = [
   { line: /^Zenith$/, keys: ["zenith-leisure-holidays"], why: "₹1 Cr ÷ 32,791 shares = ₹305 a share" },
   { line: /^Radiant$/, keys: ["radiant-innovative-manufacturing"], why: "₹1 Cr ÷ 71,400 shares = ₹140 a share" },
   { line: /^Electromech Infraprojects/, keys: ["electromech-infraprojects"], why: "₹5 Cr ÷ 3,78,788 shares = ₹132 a share" },
-  { line: /^Swapeco Solutions Private Limited$/, keys: ["swapeco-solutions", "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45"], why: "347 Pre-Series-A CCPS per family trust, ₹1.35 Cr each on the review's member summary; the 14-Nov branch-portal statement, read natively, names the scrip in full" },
+  { line: /^Swapeco Solutions Private Limited$/, keys: ["swapeco-solutions"], why: "347 Pre-Series-A CCPS per family trust, ₹1.35 Cr each on the review's member summary; the 14-Nov statement prints the scrip in full, folded onto the book's clipped `swapeco-solutions` key (its only ISIN) by KEY_ALIASES" },
   { line: /^Blue Ashva Varenya Account$/, keys: ["blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability"], why: "the fund's own name, VARENYA, on both" },
   { line: /^Onix Renewable$/, keys: ["onix-renewable"], why: "the company's name on both" },
   // The review line's own key first (its holder entry names none), then the

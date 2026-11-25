@@ -965,6 +965,12 @@ function backfillSecurityNames(docs) {
   let renamed = 0;
   for (const d of docs) {
     if (isScanned(d)) continue;
+    // Idempotent on a carried document: it already holds this pass's naming note
+    // from the run that wrote the archive, so drop it and let the pass below add
+    // it back exactly once (a carried doc keeps `securityNameSource: "isin"`, so
+    // the note was otherwise appended on every extraction — `nameScannedHoldings`
+    // does the same for scans).
+    d.warnings = (d.warnings ?? []).filter((w) => w.code !== "security-name-from-isin");
     for (const h of d.holdings ?? []) {
       if (!h.isin) continue;
       const fuller = [...(byIsin.get(h.isin) ?? [])].filter((n) =>

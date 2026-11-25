@@ -737,17 +737,23 @@ The clean half of the drop lands:
   `BENEFICIAL_OWNER_BY_DP_ACCOUNT` — the fourth `BOOK_POLYCAB` row, and the other
   half of the Aarti + trust Polycab pair (task #11).
 - **the two Swapeco trust statements** (67786547/67786137) refresh to 14 Nov; read
-  natively they name the scrip in full, so the review join and superseded key move
-  to `swapeco-solutions-…-01sp45` (the holding stays par, ₹0, on the review's value).
+  natively they name the scrip in full, which folds back onto the book's clipped
+  `swapeco-solutions` key (its only ISIN) via `KEY_ALIASES`, so the review join and
+  superseded key stay `swapeco-solutions` (the holding stays par, ₹0, on the review's value).
 
-Six of Ankita's listed stocks print under a verbose depository scrip name
-(`ICICI BANK LIMITED-NEW EQ SH WITH FV RS 2…`, Karur Vysya likewise) or a longer
-spelling (LIC, Suprajit, Transport Corp, Poojaa) than the book's established key
-for the **same ISIN** — one company would otherwise split into two identities.
-Each folds onto the key the book already carries via `KEY_ALIASES` in
-`shared/securityKey.mjs`, ISIN-verified against 30–39 other audits; the committed
-archive is re-derived (`npm run extract`) so the fold is baked, not a render-time
-patch. The demat key-uniqueness check is green.
+Eight holdings print under a verbose depository scrip name or a longer spelling
+than the book's established key for the **same ISIN** — one company would otherwise
+split into two identities. Six are Ankita's listed stocks
+(`ICICI BANK LIMITED-NEW EQ SH WITH FV RS 2…`, Karur Vysya, LIC, Suprajit, Transport
+Corp, Poojaa); the other two are Motilal Oswal Financial Services (clean on Ankita's
+demat, verbose on the Motilal tape) and the Swapeco CCPS above. Each folds onto the
+key the book already carries via `KEY_ALIASES` in `shared/securityKey.mjs`,
+ISIN-verified against the baseline; the committed archive is re-derived
+(`npm run extract`) so the fold is baked, not a render-time patch. The demat
+key-uniqueness check and the publication contract's `SECURITY_SPLIT` gate are green.
+`backfillSecurityNames` now drops its own `security-name-from-isin` note before
+re-adding it, so a carried outlined-text statement no longer accrues a duplicate
+each extraction and the archive regenerates byte-identically (the `statements` CI gate).
 
 Held for a focused follow-up: **Bharat's own 22025655** (his 44-holding book) and
 the six scanned transaction tapes. Its 14 Nov values overlap the MOPWM review

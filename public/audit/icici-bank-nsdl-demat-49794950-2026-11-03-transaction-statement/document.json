@@ -30,10 +30,6 @@
   {
    "code": "owner-from-account-number",
    "detail": "this report does not print the client name where it can be read; taken from other statements for ICICI Bank (NSDL demat) account 49794950, which all name Ajay Jaisinghani"
-  },
-  {
-   "code": "security-name-from-isin",
-   "detail": "the export names each trade by its symbol; named as a statement in this drop prints the symbol's ISIN: YASHHV → YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/; SMARTWORKS → SMARTWORKS COWORKING SPACES LIMITED - EQ; INA → INSOLATION ENERGY LIMITED - EQ NEW FV RE.1/; EMAIN → EMA PARTNERS INDIA LIMITED - EQ NEW FV RS 5/; AXISBANK → AXIS BANK EQ; SBIN → SBI - EQ; ICICIBANK → ICICI BANK-EQ; CUB → CITY UNION BANK LIMITED - EQ NEW RS. 1/; FEDERALBNK → THE FEDERAL BANK LIMITED - EQ NEW FV RS.2/"
   }
  ],
  "holdings": [],
