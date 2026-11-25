@@ -680,6 +680,10 @@ accumulated debt — fixed here so the whole batch is green:
   redeemed-to-nil Liquid and Overnight funds (Stage 10qj) join `CASH_EQUIVALENT_KEYS` with a citation.
 - **private market** — the private-book counts drop Borosil's at-cost line (93 rows, ₹2,761,776,873.81;
   one fewer fund and at-cost line; cost less ₹3.75 Cr).
+- **review as private-market source** — the review's own golden counts move Borosil from carried to
+  held-elsewhere: 57 Private-Investments lines carried (was 58), 70 holder rows (was 71), 4 held
+  elsewhere (ESDS, Borosil Renewables, SOTEFIN, Credit Fair), 88 review rows (70 PI + 18). The 87-line
+  total is unchanged (the line only moved category).
 - **holding flows** and **assumed book NAV** — both derived their 49794950 fixture from a fixed date;
   rederived from the line's own as-of (now 17 Nov), and the NAV split example follows whichever demat
   still carries a priced remainder (LKP Securities 98245) now that 49794950's whole listed sleeve
