@@ -652,3 +652,16 @@ at 513 (one review row swapped for one statement row).
 pass; `accounts-table` ties and carries 49794950 at **₹120.64 Cr** as on 2026-11-17 (+₹11.34 Cr). Total
 **₹1,103.25 Cr** (listed ₹827.07 Cr, private ₹276.18 Cr) — **+₹7.59 Cr**, exactly Borosil's ₹11.34 Cr
 listed mark less its ₹3.75 Cr cost, with no double-count.
+
+The batch's first CI run (the Stage 10qg/10qi ICICI NSDL Statement-of-Account documents had never
+been through `statements:verify`) failed the publication contract on those movement ledgers:
+`SECURITY_CONFLICT`/`SECURITY_SPLIT` on a locked-in lot's own depository ISIN (Insolation
+INE0LGX01016 beside the beneficiary INE0LGX01024) and the depository's furniture-named keys, and
+`EMPTY_EXTRACTION` on a dormant period block. A depository MOVEMENT LEDGER (`reportType:
+demat-transactions` — the NSDL SoA and the Motilal CDSL tape) is provenance, kept out of the book's
+canonical securityKey→ISIN map (Stage 10qi); `scripts/ingest/lib/publication.mjs` now treats it like
+a held-demat-share row — `isMovementLedger` takes its rows out of the identity map and off the
+split/conflict and empty-extraction checks, while every other contract (read gap, dates, cross-account)
+still applies. `publication.test.mjs` gains two cases proving the exemption is scoped to the ledger
+(a holdings report with the same conflict or emptiness still fails). `test:statements` (58) and
+`statements:verify` (verified, 0 issues) pass.

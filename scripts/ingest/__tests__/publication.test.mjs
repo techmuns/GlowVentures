@@ -4,7 +4,7 @@ import fs from 'node:fs';
 import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { spawnSync } from 'node:child_process';
-import { makeDocument, makeHolding, deriveDocument } from '../lib/document.mjs';
+import { makeDocument, makeHolding, makeTransaction, deriveDocument } from '../lib/document.mjs';
 import { assessPublication, digest, stable, archiveRevision, documentRevision, documentEvidence, positionEvidence } from '../lib/publication.mjs';
 import { sourceFiles, duplicateBytes } from '../prepare-delivery.mjs';
 import { checkSeal, commitDelivery } from '../publish-delivery.mjs';
@@ -133,6 +133,35 @@ test('an AMC folio may name a fund another account holds under a different key, 
   const sameAccount = fund({ docKey: 'hdfc-456-2026-11-03', accountNo: '456', asOf: '2026-11-03' });
   sameAccount.holdings[0].securityKey = 'a-second-name';
   assert.ok(has(assess([folio, sameAccount], [folio]), 'SECURITY_SPLIT'));
+});
+test('a depository movement ledger is provenance: lock-in variant ISINs and furniture keys do not trip the identity contract, but a holdings report with the same conflict still does (Stage 10ql)', () => {
+  const tx = (o) => ({ ...makeTransaction({ date: o.date, side: o.side, security: o.security }), securityKey: o.securityKey, isin: o.isin });
+  // The canonical holding statement establishes each security's key and ISIN.
+  const insolation = doc({ docKey: 'icici-49-2026-11-17-holdings', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2026-11-17' });
+  insolation.holdings[0].security = 'Insolation Energy Limited'; insolation.holdings[0].securityKey = 'insolation-energy'; insolation.holdings[0].isin = 'INE0LGX01024';
+  const axis = doc({ docKey: 'icici-49-axis-2026-11-17-holdings', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2026-11-17' });
+  axis.holdings[0].security = 'Axis Bank'; axis.holdings[0].securityKey = 'axis-bank'; axis.holdings[0].isin = 'INE238A01034';
+  // The depository's own Statement of Account files the locked-in lot under the SAME
+  // key but the depository's distinct lock-in ISIN, and a furniture-named key under an
+  // ISIN the book keys cleanly. Neither is a canonical double-count.
+  const ledger = doc({ docKey: 'icici-49-2026-11-17-demat-transactions', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2026-11-17',
+    reportType: 'demat-transactions', holdings: [], transactions: [
+      tx({ date: '2026-11-10', side: 'receipt', security: 'Insolation Energy Limited', securityKey: 'insolation-energy', isin: 'INE0LGX01016' }),
+      tx({ date: '2026-11-11', side: 'receipt', security: 'Axis Bank Limited - EQ NE FV Rs. 2/', securityKey: 'axis-bank-limited-eq-ne', isin: 'INE238A01034' }),
+    ] });
+  assert.equal(assess([insolation, axis, ledger], [insolation, axis]).decision, 'verified');
+  // Scoped to the movement ledger, not a blanket disable: the same key under a new
+  // ISIN on a HOLDINGS report is still a conflict.
+  const renamed = doc({ docKey: 'icici-49-2026-11-18-holdings', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2026-11-18' });
+  renamed.holdings[0].security = 'Insolation Energy Limited'; renamed.holdings[0].securityKey = 'insolation-energy'; renamed.holdings[0].isin = 'INE0LGX01016';
+  assert.ok(has(assess([insolation, renamed], [insolation]), 'SECURITY_CONFLICT'));
+});
+test('a dormant period block of a depository movement ledger is not an empty extraction; an empty holdings report still is (Stage 10ql)', () => {
+  const emptyLedger = doc({ docKey: 'icici-49-2019-03-31-demat-transactions', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2019-03-31',
+    reportType: 'demat-transactions', holdings: [], transactions: [] });
+  assert.ok(!has(assess([doc(), emptyLedger]), 'EMPTY_EXTRACTION'));
+  const emptyHoldings = doc({ docKey: 'icici-49-2019-03-31-holdings', provider: 'ICICI Bank (NSDL demat)', accountNo: '49', asOf: '2019-03-31', holdings: [] });
+  assert.ok(has(assess([doc(), emptyHoldings]), 'EMPTY_EXTRACTION'));
 });
 test('a sealed statement re-opened with a reordered password list is not a change', () => {
   const sealed = n => { const d = doc({ docKey: 'sealed-1-2026-10-01', accountNo: '1', holdings: [], totals: {} }); d.warnings = [{ code: 'pdf-encrypted', detail: `opened with GLOW_PDF_PASSWORDS entry #${n}` }]; return d; };
