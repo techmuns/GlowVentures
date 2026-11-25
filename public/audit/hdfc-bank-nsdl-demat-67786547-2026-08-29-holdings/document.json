@@ -30,15 +30,27 @@
   {
    "code": "value-is-face-value-par",
    "detail": "1 holding(s) carry units and NO market value: the implied price is exactly a face-value denomination with no paise, on a name that declares none. A depository records the value a security was allotted at where it has no price for it, and multiplying by that produces a valuation nobody struck. Rows: SWAPECO SOLUTIONS PRIVATE LIMITED (347 at 100.0000)."
+  },
+  {
+   "code": "security-name-from-isin",
+   "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
+  },
+  {
+   "code": "security-name-from-isin",
+   "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
+  },
+  {
+   "code": "security-name-from-isin",
+   "detail": "this report clips security names to the column width; the fuller name printed against the same ISIN elsewhere in this drop is used for the key, and what this document printed is kept in `printedSecurity`."
   }
  ],
  "holdings": [
   {
-   "security": "SWAPECO SOLUTIONS PRIVATE LIMITED",
-   "securityKey": "swapeco-solutions",
+   "security": "SWAPECO SOLUTIONS PRIVATE LIMITED - 0.01% PRE SERIES A PREF 01SP45",
+   "securityKey": "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45",
    "isin": "INE2DT103015",
    "symbol": null,
-   "printedSecurity": null,
+   "printedSecurity": "SWAPECO SOLUTIONS PRIVATE LIMITED",
    "assetClass": "Unlisted",
    "providerSector": null,
    "manager": null,
@@ -98,7 +110,7 @@
  "openLots": [],
  "positionsAsOf": null,
  "dematBalances": [],
- "securityNameSource": null,
+ "securityNameSource": "isin",
  "excludedFromBook": null,
  "schemeHoldings": [],
  "aifEarnings": null,

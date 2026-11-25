@@ -104,13 +104,18 @@ import { faceValueBasis, assetClassOf } from "./nsdlDemat.mjs";
 export const PROVIDER = "HDFC Bank (NSDL demat)";
 
 /**
- * The letterhead, not the whole document. `IN301549` is HDFC Bank's own NSDL DP
- * ID and it sits beside the bank's name in the footer — matching either alone
- * would claim any statement that merely mentions HDFC, which this corpus is full
- * of (Sanshi prints the investor's HDFC bank details; Transition Venture prints
- * an HDFC IFSC code).
+ * The letterhead, not the whole document. `IN301549` and `IN301151` are both
+ * HDFC Bank's own NSDL DP IDs — the family banks across two of HDFC's depository
+ * participant registrations: Ankita (67613361), the two Swapeco trusts
+ * (67786547/67786137) and the LLPs sit under IN301549; Bharat's own 22025655 and
+ * the Bharat Jaisinghani Family Trust 58094757 sit under IN301151 (its holding
+ * statement prints `DP ID IN301151` and its tape `DP: HDFC BANK LIMITED
+ * [IN301151]`). A DP ID alone would claim any statement that merely mentions HDFC,
+ * which this corpus is full of (Sanshi prints the investor's HDFC bank details;
+ * Transition Venture prints an HDFC IFSC code), so `matches` still requires the
+ * bank's own name beside it.
  */
-export const LETTERHEAD = /DP\s*ID\s*IN301549/i;
+export const LETTERHEAD = /DP\s*ID\s*IN301(?:549|151)/i;
 /**
  * The title of the native export (Ajay's DP account 10295743). It names the bank
  * and the kind of document in one line, which is what the classifier keys on —
@@ -147,6 +152,18 @@ export const BENEFICIAL_OWNER_BY_DP_ACCOUNT = {
       + "row 2) records 347 Swapeco Pre-Series-A CCPS of ₹100 face under this trust — the exact instrument "
       + "and quantity this statement prints, whose 347 × ₹100 is the ₹34,700 total it prints. The holder "
       + "line names the TRUSTEES; no Swapeco holding appears under them anywhere in the register.",
+  },
+  58094757: {
+    owner: "Bharat Jaisinghani Family Trust",
+    via: "the holder line names the TRUSTEES (AJAY T JAISINGHANI, AARTI AJAY JAISINGHANI) at Ajay's own "
+      + "address, exactly as 67786547 and 67786137 do, so this is one of the family's trust accounts held "
+      + "under its trustees, not Ajay's own. Those two are the numbered Trust 2 and Trust 3; the third family "
+      + "trust — the unnumbered `Bharat Jaisinghani Family Trust`, which the family's own investment register "
+      + "and 30 June review both name as a holder in its own right (`shared/owners.mjs`) — is the one left, and "
+      + "its Motilal Oswal demat 1201090032387399 is attributed the same way (trustees on the holder line, "
+      + "`BENEFICIAL_OWNER_BY_CLIENT_ID` in `providers/motilalDemat.mjs`). Its single holding here, 21,50,100 "
+      + "Polycab shares, is the family's promoter block (ring-fenced to /polycab). Filing a trust's promoter "
+      + "block under a person would be wrong as tax, as estate planning and on screen (`shared/owners.mjs`).",
   },
 };
 
@@ -214,7 +231,7 @@ export function extract({ grid, meta = {} }) {
    * on, so it gets the coordinates; the OCR path below never sees this page.
    */
   if (grid?.textSource !== "ocr" && /Holding\s+Statement\s+as\s+on/i.test(text)
-    && (grid?.pages ?? []).some((p) => (p.rows ?? []).some((r) => itemsOfRow(r).some((c) => /^Company\s*Name$/i.test(c.text))))) {
+    && (grid?.pages ?? []).some((p) => (p.rows ?? []).some((r) => isHeaderRow(itemsOfRow(r))))) {
     return readPrintedStatement({ grid, text, source, accountNo, owner, asOf, warnings });
   }
 
@@ -371,19 +388,60 @@ function readPrintedStatement({ grid, text, source, accountNo, owner, asOf, warn
     warn(warnings, code, detail);
     return { accountNo, owner, asOf, holdings: [], status: "failed", warnings };
   };
+  // ── find the holdings table ACROSS pages ───────────────────────────────────
+  // The column header sits on the first page and `Total Valuation` on the last;
+  // between them the holdings flow page to page with only the page's timestamp/URL
+  // furniture at each break (no repeated header). Matching header AND total on ONE
+  // page — all a single-page LLP statement needs — would skip every page of a
+  // multi-page statement (Ankita's 32 lines run across three), so the span is
+  // found across pages and each page reads the rows that fall inside it.
+  const FURNITURE = (r) => r.items.some((c) => /branchdebos|kcsmain\.aspx/i.test(c.text))
+    || (r.items.length === 1 && /^\d{1,2}\s*\/\s*\d{1,2}$/.test(r.items[0].text));
+  const paged = (grid?.pages ?? []).map((page, pi) => ({ pi, rows: (page.rows ?? []).map((r) => ({ y: r.y, items: itemsOfRow(r) })) }));
+  // The scrip column's left edge, from its heading. A one-line statement prints it
+  // as a single `Scrip Type` item; a multi-page one wraps it to `Scrip` over `Type`
+  // on two rows — the left edge is the same either way, and the scrip cells sit on
+  // or right of it.
+  const scripX = paged.flatMap((p) => p.rows).flatMap((r) => r.items).find((c) => /^Scrip(?:\s*Type)?$/i.test(c.text))?.x ?? null;
+  let headerPi = -1, headerRow = -1, totalPi = -1, totalRow = -1;
+  for (const p of paged) {
+    if (headerPi < 0) {
+      const h = p.rows.findIndex((r) => isHeaderRow(r.items));
+      if (h >= 0) { headerPi = p.pi; headerRow = h; }
+    }
+    const t = p.rows.findIndex((r) => r.items.some((c) => /Total\s+Valuation/i.test(c.text)));
+    if (t >= 0) { totalPi = p.pi; totalRow = t; }
+  }
+  if (scripX == null || headerPi < 0 || totalPi < headerPi || (totalPi === headerPi && totalRow <= headerRow)) {
+    return fail("no-holding-rows", "no table row on this statement carried an ISIN. Nothing is read.");
+  }
   const records = [];
-  for (const [pi, page] of (grid?.pages ?? []).entries()) {
-    const rows = (page.rows ?? []).map((r) => ({ y: r.y, items: itemsOfRow(r) }));
-    const scripX = rows.flatMap((r) => r.items).find((c) => /^Scrip$/i.test(c.text))?.x ?? null;
-    const headerAt = rows.findIndex((r) => r.items.some((c) => /^Company\s*Name$/i.test(c.text)));
-    const stopAt = rows.findIndex((r) => r.items.some((c) => /Total\s+Valuation/i.test(c.text)));
-    if (scripX == null || headerAt < 0 || stopAt < headerAt) continue;
-    const table = rows.slice(headerAt + 1, stopAt).filter((r) => !r.items.some((c) => /^(Type|Rate)$/i.test(c.text)));
+  for (const p of paged) {
+    if (p.pi < headerPi || p.pi > totalPi) continue;
+    const from = p.pi === headerPi ? headerRow + 1 : 0;
+    const to = p.pi === totalPi ? totalRow : p.rows.length;
+    // The `Type`/`Rate`/`Value` continuation header rides one line under the main
+    // header on the first page; furniture is the timestamp/URL line at each break.
+    // Drop furniture, a `Pledge a/c` (or any other) sub-section's `Account Type :`
+    // line, and that section's own repeated column header — whether it prints as one
+    // header row or wraps into `Company`/`Name`, `Scrip`/`Type`, `Market`/`Rate`
+    // fragment rows — so none of it bleeds into the nearest holding's name.
+    const table = p.rows.slice(from, to).filter((r) => !FURNITURE(r)
+      && !r.items.some((c) => /Account\s*Type/i.test(c.text))
+      && !(r.items.length > 0 && r.items.every((c) => HEADER_WORD.test(c.text) || /^\d{1,3}$/.test(c.text))));
     const own = table.filter((r) => r.items.some((c) => ISIN_ITEM.test(c.text)))
-      .map((r) => ({ page: pi + 1, y: r.y, isin: r.items.find((c) => ISIN_ITEM.test(c.text)).text, name: [], scrip: [], figures: [], status: null }));
+      .map((r) => ({ page: p.pi + 1, y: r.y, isin: r.items.find((c) => ISIN_ITEM.test(c.text)).text, name: [], scrip: [], figures: [], status: null }));
     for (const r of table) {
+      // One holding's name and scrip wrap onto the lines ABOVE and BELOW its ISIN
+      // row, so a line joins the record nearest it in y — within this page, where
+      // the y's are comparable. A wrap that spilled over a page break has no record
+      // on its own page and is dropped (its figures are on the ISIN row regardless,
+      // and the printed-total check below is the witness that none were lost).
       const rec = own.reduce((best, c) => (!best || Math.abs(c.y - r.y) < Math.abs(best.y - r.y) ? c : best), null);
-      if (!rec) return fail("figure-without-isin", `page ${pi + 1} prints a table line above any ISIN. Nothing is read.`);
+      if (!rec) {
+        if (r.items.some((c) => FIGURE_ITEM.test(c.text))) return fail("figure-without-isin", `page ${p.pi + 1} prints a figure on a line above any ISIN. Nothing is read.`);
+        continue;
+      }
       for (const c of r.items) {
         if (ISIN_ITEM.test(c.text) || /^\d{1,3}$/.test(c.text)) continue;
         if (FIGURE_ITEM.test(c.text)) rec.figures.push(c.text);
@@ -494,6 +552,13 @@ const ISIN_ITEM = /^IN[0-9A-Z]{9}[0-9]$/;
 /** A printed figure: grouped digits with decimals, nothing else in the item. */
 const FIGURE_ITEM = /^[\d,]+\.\d+$/;
 /**
+ * A column-header label, however the heading wraps. A row made up only of these
+ * (plus a stray serial number) is a header or a wrapped fragment of one — a
+ * `Pledge a/c` sub-section repeats the whole band mid-statement — and carries no
+ * holding; a data row always has an ISIN and its figures, which are not labels.
+ */
+const HEADER_WORD = /^(?:Sr\.?\s*No\.?|ISIN|Company(?:\s*Name)?|Name|Scrip(?:\s*Type)?|Type|Market(?:\s*Value)?|Rate|Value|Balance|Status)$/i;
+/**
  * How far a right-aligned figure's right edge may sit from its heading's. The
  * statement's own figures sit within 0.1pt; the slack is wide enough for a
  * renderer's rounding and far narrower than the 75pt between two columns.
@@ -505,6 +570,16 @@ const itemsOfRow = (row) =>
     .map((c) => ({ x: c.x ?? 0, width: c.width ?? 0, text: String(c.text ?? "").trim() }))
     .filter((c) => c.text)
     .sort((a, b) => a.x - b.x);
+
+/**
+ * The holdings table's header row, however the column labels wrap. It always
+ * carries a lone `ISIN` and a lone `Balance`; `Company Name` and `Scrip Type`
+ * sit on it as one item, wrap to two rows, or split into `Company`/`Name` and
+ * `Scrip`/`Type` depending on the column widths a long value forces (Polycab's
+ * `169771,89,600.000` splits them; Ankita's longest value does not). So neither
+ * `Company Name` nor `Scrip Type` is a reliable anchor — `ISIN` and `Balance` are.
+ */
+const isHeaderRow = (items) => items.some((c) => /^ISIN$/i.test(c.text)) && items.some((c) => /^Balance$/i.test(c.text));
 
 /** The header row on one page: each label's left and right edge, or null. */
 function nativeHeaderOf(page) {

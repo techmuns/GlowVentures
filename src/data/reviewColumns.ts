@@ -26811,6 +26811,7 @@ export const REVIEW_COLUMN_DATA: ReviewColumnData = {
   "radiant-innovative-manufacturing": "radiant",
   "electromech-infraprojects": "electromech infraprojects pvt ltd",
   "swapeco-solutions": "swapeco solutions private limited",
+  "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45": "swapeco solutions private limited",
   "blue-ashva-varenya-fund-bavf-ser20-c6-restricted-transferability": "blue ashva varenya account",
   "onix-renewable": "onix renewable",
   "al-trust-karban-envirotech-ruv-nilesh-angelist": "al trust karban envirotech ruv nilesh angelist",

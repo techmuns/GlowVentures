@@ -284,7 +284,7 @@ export const SUPERSEDED = [
   { accountId: "sky-capital-rising-titans-fund-SKY003", securityKey: "sky-capital-rising-titans-fund-hudle-class-a1", kind: "unvalued" },
   { accountId: "sky-capital-rising-titans-fund-SKY003", securityKey: "sky-capital-rising-titans-fund-ted-class-a2", kind: "unvalued" },
   ...["SKY022", "SKY023", "SKY024"].map((n) => ({ accountId: `sky-capital-rising-titans-fund-${n}`, securityKey: "sky-capital-rising-titans-fund-oncare-class-a3", kind: "unvalued" })),
-  ...["67786547", "67786137"].map((n) => ({ accountId: `hdfc-bank-nsdl-demat-${n}`, securityKey: "swapeco-solutions", kind: "unvalued" })),
+  ...["67786547", "67786137"].map((n) => ({ accountId: `hdfc-bank-nsdl-demat-${n}`, securityKey: "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45", kind: "unvalued" })),
   { accountId: "baring-private-equity-india-fund-AIFM_BPEPF6_0584", securityKey: "baring-private-equity-india-fund-6-class-a1", kind: "position" },
   ...["37702", "60117"].map((n) => ({ accountId: `360-one-private-wealth-${n}`, securityKey: "360-one-special-opportunities-fund-series-8-class-a3-aif-category-ii", kind: "position" })),
   ...["TVC262", "TVC263"].map((n) => ({ accountId: `transition-venture-capital-${n}`, securityKey: "transition-venture-capital-fund-i-class-a1", kind: "position" })),

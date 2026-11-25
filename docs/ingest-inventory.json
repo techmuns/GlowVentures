@@ -1,16 +1,16 @@
 {
-  "generatedAt": "2026-11-25T05:15:04.859Z",
+  "generatedAt": "2026-11-25T09:00:46.119Z",
   "sourceDir": "source",
   "counts": {
-    "files": 541,
-    "pdfs": 528,
+    "files": 546,
+    "pdfs": 533,
     "nonPdf": 13,
-    "classified": 453,
+    "classified": 458,
     "unclassified": 88,
     "encrypted": 50,
     "fromArchives": 413,
     "archivesExpanded": 54,
-    "pages": 2324
+    "pages": 2333
   },
   "reportTypes": [
     "holdings",
@@ -10700,6 +10700,114 @@
       "matchedBy": "equity trade book settling into IN302902-49794950"
     },
     {
+      "path": "source/november-2026-o/ANKITA_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "fileName": "ANKITA_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "bytes": 205359,
+      "size": "200.5 KB",
+      "pages": 3,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "HDFC Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": "67613361",
+      "asOfDate": "2026-11-14",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-o/BHARAT_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "fileName": "BHARAT_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "bytes": 247719,
+      "size": "241.9 KB",
+      "pages": 3,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "360 ONE Private Wealth",
+      "ownerName": null,
+      "familyGroup": null,
+      "accountNo": null,
+      "asOfDate": null,
+      "reportType": "unknown",
+      "sections": [],
+      "strategy": null,
+      "confidence": "medium",
+      "matchedBy": "360 ONE signature"
+    },
+    {
+      "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_2_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "fileName": "BHARAT_JAISINGHANI_FAMILY_TRUST_2_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "bytes": 114508,
+      "size": "111.8 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "HDFC Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": "67786547",
+      "asOfDate": "2026-11-14",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_3_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "fileName": "BHARAT_JAISINGHANI_FAMILY_TRUST_3_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "bytes": 114007,
+      "size": "111.3 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "HDFC Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": "67786137",
+      "asOfDate": "2026-11-14",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
+      "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "fileName": "BHARAT_JAISINGHANI_FAMILY_TRUST_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+      "bytes": 117230,
+      "size": "114.5 KB",
+      "pages": 1,
+      "fromArchive": false,
+      "encrypted": false,
+      "readError": null,
+      "provider": "HDFC Bank (NSDL demat)",
+      "ownerName": null,
+      "accountNo": "58094757",
+      "asOfDate": "2026-11-14",
+      "reportType": "holdings",
+      "sections": [
+        "holdings"
+      ],
+      "familyGroup": null,
+      "strategy": null,
+      "confidence": "high",
+      "matchedBy": "generic keywords"
+    },
+    {
       "path": "source/november-2026/HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "fileName": "HELIOS AJAY ACCOUNT STATEMENT FROM 6-AUG-26 TO 03-NOV-26.pdf",
       "bytes": 280671,
@@ -16309,15 +16417,24 @@
                       "corporate-action"
                     ]
                   }
+                ],
+                "unknown": [
+                  {
+                    "path": "source/november-2026-o/BHARAT_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+                    "pages": 3,
+                    "size": "241.9 KB",
+                    "confidence": "medium",
+                    "sections": []
+                  }
                 ]
               },
-              "fileCount": 11
+              "fileCount": 12
             }
           },
-          "fileCount": 11
+          "fileCount": 12
         }
       },
-      "fileCount": 11
+      "fileCount": 12
     },
     "3P Investment Managers": {
       "accounts": {
@@ -17762,6 +17879,52 @@
     },
     "HDFC Bank (NSDL demat)": {
       "accounts": {
+        "58094757": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2026-11-14": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+                    "pages": 1,
+                    "size": "114.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        },
+        "67613361": {
+          "owner": null,
+          "strategy": null,
+          "asOfDates": {
+            "2026-11-14": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-o/ANKITA_J_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+                    "pages": 3,
+                    "size": "200.5 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
+            }
+          },
+          "fileCount": 1
+        },
         "67776424": {
           "owner": null,
           "strategy": null,
@@ -17827,9 +17990,25 @@
                 ]
               },
               "fileCount": 1
+            },
+            "2026-11-14": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_3_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+                    "pages": 1,
+                    "size": "111.3 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
             }
           },
-          "fileCount": 1
+          "fileCount": 2
         },
         "67786547": {
           "owner": null,
@@ -17850,12 +18029,28 @@
                 ]
               },
               "fileCount": 1
+            },
+            "2026-11-14": {
+              "reportTypes": {
+                "holdings": [
+                  {
+                    "path": "source/november-2026-o/BHARAT_JAISINGHANI_FAMILY_TRUST_2_HOLDING_STATEMENT_AS_ON_14_NOV_2026.pdf",
+                    "pages": 1,
+                    "size": "111.8 KB",
+                    "confidence": "high",
+                    "sections": [
+                      "holdings"
+                    ]
+                  }
+                ]
+              },
+              "fileCount": 1
             }
           },
-          "fileCount": 1
+          "fileCount": 2
         }
       },
-      "fileCount": 4
+      "fileCount": 8
     },
     "Family investment register (not a statement)": {
       "accounts": {
@@ -18758,9 +18953,10 @@
       "provider": "360 ONE Private Wealth",
       "account": "(unidentified)",
       "asOf": "(unidentified)",
-      "fileCount": 11,
+      "fileCount": 12,
       "reportTypes": [
-        "corporate-action"
+        "corporate-action",
+        "unknown"
       ],
       "duplicateTypes": [
         "corporate-action"
