@@ -705,3 +705,64 @@ fixed so the batch is truly green:
   and nowhere in the consolidated projection; the suite's trade/lot cross-check excludes the
   ring-fenced block on the expected side to match.
 `test:family` (every suite, run end to end, 0 failures across 8,182 lines) and `build` (tsc + vite) pass.
+
+### Stage 10qm — the HDFC branch-portal holding reader: Ankita's demat and the Family Trust's Polycab
+
+The family's HDFC NSDL demat holdings print from the bank's branch portal
+(`branchdebos.hbctxdom.com`) as a text-layer PDF. `hdfcNsdl`'s `readPrintedStatement`
+— written for the single-page LLP statements — met the full format for the first
+time in `november-2026-o/`, and four edges it could not yet handle are fixed:
+
+- **Multi-page.** The column header sits on page 1 and `Total Valuation` on the
+  last; a per-page match skipped every page of a three-page statement. The table
+  span is now found ACROSS pages, with the timestamp/URL furniture and names that
+  wrap over a page break kept out (the printed total is still the witness).
+- **Three header-wrap variants** — `Scrip` vs `Scrip Type`, `Company Name` as one
+  item or split into `Company`/`Name` as a long value forces — anchored on the
+  always-present lone `ISIN` and `Balance`, never on a label that wraps.
+- **A `Pledge a/c` sub-section** mid-statement: its `Account Type :` line and its
+  own repeated column header are stripped, so neither bleeds into a holding's name.
+- **The second HDFC DP registration `IN301151`** added to the reader's letterhead
+  and `classify`, which also now guards `match360One` against a `360 ONE Private
+  Equity Fund` *listed as a holding* on Bharat's own statement.
+
+The clean half of the drop lands:
+
+- **Ankita Jaisinghani's HDFC NSDL demat 67613361** — a NEW account, 32 listed
+  stocks, **₹7,34,20,957.80** to the paisa of its printed total. Book
+  1,103.25 → **1,110.59 Cr**.
+- **the Bharat Jaisinghani Family Trust's HDFC NSDL demat 58094757** — its
+  **21,50,100 POLYCAB** promoter block, ring-fenced to `/polycab` and out of every
+  total, re-attributed from the trustees the page prints to the trust by
+  `BENEFICIAL_OWNER_BY_DP_ACCOUNT` — the fourth `BOOK_POLYCAB` row, and the other
+  half of the Aarti + trust Polycab pair (task #11).
+- **the two Swapeco trust statements** (67786547/67786137) refresh to 14 Nov; read
+  natively they name the scrip in full, which folds back onto the book's clipped
+  `swapeco-solutions` key (its only ISIN) via `KEY_ALIASES`, so the review join and
+  superseded key stay `swapeco-solutions` (the holding stays par, ₹0, on the review's value).
+
+Eight holdings print under a verbose depository scrip name or a longer spelling
+than the book's established key for the **same ISIN** — one company would otherwise
+split into two identities. Six are Ankita's listed stocks
+(`ICICI BANK LIMITED-NEW EQ SH WITH FV RS 2…`, Karur Vysya, LIC, Suprajit, Transport
+Corp, Poojaa); the other two are Motilal Oswal Financial Services (clean on Ankita's
+demat, verbose on the Motilal tape) and the Swapeco CCPS above. Each folds onto the
+key the book already carries via `KEY_ALIASES` in `shared/securityKey.mjs`,
+ISIN-verified against the baseline; the committed archive is re-derived
+(`npm run extract`) so the fold is baked, not a render-time patch. The demat
+key-uniqueness check and the publication contract's `SECURITY_SPLIT` gate are green.
+`backfillSecurityNames` now drops its own `security-name-from-isin` note before
+re-adding it, so a carried outlined-text statement no longer accrues a duplicate
+each extraction and the archive regenerates byte-identically (the `statements` CI gate).
+
+Held for a focused follow-up: **Bharat's own 22025655** (his 44-holding book) and
+the six scanned transaction tapes. Its 14 Nov values overlap the MOPWM review
+(Sanshi ₹20.85 Cr among them); adopting them would shift the private book off the
+review's 30 Jun valuation, which the standing rule says to prove first. The 31 Mar
+scan stands meanwhile, so nothing is lost. The 22025655 holding PDF and all six
+scanned transaction tapes are held for that follow-up; each enters `source/` —
+read into the book — as its reader and the review-reconciliation land, so the
+tapes' dated trade history then fills these holdings' cost/profit.
+
+`check:reads`, `reconcile:review` (book ₹1,110.59 Cr), `test:ingest` (golden 162),
+`build` (tsc + vite) and `test:family` pass.

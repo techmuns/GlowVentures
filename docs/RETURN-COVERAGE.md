@@ -1,6 +1,6 @@
 # Return source coverage
 
-20 of 98 accounts have verified opening values, dated external capital and a closing valuation.
+20 of 100 accounts have verified opening values, dated external capital and a closing valuation.
 
 Each account ends at its own verified valuation date. The consolidated return must not include an uncovered account’s closing value without its opening stake and cash history.
 
@@ -38,10 +38,12 @@ Historical opening NAVs come from AMFI’s [31 March 2026 published file](https:
 | Green Lantern Capital LLP | 510854 | Ankita Jaisinghani | 2026-10-06 | 2026-09-22 | Verified cash-flow coverage ends 2026-09-23; closing valuation is 2026-10-06 |
 | Green Lantern Capital LLP | 510861 | Ajay Jaisinghani | 2026-10-06 | 2026-09-22 | Verified cash-flow coverage ends 2026-09-22; closing valuation is 2026-10-06 |
 | HDFC Bank (NSDL demat) | 22025655 | Bharat Jaisinghani | 2026-03-31 | — | this custody account's statement of 2026-03-31 values nothing: it prints 38 holding(s) as quantities and carries no rate or value column at all. The units are in the archive. What values them on that date is a statement that marks the balance, such as the depository's Consolidated Account Statement. 12 of these are private-market holdings, counted under the family's consolidated review (MOPWM, 30 Jun 2026) instead |
+| HDFC Bank (NSDL demat) | 58094757 | Bharat Jaisinghani Family Trust | 2026-11-14 | — | this account's holdings are the family's ring-fenced promoter block — carried apart and shown only on its own dedicated page, out of every consolidated total — and fund units that are the depository copy of a holding counted on the owner's own fund account; nothing else is left to value here |
+| HDFC Bank (NSDL demat) | 67613361 | Ankita Jaisinghani | 2026-11-14 | — | Opening valuation and complete dated cash flows are missing |
 | HDFC Bank (NSDL demat) | 67776424 | Glowsphere LLP | 2026-10-29 | — | Held at what was paid: no valuation yet to measure a return against |
 | HDFC Bank (NSDL demat) | 67776432 | Glowterra LLP | 2026-10-29 | — | Held at what was paid: no valuation yet to measure a return against |
-| HDFC Bank (NSDL demat) | 67786137 | Bharat Jaisinghani Family Trust 3 | 2026-08-29 | — | the private-market holding this statement records is counted under the family's consolidated review (MOPWM, 30 Jun 2026), the source for private-market holdings; the statement's units stay in the archive |
-| HDFC Bank (NSDL demat) | 67786547 | Bharat Jaisinghani Family Trust 2 | 2026-08-29 | — | the private-market holding this statement records is counted under the family's consolidated review (MOPWM, 30 Jun 2026), the source for private-market holdings; the statement's units stay in the archive |
+| HDFC Bank (NSDL demat) | 67786137 | Bharat Jaisinghani Family Trust 3 | 2026-11-14 | — | the private-market holding this statement records is counted under the family's consolidated review (MOPWM, 30 Jun 2026), the source for private-market holdings; the statement's units stay in the archive |
+| HDFC Bank (NSDL demat) | 67786547 | Bharat Jaisinghani Family Trust 2 | 2026-11-14 | — | the private-market holding this statement records is counted under the family's consolidated review (MOPWM, 30 Jun 2026), the source for private-market holdings; the statement's units stay in the archive |
 | HDFC Mutual Fund | 15644806 | Ajay Jaisinghani | 2026-08-31 | 2026-08-31 | Complete through the selected date |
 | HDFC Mutual Fund | 15725046 | Aarti Jaisinghani | 2026-09-30 | 2026-09-30 | Complete through the selected date |
 | HDFC Mutual Fund | 16002141 | Ankita Jaisinghani | 2026-08-31 | 2026-08-31 | Complete through the selected date |

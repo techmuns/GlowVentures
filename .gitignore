@@ -36,3 +36,6 @@ public/statement-files/
 
 # PDF.js resources copied from the installed, locked dependency.
 public/pdf-assets/
+
+# Raw uploads parked for integration (readers/reconciliation pending); see incoming-deferred/README.md
+incoming-deferred/

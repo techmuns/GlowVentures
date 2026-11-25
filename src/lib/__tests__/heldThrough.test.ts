@@ -218,10 +218,12 @@ console.log("\n── one line per account that holds the fund, and none for one
 
 console.log("\n── the average cost is over the units that HAVE one ──");
 {
-  // The family's own screenshot: ICICI Bank read ₹438.34 — ₹94.2 L of cost on
-  // the 7,000 shares two PMS statements report, divided by 21,500 shares of
-  // which 14,500 sit in a demat that reports none. Found from the book, not
-  // typed: every company whose cost covers some of its units and not all.
+  // The family's ICICI Bank: ₹94.2 L of cost on the 7,000 shares two PMS
+  // statements report, struck over the 9,000 the look-through holds (the other
+  // 2,000 are in Ankita's 14-Nov HDFC demat, which reports no cost). The average
+  // over the costed units (₹1,346.33) exceeds the same cost struck over every
+  // unit (₹1,047.15 — the bug). Found from the book, not typed: every company
+  // whose cost covers some of its units and not all.
   let avgFails: string[] = [];
   const partial: string[] = [];
   for (const key of companyKeys) {
@@ -253,7 +255,7 @@ console.log("\n── the average cost is over the units that HAVE one ──");
   if (icici) {
     const t = measuredTotals(rowsOf(icici));
     ok(`ICICI Bank: ₹${t.avgCost!.toFixed(2)} on ${t.costedQty} of ${t.qty} shares, not ₹${(t.cost! / t.qty!).toFixed(2)}`,
-      t.avgCost! > 3 * (t.cost! / t.qty!) && !t.covers);
+      near(t.avgCost!, t.cost! / t.costedQty!, 0.01) && t.costedQty! < t.qty! && t.avgCost! > t.cost! / t.qty! && !t.covers);
   }
 }
 

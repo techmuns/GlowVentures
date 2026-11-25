@@ -184,6 +184,16 @@ function match360One(text, name) {
   // the matcher. COUNTED, and the run prints the count even at zero — see
   // `bankGuardHits`.
   if (isBankStatement(text)) { bankGuardHits.match360One += 1; return null; }
+  // AND A 360 ONE FUND IS A HOLDING ON SOMEONE ELSE'S STATEMENT — Bharat's HDFC
+  // NSDL demat 22025655 prints `360 ONE PRIVATE EQUITY FUND` as its first line,
+  // right under the account header and inside the head window below. That page is
+  // HDFC's depository document; its own letterhead decides, not a fund it lists.
+  // Stop here so ISSUER_PROVIDER_RULES files it under HDFC Bank (NSDL demat). Both
+  // strings anywhere, never within a window: Bharat's home address replaces the
+  // `HDFC BANK LIMITED CUSTODY OPERATIONS` line the custody-addressed accounts
+  // carry, so on his statement `HDFC Bank Limited` sits only in the footer, past
+  // 44 holdings and far from the `DP ID`.
+  if (/DP\s*ID\s*IN301(?:549|151)/i.test(text) && /HDFC\s+Bank\s+Limited/i.test(text)) return null;
   // A NON-STATEMENT NAMES 360 ONE TOO — as a manager the family pays and, in the
   // review, as a holding. Same reasoning as the depository guard in
   // `matchGoldstandard`: stop it here so it reaches ISSUER_PROVIDER_RULES and is
@@ -860,14 +870,19 @@ const ISSUER_PROVIDER_RULES = [
    * name. This corpus is full of documents that MENTION HDFC without being issued
    * by it — Sanshi prints the investor's HDFC bank details, Transition Venture an
    * HDFC IFSC code, and 3P's own statement names HDFC as its redemption payout
-   * bank. `IN301549` is the depository participant registration and appears only
-   * on a statement HDFC's depository arm produced.
+   * bank. `IN301549` and `IN301151` are HDFC's two depository participant
+   * registrations, and each appears only on a statement HDFC's depository arm
+   * produced — the trusts, Ankita and the LLPs under IN301549; Bharat's own
+   * 22025655 and the Bharat family trust 58094757 under IN301151.
    *
-   * Both statements this matches carry no text layer at all; their words are
-   * recovered by rendering the outlined glyphs (lib/ocr.mjs), which is why this
-   * rule can fire at all.
+   * The August 2026 trust statements this matches carry no text layer at all —
+   * their words are recovered by rendering the outlined glyphs (lib/ocr.mjs) — and
+   * the 14 November branch-portal exports carry a real one; the text reaches this
+   * rule either way, so it fires on both. (The scanned `STATEMENT OF HOLDINGS`
+   * layout prints `DP: HDFC BANK LIMITED [IN30…]`, not `DP ID IN30…`, so it goes to
+   * the rule below, not this one.)
    */
-  [/DP\s*ID\s*IN301549[\s\S]{0,4000}?HDFC\s+Bank\s+Limited/i, "HDFC Bank (NSDL demat)"],
+  [/^(?=[\s\S]*DP\s*ID\s*IN301(?:549|151))(?=[\s\S]*HDFC\s+Bank\s+Limited)/i, "HDFC Bank (NSDL demat)"],
   /**
    * …AND THE SAME BANK'S NATIVE EXPORT, which prints neither `IN301549` nor
    * `HDFC Bank Limited` on its first page. Its title names the bank AND the

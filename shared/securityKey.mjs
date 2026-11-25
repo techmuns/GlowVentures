@@ -335,6 +335,27 @@ const KEY_ALIASES = Object.freeze({
   // are a reviewed pairing the book already carries under their verbose depository
   // keys (`shared/reviewHolders.mjs`); the tape joins the equity to that same key by
   // ISIN (`motilalTapeKeys.mjs`) rather than re-keying the established pairing here.
+  // Ankita's 14-Nov HDFC NSDL branch-portal statement (account 67613361, Stage 10qm)
+  // prints six listed holdings under a verbose depository scrip name or a longer
+  // spelling than the book's established key for the same ISIN — each the one
+  // security the book already carries on another demat, kept under the clean key so
+  // one ISIN is not filed under two keys (the demat key-uniqueness check).
+  "icici-bank-limited-new-eq-sh-with-fv-rs-2-after-sub-division": "icici-bank",                   // INE090A01021
+  "the-karur-vysya-bank-limited-new-eq-sh-with-fv-re-2-after-sub-division": "karur-vysya-bank",   // INE036D01028
+  "suprajit-engineering-limited-re-1-eq-new-f-v": "suprajit-engineering",                         // INE399C01030
+  "transport-corporation-of-india-limited-new": "transport-corp-of-india",                        // INE688A01022
+  "life-insurance-corporation-of-india": "life-insurance-corp-of-india",                          // INE0J1Y01017
+  "poojaa-precision-engg": "poojaa-precision-engineering",                                        // INE288301026 — the book's established Goldstandard key is the longer spelling
+  // Two further same-ISIN folds the publication contract (SECURITY_SPLIT) needs on
+  // this batch, each ISIN-verified against the book's baseline. Ankita's demat
+  // names Motilal Oswal Financial Services (INE338I01027) cleanly; the book already
+  // carries that ISIN under the verbose depository spelling on the Motilal demat
+  // tape, so the tape's key folds to the clean one. And the two trusts' 14 Nov
+  // statements print the Swapeco CCPS scrip (INE2DT103015) in full, where the book
+  // carries it clipped to `swapeco-solutions` (its only ISIN — Bharat's own equity
+  // keeps its own key), so the full spelling folds back to the clipped key.
+  "motilal-oswal-financial-services-limited-equity-shares-of-re-1-after-split": "motilal-oswal-financial-services",  // INE338I01027
+  "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45": "swapeco-solutions",          // INE2DT103015
 });
 
 /**

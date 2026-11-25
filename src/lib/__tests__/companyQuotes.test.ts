@@ -89,10 +89,12 @@ assert.equal(UPSTOX_ISIN_SYMBOLS["INE24OJ01011"], undefined, "the retired ISIN i
 assert.ok(buildpro.every((p) => quoteSymbolFor(p) === "BUILDPRO"), "the held name still reaches its quote");
 assert.equal(UPSTOX_INSTRUMENTS.JSWDULUX.key, "NSE_EQ|INE133A01029");
 assert.equal(UPSTOX_SECURITY_SYMBOLS["jsw-dulux"], "JSWDULUX", "the fund-disclosed company keeps its quote");
-// …and a statement that prints neither ISIN nor NSE symbol reaches its BSE SME
-// listing through a cited alias, and is identified by that listing's ISIN.
+// …and a BSE SME company with no NSE listing is quoted on its BSE listing. The
+// adviser's statements print neither ISIN nor NSE symbol and reached it through a
+// cited alias; Ankita's 14-Nov HDFC demat (Stage 10qm) prints the ISIN INE288301026,
+// which the shared key now carries across the whole set — still with no NSE symbol.
 const poojaa = BOOK_POSITIONS.filter((p) => p.securityKey === "poojaa-precision-engineering");
-assert.ok(poojaa.length > 0 && poojaa.every((p) => !p.isin && !symbolFor(p)));
+assert.ok(poojaa.length > 0 && poojaa.every((p) => p.isin === "INE288301026" && !symbolFor(p)));
 assert.ok(poojaa.every((p) => quoteSymbolFor(p) === "BSE:PPEL" && moveSymbolFor(p) === "BSE:PPEL"));
 assert.equal(UPSTOX_INSTRUMENTS["BSE:PPEL"].key, "BSE_EQ|INE288301026");
 assert.ok(poojaa.every((p) => listingIsinFor(p) === "INE288301026"));
