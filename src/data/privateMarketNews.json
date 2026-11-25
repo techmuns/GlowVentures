@@ -3,11 +3,11 @@
  "funding": {
   "source": "https://inc42.com/tag/funding-galore/",
   "via": "https://glow-central-research.tech-441.workers.dev/data/private-market-news.json",
-  "sourceCheckedOn": "2026-11-24",
-  "capturedOn": "2026-11-24",
+  "sourceCheckedOn": "2026-11-25",
+  "capturedOn": "2026-11-25",
   "archive": {
    "complete": false,
-   "pagesRead": 3,
+   "pagesRead": 7,
    "pages": 49
   },
   "roundups": 574,
@@ -1014,7 +1014,7 @@
  },
  "headlines": {
   "via": "https://glow-central-research.tech-441.workers.dev/data/private-company-news.json",
-  "capturedOn": "2026-11-24",
+  "capturedOn": "2026-11-25",
   "windowDays": 120,
   "rows": [
    {
