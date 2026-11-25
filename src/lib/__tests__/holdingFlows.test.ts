@@ -175,8 +175,11 @@ ok("the book dates holdings' money by their trades and by their lots", byTrades.
   // its units assumed still held from their statement; an undated price, or one
   // older than the statement, closes nothing.
   ok("a live quote with no date of its own closes no recovered record", flowsOf({ ...one, live: true }) === null);
-  // A day after the line's own statement (Ajay's ICICI NSDL one is of 31 Oct).
-  const quoteDay = "2026-11-03", quoted = { ...one, live: true, marketValue: one.marketValue * 1.1,
+  // A day after the line's OWN statement, whichever recovered line byRecovered[0] is:
+  // the 17 Nov 2026 ICICI batch moved 49794950 to a 17 Nov as-of, so a fixed date no
+  // longer sits after every recovered line's statement (Stage 10ql).
+  const quoteDay = new Date(Date.parse(asOfOf(one)!) + 86400000).toISOString().slice(0, 10);
+  const quoted = { ...one, live: true, marketValue: one.marketValue * 1.1,
     priceEvidence: { kind: "quote" as const, source: "Upstox", instrument: "NSE:X", value: 1, effectiveAt: `${quoteDay}T10:00:00Z`, observedAt: null } };
   const mf = flowsOf(quoted);
   ok("a dated market price closes the record on its own date, assumed held from the statement",
