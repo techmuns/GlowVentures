@@ -12,7 +12,7 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | …of which identified by the family's own statement | 51 |
 | …by the look-through's resolved ISIN | 0 |
 | …of the statement's, confirmed by the look-through | 21 |
-| Resolved but **not usable to value a holding** | 3 |
+| Resolved but **not usable to value a holding** | 6 |
 | Named below and not resolved | 1 |
 | Newest published date | 2026-11-24 |
 
@@ -40,7 +40,7 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | HELIOS FCF D-GROW | `INF0R8701046` | statement | Flexi Cap Fund | 16.88 | 2026-11-23 | -0.71% |
 | Helios Flexi Cap Fund - Direct Growth | `INF0R8701046` | statement | Flexi Cap Fund | 16.88 | 2026-11-23 | -0.71% |
 | ICICI IOPPF D-GRW | `INF109KC1RH9` | statement | Sectoral/ Thematic | 41.05 | 2026-11-23 | -1.42% |
-| ICICI LIQF D-GROWTH | `INF109K01Q49` | statement | Liquid Fund | 425.3404 | 2026-11-23 | +0.01% |
+| ICICI LIQF D-GROWTH | `INF109K01Q49` | statement | Liquid Fund | 425.4155 | 2026-11-24 | +0.02% |
 | ICICI NFT NT 50 DP G | `INF109K01Y80` | statement | Index Funds | 67.2585 | 2026-11-23 | -1.32% |
 | ICICI NFT NX 50 R GR | `INF109K01IF1` | statement | Index Funds | 63.4959 | 2026-11-23 | -1.32% |
 | ICICI NIFT50IND DP G | `INF109K012M7` | statement | Index Funds | 268.4313 | 2026-11-23 | -1.75% |
@@ -64,7 +64,7 @@ ISIN** and never on a name. 14,481 scheme rows read.
 | Kotak Mid Cap Fund Regular Growth | `INF174K01DS9` | statement | Mid Cap Fund | 141.055 | 2026-11-23 | -0.81% |
 | Kotak Multi Cap Fund Direct Plan - Growth | `INF174KA1HV3` | statement | Multi Cap Fund | 22.091 | 2026-11-23 | -1.13% |
 | Kotak Overnight Fund Direct - Growth | `INF174KA1BF9` | statement | Overnight Fund | 1486.25 | 2026-11-24 | +0.03% |
-| Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Growth | `INF769K01CM1` | statement | Liquid Fund | 3034.5439 | 2026-11-23 | +0.01% |
+| Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Mirae Asset Liquid Fund ( formerly Mirae Asset Cash Management Fund ) - Direct Plan Growth | `INF769K01CM1` | statement | Liquid Fund | 3035.1082 | 2026-11-24 | +0.02% |
 | Motilal Oswal Active Momentum Fund - Direct Plan Growth Option | `INF247L01EP5` | statement | Sectoral/ Thematic | 13.9348 | 2026-11-23 | -0.91% |
 | NIP ETNF1D RTLIQBEES | `INF732E01037` | statement | Other ETFs | 1000 | 2026-11-24 | +0.00% |
 | WOC MAAF D-GROW | `INF03VN01761` | statement | Multi Asset Allocation Fund | 16.608 | 2026-11-23 | +0.04% |
@@ -99,6 +99,9 @@ table's.
 
 A NAV is shown for these; a holding value is not built on it. Each names why.
 
+- **DSP Liquid Fund - Direct Plan - IDCW # - Daily REINVEST IDCW** (`INF740KA1OB6`) — NAV 1001.4663 on 2026-11-24. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
+- **DSP Mid Cap Fund - Direct Plan - Growth** (`INF740K01PX1`) — NAV 170.528 on 2026-11-23. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
+- **DSP Overnight Fund - Dir - Growth** (`INF740KA1MC8`) — NAV 1492.0437 on 2026-11-24. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
 - **MIRAE LCF D-GROW** (`INF769K01AX2`) — NAV 133.92 on 2026-11-23. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
 - **Motilal Oswal Liquid fund - Direct Plan Growth** (`INF247L01734`) — NAV 15.1222 on 2026-11-24. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
 - **Motilal Oswal Midcap Fund - Direct Plan Growth** (`INF247L01445`) — NAV 120.2408 on 2026-11-23. no statement in this book marks this holding per unit, so there is nothing to check the NAV's basis against
