@@ -1,8 +1,8 @@
 {
-  "generatedAt": "2026-11-25T12:57:35.195Z",
+  "generatedAt": "2026-11-26T03:59:13.644Z",
   "summary": {
-    "documents": 510,
-    "parsed": 500,
+    "documents": 511,
+    "parsed": 501,
     "partial": 0,
     "failed": 10,
     "rowSumChecks": 470,
@@ -20,15 +20,15 @@
     "datedRounding": 356,
     "crossReportDeltas": 63,
     "suspectedDuplicates": 0,
-    "quantityOnlyMatches": 5,
+    "quantityOnlyMatches": 4,
     "confirmedSeparateByFamily": 4,
     "suspectedDuplicateEarnings": 1,
-    "securitiesWithoutSymbol": 39,
+    "securitiesWithoutSymbol": 45,
     "ownerNamesUnmatched": 0,
     "stitchesApplied": 134
   },
   "coverage": {
-    "pdfsFound": 500,
+    "pdfsFound": 501,
     "duplicateSources": [
       {
         "path": "source/_extracted/august-2026-c/VEC - ANKITA/G128004_145038_DividendStatement_India177OT.pdf",
@@ -246,7 +246,7 @@
         "sha256": "7cbc776b8cfe6baacfa8c753d86d46de2fec08fbcbae7b36d8dba58029d627fc"
       }
     ],
-    "parsed": 500,
+    "parsed": 501,
     "partial": 0,
     "failed": 10,
     "byProvider": {
@@ -933,7 +933,7 @@
       },
       "HDFC Bank (NSDL demat)": {
         "holdings": {
-          "ok": 9,
+          "ok": 10,
           "partial": 0,
           "failed": 0
         }
@@ -1155,8 +1155,8 @@
     "partials": []
   },
   "consolidated": {
-    "naive": 259962627743.99,
-    "deduped": 259962627743.99,
+    "naive": 300619085008.67,
+    "deduped": 300619085008.67,
     "doubleCounted": 0
   },
   "rowSumChecks": [
@@ -678276,77 +678276,6 @@
       "resolution": "NOT a dedupe group. The only figure these rows share is the quantity, and no statement here values them, so there is nothing to double-count and nothing to collapse. Treat as two real holdings unless a statement says otherwise — a shared unit count alone is not evidence of one."
     },
     {
-      "security": "Sky Capital Rising Titans Fund — Hudle — Class A1",
-      "securityKey": "sky-capital-rising-titans-fund-hudle-class-a1",
-      "quantity": 17000,
-      "owners": [
-        "bharat-jaisinghani"
-      ],
-      "accounts": [
-        "SKY003",
-        "22025655"
-      ],
-      "occurrences": [
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-04-30-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-04-30",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-07-31-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-07-31",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-06-30-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-06-30",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-05-31-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-05-31",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-08-31-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-08-31",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
-          "owner": "BHARAT JAISINGHANI",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "22025655",
-          "asOf": "2026-03-31",
-          "reportType": "holdings"
-        },
-        {
-          "docKey": "sky-capital-rising-titans-fund-sky003-2026-10-31-holdings",
-          "owner": "Bharat Jaisinghani",
-          "ownerId": "bharat-jaisinghani",
-          "accountNo": "SKY003",
-          "asOf": "2026-10-31",
-          "reportType": "holdings"
-        }
-      ],
-      "resolution": "NOT a dedupe group. The only figure these rows share is the quantity, and no statement here values them, so there is nothing to double-count and nothing to collapse. Treat as two real holdings unless a statement says otherwise — a shared unit count alone is not evidence of one."
-    },
-    {
       "security": "Sky Capital Rising Titans Fund — Oncare — Class A3",
       "securityKey": "sky-capital-rising-titans-fund-oncare-class-a3",
       "quantity": 7500,
@@ -678814,15 +678743,16 @@
         "security": "STERLITE ELECTRIC LIMITED EQ",
         "securityKey": "sterlite-electric",
         "docs": [
-          "hdfc-securities-3110320-2026-11-02-holdings",
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+          "hdfc-securities-3110320-2026-11-02-holdings"
         ]
       },
       {
         "security": "STERLITE GRID 5 LIMITED EQ NEW FV RS 2/",
         "securityKey": "sterlite-grid-5",
         "docs": [
-          "hdfc-securities-3110320-2026-11-02-holdings"
+          "hdfc-securities-3110320-2026-11-02-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
         ]
       },
       {
@@ -678856,7 +678786,8 @@
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
           "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
         ]
       },
       {
@@ -678866,7 +678797,8 @@
           "icici-bank-nsdl-demat-49794950-2026-10-31-holdings",
           "icici-bank-nsdl-demat-49794950-2026-03-31-holdings",
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
-          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings"
+          "icici-bank-nsdl-demat-49794950-2026-11-17-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
         ]
       },
       {
@@ -679014,17 +678946,58 @@
         ]
       },
       {
-        "security": "NICCO CORPORATION LIMITED EQ NEW FV RS. 2/",
+        "security": "BHAGYANAGAR INDIA LIMITED",
+        "securityKey": "bhagyanagar-india",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
+        "securityKey": "kei-industries-limited-new",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "NICCO CORPORATION LIMITED",
         "securityKey": "nicco",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
+        "securityKey": "paramount-communications-limited-new",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "RELIANCE POWER LIMITED",
+        "securityKey": "reliance-power",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ",
+        "securityKey": "sterlite-electric-limited-pref-02nv36",
         "docs": [
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
         ]
       },
       {
-        "security": "STERLITE GRID LIMITED EQ NEW FV RS 2/",
-        "securityKey": "sterlite-grid",
+        "security": "SURANA TELECOM AND POWER LIMITED",
+        "securityKey": "surana-telecom-and-power",
         "docs": [
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
         ]
       },
       {
@@ -679053,6 +679026,13 @@
         "securityKey": "vadilal-industries",
         "docs": [
           "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings"
+        ]
+      },
+      {
+        "security": "TIERAMET LIMITED",
+        "securityKey": "tieramet",
+        "docs": [
+          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
         ]
       },
       {

@@ -49,24 +49,29 @@ import { applyRecoveredCost } from "../shared/recoveredCosts.mjs";
 import { loadMopwmTransactions, rollMopwmShareTrades, rollMopwmFundTrades, mopwmCapitalExits, MOTILAL_DEMAT } from "./lib/mopwmTransactions.mjs";
 
 /**
- * THE DEPOSITORY ACCOUNTS, BOTH OF THEM.
+ * THE DEPOSITORY ACCOUNTS, ALL THREE NOW.
  *
  * `dropDepositoryDuplicates` was written against the one CDSL provider and was
  * keyed on it by name. The NSDL account at ICICI Bank carries four of the same
  * fund ISINs — Sanshi Class A2 and Class E, India SME Class A2, Sky Capital's
  * Oncare A3 — so keyed on one provider it would have counted every one of them
  * a second time, at the face value the depository prints. A set, not a string,
- * so a third depository is one entry rather than a second code path.
+ * so a third depository is one entry rather than a second code path — and HDFC
+ * Bank's NSDL account is now that third. Its 31 Mar scan was quantity-only, so it
+ * had no VALUED fund duplicate to drop and lived in `CUSTODY_PROVIDERS` alone;
+ * Bharat's 14 Nov 2026 text statement (22025655) marks its AIF units, including
+ * Sanshi Fund-I Class E at the same 12,11,186.597 units his own Sanshi Fund
+ * account holds — so the depository copy is dropped here, the fund's own
+ * statement standing (Stage 10qn).
  */
-const DEPOSITORY_PROVIDERS = new Set([CDSL_DEMAT_PROVIDER, NSDL_DEMAT_PROVIDER]);
+const DEPOSITORY_PROVIDERS = new Set([CDSL_DEMAT_PROVIDER, NSDL_DEMAT_PROVIDER, HDFC_NSDL_PROVIDER]);
 
 /**
- * CUSTODY ACCOUNTS — every depository whose statement this book reads, the two
- * above and the trusts' HDFC Bank NSDL account. Used ONLY to word why a
- * quantity-only row carries no value (a custodian records units, and a face
- * value where it has no price; a fund's own statement that prints no NAV is a
- * different fact with a different remedy). Deliberately NOT folded into
- * `DEPOSITORY_PROVIDERS`, which decides what `dropDepositoryDuplicates` drops.
+ * CUSTODY ACCOUNTS — every depository whose statement this book reads. All three
+ * are now in `DEPOSITORY_PROVIDERS`, so this is that same set, kept under its own
+ * name for the one place that words why a quantity-only row carries no value (a
+ * custodian records units, and a face value where it has no price; a fund's own
+ * statement that prints no NAV is a different fact with a different remedy).
  */
 const CUSTODY_PROVIDERS = new Set([...DEPOSITORY_PROVIDERS, HDFC_NSDL_PROVIDER]);
 

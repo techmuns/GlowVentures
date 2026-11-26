@@ -350,6 +350,12 @@ export const FAMILY_MARKET_SIDE = [
     invests: "operating road and renewable infrastructure assets", said: "2026-09-23" },
   { fund: "Sky Capital Rising Titans Fund", match: /\bsky capital rising titans\b/i, side: "private",
     invests: "venture investments in private companies", said: "2026-09-23" },
+  // AL Trust is AngelList India's AIF; the family's own consolidated review places its
+  // AL Trust lines (Karban under Bharat, Collabmates under Ankita) on the private side,
+  // so Bharat's Forbidden Foods and Tamasha RUVs on his 14 Nov HDFC NSDL statement —
+  // the same umbrella, not carried by the review — are private too (Stage 10qn).
+  { fund: "AL Trust", match: /\bal trust\b/i, side: "private",
+    invests: "AngelList India roll-up vehicles — venture capital in private companies", said: "Stage 10qn" },
   { fund: "Carnelian Bharat Amritkaal Fund", match: /\bcarnelian bharat amritkaal\b/i, side: "listed",
     invests: "a flexi-cap portfolio of listed Indian equities", said: "2026-09-23" },
   { fund: "Motilal Oswal Delphi Equity Fund", match: /\bdelphi equity fund\b/i, side: "listed",
