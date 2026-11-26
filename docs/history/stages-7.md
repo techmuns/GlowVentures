@@ -766,3 +766,66 @@ tapes' dated trade history then fills these holdings' cost/profit.
 
 `check:reads`, `reconcile:review` (book ₹1,110.59 Cr), `test:ingest` (golden 162),
 `build` (tsc + vite) and `test:family` pass.
+
+### Stage 10qn — Bharat's own HDFC NSDL book (22025655): a custody umbrella valued without moving the review
+
+Stage 10qm held Bharat's 44-holding HDFC Bank NSDL statement (22025655, as on
+14 Nov 2026) back, because its values overlap the MOPWM review — Sanshi ₹20.85 Cr
+among them — and the standing rule is to prove an improvement before moving the
+private book off the review's 30 June valuation. This stage lands it, and the proof
+is that the review does not move: every line the review or a fund account already
+carries is taken out, so only genuinely-new holdings are added.
+
+The account is a **custody umbrella** — ₹4,034 Cr of its ₹4,069 Cr is the Polycab
+promoter block, and nearly every other valued line is the depository copy of a
+holding counted on its own account. Line by line:
+
+- **Polycab (51,08,911 shares) is ring-fenced and now VALUED** at the statement's
+  ₹7,896 mark (₹4,033.996 Cr) on `/polycab`; the 31 Mar scan carried it
+  quantity-only. Out of every book total, as before.
+- **Sanshi Fund-I Class E** is the depository copy of Bharat's own Sanshi Fund
+  account 9039671854 (the same 12,11,186.597 units), dropped by
+  `dropDepositoryDuplicates`. That needed HDFC Bank NSDL to join
+  `DEPOSITORY_PROVIDERS`: its scan was quantity-only so it had no valued duplicate
+  to drop and sat in `CUSTODY_PROVIDERS` alone; its text statement marks the units.
+- **360 ONE Special Opportunities and Sky Capital (Hudle A1, Ted A2)** are the
+  review's own-account lines (60117, SKY003); their 14 Nov keys join the review
+  line in `REVIEW_PRIVATE_JOIN` and the demat copies are superseded, the review's
+  value standing. The par private lines (Everest Fleet, Integris, Matrix Gas, Big
+  Bang Boom, India SME AIF, AL Trust Karban, Zippmat) are the review's, quantity-only.
+- **Genuinely new — on no other Bharat account and not carried valued by the
+  review — stay valued:** Smartworks ₹5.17 Cr and Insolation ₹0.63 Cr (listed),
+  13 small listed odd-lots, and the AL Trust Forbidden Foods / Tamasha RUVs
+  (₹0.41 Cr private — AngelList's `AL Trust` placed private in `FAMILY_MARKET_SIDE`).
+  The review in fact **wrote both RUVs off in 2020** (`BOOK_REVIEW_WRITTEN_OFF`,
+  under its own `tamasha-angel-list` / `forbidden-foods-brb` keys), so it holds no
+  active valued copy to supersede to. The 14 Nov custody statement is the newest
+  source and marks each with a real per-unit NAV — ₹493.52 for Tamasha (7,500 u),
+  ₹76.089 for Forbidden Foods (5,000 u), not the face value that leaves AL Trust
+  Karban unvalued — so under the standing "newest usable source record" rule they
+  stay as this statement's own valued rows. Gamepe Technologies (Tamasha) and
+  Forbidden Foods Private Limited join `BRAND_NAMES`; carrying no paid-in record,
+  the book's private multiple is refused naming them beside Vantage Oak
+  (`privateMultiples`), the arithmetic checked on the band without them.
+
+Net: the book grows **₹1,110.59 → ₹1,116.82 Cr** (+₹6.22 Cr; listed +₹5.81 Cr,
+private +₹0.41 Cr), 562 positions, **nothing unplaced**. Sanshi, 360 ONE and Sky
+Capital are unchanged to the rupee — the private book stays on the review — and
+Bharat's Polycab block is valued on its own page. The six scanned transaction tapes
+remain held for the OCR transaction reader.
+
+The clean statement also pinned down several same-ISIN name variants. Its reader
+spells some scrips differently from the book's established key — and re-enriches the
+account's 31 Mar scan — so the publication contract's SECURITY_SPLIT needed eleven
+folds in `KEY_ALIASES`, each ISIN to one canonical key (the isolated odd-lots to the
+cleaner spelling, Sky Capital's two classes to the SKY003 class keys). `STERLITE
+GRID 5 LIMITED` is the one that also sits on Ajay's HDFC Securities account — there
+under the full name, here with its ISIN INE03QT01027 — so the first statement to
+carry both merges its two `financial-identities.json` entries into one. The reader
+now sums a `Pledge a/c` row into its `Free Balance` holding (Procyon Star — the
+contract's AMBIGUOUS_HOLDING), and `balance-types-summed` joins the statement-note
+list.
+
+`check:reads`, `reconcile:review` (book ₹1,116.82 Cr), `check:financial-integrity`,
+`statements:verify` (publication verified), `test:ingest` (golden 162), `build`
+(tsc + vite) and `test:family` pass; the archive regenerates byte-identically.

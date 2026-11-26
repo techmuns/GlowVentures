@@ -189,6 +189,17 @@ export const BRAND_NAMES: Readonly<Record<string, BrandName>> = {
     brand: "Karban", legal: "Karban Envirotech Private Limited (through AL Trust)", basis: "cited",
     source: ["https://karban.in/policies/terms-of-service"],
   },
+  // Bharat's 14 Nov 2026 HDFC NSDL demat values two more AngelList roll-up
+  // vehicles (Stage 10qn). Tamasha, the live social-gaming app, is run by Gamepe
+  // Technologies; Forbidden Foods trades under its own registered name.
+  "al-trust-tamasha-fc-restricted-transferability": {
+    brand: "Tamasha", legal: "Gamepe Technologies Private Limited (through AL Trust)", basis: "cited",
+    source: ["https://inc42.com/company/tamasha/", "statement:hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"],
+  },
+  "al-trust-forbidden-foods-restricted-transferability": {
+    brand: "Forbidden Foods", legal: "Forbidden Foods Private Limited (through AL Trust)", basis: "own-name",
+    source: ["https://www.tofler.in/forbidden-foods-private-limited/company/U15100DL2018PTC328662", "statement:hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"],
+  },
   // LetsVenture's angel fund is the channel; Hoopr is the company.
   "lv-angel-fund-lets-venture-hoopr-vaibhav-karnavat": {
     brand: "Hoopr", legal: "GSharp Media Private Limited (through LV Angel Fund)", basis: "cited",

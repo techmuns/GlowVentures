@@ -356,6 +356,26 @@ const KEY_ALIASES = Object.freeze({
   // keeps its own key), so the full spelling folds back to the clipped key.
   "motilal-oswal-financial-services-limited-equity-shares-of-re-1-after-split": "motilal-oswal-financial-services",  // INE338I01027
   "swapeco-solutions-private-limited-0-01-pre-series-a-pref-01sp45": "swapeco-solutions",          // INE2DT103015
+  // Bharat's own 14-Nov HDFC NSDL statement (22025655, Stage 10qn). Its branch-portal
+  // reader spells some scrips differently from the book's established key for the same
+  // ISIN — sometimes cleaner (dropping a split/face-value suffix), sometimes keeping a
+  // `- NEW` or `PREF <date>` fragment — and the clean statement re-enriched the
+  // account's 31 Mar scan, shifting its keys too. Each ISIN is isolated to this account
+  // except Sky Capital's two classes, which also sit on the fund's own SKY003 account
+  // under the class keys below; every variant folds to ONE key per ISIN so the
+  // publication contract (SECURITY_SPLIT) holds and the Sky Capital demat copies match
+  // the fund account.
+  "bhagyanagar-india-limited-eq-new-rv": "bhagyanagar-india",                                        // INE458B01036
+  "kei-industries-limited-new": "kei-industries",                                                    // INE878B01027
+  "paramount-communications-limited-new": "paramount-communications",                                // INE074B01023
+  "reliance-power-limited-eq": "reliance-power",                                                      // INE614G01033
+  "stay-vista-private-limited-0-001-series-2-pref-02nv36": "stay-vista-private-limited-0-001-series-2", // INE0GD403024
+  "sterlite-electric-limited-pref-02nv36": "sterlite-electric",                                       // INE110V01015
+  "sterlite-grid": "sterlite-grid-5",                                                                 // INE03QT01027 — the OCR scan clipped the "5"; Ajay's HDFC Securities holding carries the full name
+  "surana-telecom-and-power-limited-eq-new-fv": "surana-telecom-and-power",                           // INE130B01031
+  "zippmat-private-limited-0-01-series-seed-2-pref-15fb42": "zippmat-private-limited-0-01-series-seed-2-pref", // INE0X3603063
+  "sky-capital-rising-titans-fund-i-sky-rtf-hudle-a1-restricted-transferability": "sky-capital-rising-titans-fund-hudle-class-a1", // INF1V9N22019 — the SKY003 class key
+  "sky-capital-rising-titans-fund-i-sky-rtf-ted-a2-restricted-transferability": "sky-capital-rising-titans-fund-ted-class-a2",     // INF1V9N22043 — the SKY003 class key
 });
 
 /**

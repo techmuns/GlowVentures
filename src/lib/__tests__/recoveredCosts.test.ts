@@ -87,11 +87,17 @@ const candidates = shareCandidates();
 // 22 until Stage 10iw: Axis, ICICI Bank, SBI, IFB and NLC kept their recovered
 // costs on the statement, and MOPWM's exchange trades sold them to nil, so the
 // live layer carries them as no candidate.
-// 18 since Stage 10pz: Nuvama on Ajay's Motilal demat, harvested at its 31 Oct
+// 18 until Stage 10pz: Nuvama on Ajay's Motilal demat, harvested at its 31 Oct
 // 9,500 (familyDematShares) with the review's exact 1,900 → 9,500 cost; the stale
 // 3,695 tape row was an unresolved split entry carrying no cost (the loop below).
-assert.equal(candidates.filter(p => p.recoveredCost).length, 18);
-assert.ok(candidates.some(p => p.accountId === "hdfc-bank-nsdl-demat-22025655" && p.isin === "INE0NAZ01010" && p.recoveredCost));
+// 17 since Stage 10qn: Bharat's Smartworks (INE0NAZ01010 on 22025655) was the
+// twelfth candidate while the 31 Mar scan carried it quantity-only; the 14 Nov
+// HDFC NSDL statement now prices it (₹511.80, marketValue ₹5.17 Cr), so it is a
+// valued holding carrying its recovered cost (BOOK_RECOVERED_COSTS, asserted
+// above), no longer an unpriced candidate.
+assert.equal(candidates.filter(p => p.recoveredCost).length, 17);
+assert.ok(!candidates.some(p => p.accountId === "hdfc-bank-nsdl-demat-22025655" && p.isin === "INE0NAZ01010"),
+  "priced on the 14 Nov statement, Smartworks leaves the unpriced-candidate set");
 const infinium = candidates.find(p => p.isin === "INE0MRE01011")!;
 assert.equal(infinium.quantity, 8000); near(infinium.costBasis, 2646660);
 near(infinium.realizedPnL, -88917.69); near(infinium.costOfUnitsSold, 330630);

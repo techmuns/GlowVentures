@@ -324,8 +324,20 @@ console.log("\n4. Nothing is counted twice, and nothing else is carried");
   const privRev = REV.filter((p) => p.marketSide === "private");
   const familyListed = REV.filter((p) => familyListedKeys.has(p.securityKey));
   const notDeclaredListed = REV.filter((p) => !familyListedKeys.has(p.securityKey));
-  const lineStems = new Set([...LINES.values()].map((l) => stem(l.product)).filter(Boolean));
-  const doubled = privOthers.filter((p) => lineStems.has(stem(p.security)));
+  // Only a line the review CARRIES can be counted from both (its value is in the
+  // book as a review position); a line the review wrote off, holds elsewhere or
+  // has since listed contributes nothing, so a statement holding of that name is
+  // its sole source. AL Trust's Forbidden Foods and Tamasha are exactly this
+  // (Stage 10qn): the review wrote both off in 2020, and Bharat's 14 Nov HDFC
+  // NSDL statement values them, so they are the statement's own private rows.
+  //   `stem` finds the first word of four letters or more, which for an AngelList
+  // roll-up ("AL Trust - <company>") is the channel word "trust", not the company
+  // — so every AL Trust line collided. Here the comparison stems the COMPANY that
+  // follows the channel (Forbidden -> forbi, Collabmates -> colla), keeping the
+  // loose spelling match while telling the channel's companies apart.
+  const coStem = (s: string) => stem(norm(s).replace(/^(?:al trust|lv angel fund) /, ""));
+  const lineStems = new Set([...LINES.values()].filter((l) => l.carried).map((l) => coStem(l.product)).filter(Boolean));
+  const doubled = privOthers.filter((p) => lineStems.has(coStem(p.security)));
   ok("no statement's private holding is also one of the review's private-market lines", doubled.length === 0,
     doubled.map((p) => p.security).join(", "));
   ok("the book's private side is the review's private-side rows plus those statement holdings, to the rupee",

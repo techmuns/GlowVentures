@@ -130,8 +130,19 @@ ok("the floor actually drops holdings — a rule matching nothing would pass eve
     return p.assetClass === "Cash" && rows.every((q) => Math.abs(q.marketValue) < NEGLIGIBLE_VALUE_FLOOR)
       && !!acct?.capital && acct.capital.withdrawn > 0 && acct.capital.withdrawn >= acct.capital.contributed;
   };
-  const live = stmtDropped.filter((p) => !closedResidue(p));
-  ok("on the statement basis the floor drops only the cash a paid-out account leaves behind",
+  // OR an UNCOSTED speck with no economic history — the floor's own documented
+  // licence (`analytics.ts`: "may remove an uncosted speck, never the family's
+  // invested capital or economic history"). Bharat's 22025655 holding statement
+  // (Stage 10qn) is the first to VALUE tiny odd-lots on the statement basis — a
+  // few shares each of Bhagyanagar, Nicco, Paramount, Reliance Power, Surana, all
+  // under ₹1,000 — and the family's "less than a thousand rupees, remove
+  // automatically" rule takes them. A row that carries a cost, a realised lot, a
+  // sale or a dividend still fails here, and ── 4 ── proves no dropped row carries
+  // any: the guard against silently dropping real capital stands.
+  const uncostedSpeck = (p: (typeof stmtBook)[number]) =>
+    p.costBasis == null && !p.realizedPnL && !p.costOfUnitsSold && !p.dividendReceived;
+  const live = stmtDropped.filter((p) => !closedResidue(p) && !uncostedSpeck(p));
+  ok("on the statement basis the floor drops only paid-out cash and uncosted specks — never a costed or historied row",
      live.length === 0 && Math.abs(sum(stmtBook.map((p) => p.marketValue)) - BOOK_SUMMARY.totalValue) < 0.005,
      live.map((p) => `${p.accountId} ${p.security} ${rs(p.marketValue)}`).join(", ")
        || `${stmtDropped.length} row(s): ${stmtDropped.map((p) => `${p.security} ${rs(p.marketValue)}`).join(", ") || "none"}; BOOK_SUMMARY ties`);

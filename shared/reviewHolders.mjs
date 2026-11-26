@@ -294,19 +294,41 @@ export const SUPERSEDED = [
   // recorded line it is the quantity account of (`efpl-pref-18042043`, above). Its
   // key is the transaction statement's own spelling, so it is named by its ISIN.
   { accountId: "motilal-oswal-financial-services-demat-1201090012838316", isin: "INE0LTR03090", line: "efpl-pref-18042043", kind: "window" },
-  // Bharat's scanned HDFC Bank NSDL statement (Stage 10gk): the private lines the
-  // review carries for him, each by its join in REVIEW_PRIVATE_JOIN. Stay Vista
-  // (one row against two review lines), Procyon Star (refused), Innoviti
-  // Technologies (refused) and the lines the review does not carry stay his
-  // quantity-only statement rows.
+  // Bharat's own HDFC Bank NSDL statement — the 31 Mar scan (Stage 10gk) superseded
+  // by the 14 Nov 2026 text-layer holding statement (Stage 10qn). This demat is a
+  // CUSTODY umbrella: nearly every line is the depository copy of a holding counted
+  // on its own account statement or in the review, so those are taken out here. Its
+  // 51,08,911 Polycab shares are ring-fenced (RINGFENCED_SECURITY_KEYS), now at the
+  // statement's ₹7,896 mark; Sanshi Trust FD I is the depository copy of Bharat's
+  // Sanshi Fund account 9039671854 (the same 12,11,186.597 units, dropped against
+  // that fund account by dropDepositoryDuplicates once this demat joined
+  // DEPOSITORY_PROVIDERS); the 360 ONE and Sky Capital units are the review's
+  // own-account lines (60117, SKY003); the par private lines are the review's.
+  // Smartworks, Insolation and the small listed odd-lots the review does not
+  // carry — and which are on no other Bharat account — stay this statement's own
+  // valued rows. The AL Trust Forbidden Foods and Tamasha RUVs the review WROTE
+  // OFF (2020, BOOK_REVIEW_WRITTEN_OFF) under its own keys, so it holds no active
+  // valued copy to supersede to; the 14 Nov 2026 custody statement is the newest
+  // source and marks both with a real per-unit NAV (₹76.089, ₹493.52 — not face
+  // value, unlike Karban above), so they stay as this statement's own valued rows
+  // under the standing "newest usable source record" rule. Their book-wide
+  // multiple is refused naming them (no paid-in on record), beside Vantage Oak.
   ...[
+    // Par private lines the review carries for Bharat (quantity-only here):
     "everest-fleet", "everest-fleet-private-limited-0-001-series-b-new-pref-18ap43", "integris-medtech",
     "matrix-gas-and-renewables", "big-bang-boom-solutions-private-limited-0-001-pref-12sp44",
-    "india-sme-investments-aif-trust-ii-cl-a2-restricted-transferability", "sky-capital-rising-titans-fund-hudle-class-a1",
-    "360-one-private-equity-fund-spl-opp-fd-sr-8-cl-a3-restricted-transferability",
+    "india-sme-investments-aif-trust-ii-cl-a2-restricted-transferability",
     "al-trust-karban-envirotech-ruv-restricted-transferability",
-    "zippmat", "zippmat-private-limited-0-01-series-seed-2-pref", "zippmat-private-limited-0-01-series-seed-4-pref-27ag44",
+    "zippmat", "zippmat-private-limited-0-01-series-seed-4-pref-27ag44",
   ].map((securityKey) => ({ accountId: "hdfc-bank-nsdl-demat-22025655", securityKey, kind: "unvalued" })),
+  ...[
+    // Now-valued depository copies of holdings counted on their own accounts (the
+    // 14 Nov scrip spellings fold to these canonical keys via KEY_ALIASES):
+    "360-one-private-equity-fund-spl-opp-fd-sr-8-cl-a3-restricted-transferability", // -> 360-one-private-wealth-60117
+    "sky-capital-rising-titans-fund-hudle-class-a1",                                // -> sky-capital-rising-titans-fund-SKY003
+    "sky-capital-rising-titans-fund-ted-class-a2",                                  // -> sky-capital-rising-titans-fund-SKY003
+    "zippmat-private-limited-0-01-series-seed-2-pref",                              // -> the review's Zippmat line (Bharat)
+  ].map((securityKey) => ({ accountId: "hdfc-bank-nsdl-demat-22025655", securityKey, kind: "position" })),
 ];
 
 /**

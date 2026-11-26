@@ -133,9 +133,15 @@ ok("a review line the family declared listed is on the listed side, off this pag
 // Franklin India Credit AIF (Stage 10hx) was bought on 22 Oct, after the 30 June
 // review, so its own statement is its only source; the LLPs' Nzuri lines (Stage 10jq)
 // likewise, two lines an LLP; and Vantage Oak, allotted 31 Jul and declared
-// Category II by the family (Stage 10lb).
-eq("the statement rows the review does not supersede — Neo Infra, Franklin, the LLPs' Nzuri and Vantage Oak",
-  statementPrivate.map((p) => p.securityKey), ["franklin-india-credit-aif-scheme-i-unit-class-db2", "nzuri-pune-knowledge-park", "nzuri-pune-knowledge-park-private-limited-pref-24sp46",
+// Category II by the family (Stage 10lb). AL Trust's Forbidden Foods and Tamasha
+// RUVs (Stage 10qn) the review WROTE OFF in 2020 under its own keys, so it carries
+// no active valued copy to supersede to; Bharat's 14 Nov 2026 HDFC NSDL custody
+// statement is the newest source and marks both with a real per-unit NAV, so they
+// stay as its own valued rows — their book-wide multiple refused naming them below.
+eq("the statement rows the review does not supersede — Neo Infra, Franklin, the LLPs' Nzuri, Vantage Oak and AL Trust's RUVs",
+  statementPrivate.map((p) => p.securityKey), ["franklin-india-credit-aif-scheme-i-unit-class-db2",
+    "al-trust-forbidden-foods-restricted-transferability", "al-trust-tamasha-fc-restricted-transferability",
+    "nzuri-pune-knowledge-park", "nzuri-pune-knowledge-park-private-limited-pref-24sp46",
     "nzuri-pune-knowledge-park", "nzuri-pune-knowledge-park-private-limited-pref-24sp46", "vof-i-class-a2", "neo-infra-income-opportunities-fund-i-class-a5"]);
 eq("raw private rows = the review's lines + the statement's", scope.rows.length, reviewRows.length + statementPrivate.length);
 // Sotefin Bharat's ₹2,00,00,400 at-cost line left this page in Stage 10kn: the
@@ -145,7 +151,9 @@ eq("raw private rows = the review's lines + the statement's", scope.rows.length,
 // Borosil Renewables' ₹3.75 Cr at-cost line left this page in Stage 10ql: it listed,
 // and the 17 Nov 2026 ICICI NSDL statement marks its 2,83,018 shares (₹11.34 Cr) on
 // the listed side — one fewer raw row and one fewer at-cost line.
-eq("raw private rows", scope.rows.length, 93);
+// AL Trust's Forbidden Foods and Tamasha RUVs join from Bharat's 14 Nov HDFC NSDL
+// statement (Stage 10qn): two more raw rows, both valued, neither at cost.
+eq("raw private rows", scope.rows.length, 95);
 eq("…of which the review holds at cost", reviewRows.filter(isValuedAtCost).length, 75);
 // NOTHING IS COUNTED ONCE: both pairs the policy used to tag are separate
 // investments on the family's word, so the deduped set is the raw set.
@@ -157,8 +165,9 @@ ok("no private row carries a dedupe group", scope.rows.every((p) => !p.dedupeGro
 const unvaluedEarly = unvaluedAccounts(BOOK_ACCOUNTS, BOOK_POSITIONS, BOOK_COMMITMENTS);
 eq("accounts in scope = accounts with a private row + private folios holding nothing", scope.accounts.length,
   new Set(scope.rows.map((p) => p.accountId)).size + unvaluedEarly.filter((u) => u.side === "private").length);
-// ICICI 49794950 joins with Vantage Oak (Stage 10lb).
-eq("accounts in scope", scope.accounts.length, 25);
+// ICICI 49794950 joins with Vantage Oak (Stage 10lb); HDFC NSDL 22025655 joins
+// with AL Trust's Forbidden Foods and Tamasha RUVs (Stage 10qn).
+eq("accounts in scope", scope.accounts.length, 26);
 ok("the review's holder accounts are in scope",
   BOOK_ACCOUNTS.filter((a) => a.reviewHolder).every((a) => scope.accounts.some((s) => s.accountId === a.accountId)));
 // THE FAMILY DECLARED BOTH OF THESE CATEGORY II (`DECLARED_AIF_CATEGORY`), and
@@ -188,7 +197,8 @@ near("raw private value = the review's lines + the statement's", rawMV,
   sum(reviewRows.map((p) => p.marketValue)) + sum(statementPrivate.map((p) => p.marketValue)));
 near("raw private value", rawMV, 1930944270.36 - 20000400 + 199990000.57 + 158745849.75 + 476210083 + 40979575
   + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete the review's ₹4.41 Cr to ₹5.65 Cr, Stage 10px */
-  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */);
+  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */
+  + 3701400 + 380445 /* AL Trust Tamasha (₹493.52×7,500) + Forbidden Foods (₹76.089×5,000), valued on Bharat's 14 Nov HDFC NSDL statement; the review wrote both off in 2020 (Stage 10qn) */);
 near("double count = raw − deduped", scope.doubleCounted, rawMV - dedupedMV);
 near("the double count is nil — the family confirmed both pairs separate", scope.doubleCounted, 0);
 ok("…and so is the whole book's: every position is in its consolidated total",
@@ -230,7 +240,7 @@ ok("…and so is the whole book's: every position is in its consolidated total",
 console.log("\n── funds ──");
 const funds = fundRollup(scope.dedupedRows, accIdx, scope.rows);
 eq("one fund row per distinct holding", funds.length, new Set(scope.dedupedRows.map((p) => p.securityKey)).size);
-eq("distinct funds", funds.length, 70);
+eq("distinct funds", funds.length, 72); // + AL Trust's Forbidden Foods and Tamasha RUVs (Stage 10qn)
 eq("…of which the review holds wholly at cost", funds.filter((f) => f.atCost).length, 61);
 near("fund rollup value ties to the deduped total", sum(funds.map((f) => f.mv)), dedupedMV);
 const costedFunds = funds.filter((f) => f.cost != null);
