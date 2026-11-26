@@ -511,6 +511,13 @@ export const FAMILY_SAID_CLASS: Readonly<Record<string, FamilyAssetClass>> = {
   // Estate"); the basket below is unchanged.
   "sec:nzuri-pune-knowledge-park": "Real Estate",
   "sec:nzuri-pune-knowledge-park-private-limited-pref-24sp46": "Real Estate",
+  // AL Trust's Forbidden Foods and Tamasha RUVs (Stage 10qn), valued on Bharat's
+  // 14 Nov HDFC NSDL statement and written off by the review in 2020, are
+  // AngelList venture capital in private operating companies — private capital,
+  // which the review files Alternate / Entrepreneurial Growth, exactly as Vantage
+  // Oak above and the review's own sibling AL Trust lines (Collabmates, Karban).
+  "sec:al-trust-forbidden-foods-restricted-transferability": "Alternate",
+  "sec:al-trust-tamasha-fc-restricted-transferability": "Alternate",
 };
 
 /** …and their basket, under the same family instructions and research above. */
@@ -522,6 +529,8 @@ export const FAMILY_SAID_BASKET: Readonly<Record<string, FamilyBasket>> = {
   "sec:vof-i-class-a2": "Entrepreneurial Growth",
   "sec:nzuri-pune-knowledge-park": "Entrepreneurial Growth",
   "sec:nzuri-pune-knowledge-park-private-limited-pref-24sp46": "Entrepreneurial Growth",
+  "sec:al-trust-forbidden-foods-restricted-transferability": "Entrepreneurial Growth",
+  "sec:al-trust-tamasha-fc-restricted-transferability": "Entrepreneurial Growth",
 };
 
 /**

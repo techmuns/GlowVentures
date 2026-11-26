@@ -698,11 +698,13 @@ console.log("\n── the funds the audit named (Stage 10fz): before → after �
     `₹${bt.distributed} (${bt.distributedOf} of ${bt.distributionAccounts}) → ₹${at.distributed} (${at.distributedOf} of ${at.distributionAccounts})`);
 
   // ── DPI / RVPI / TVPI, by a second path ──
-  // VANTAGE OAK (Stage 10lb) is in the band, and no capital account or review row
-  // records what was paid in, so the book's multiple is REFUSED naming it — the
-  // family chose that over leaving the fund off this page. The arithmetic is
-  // checked on the band without it; the day its paid-in lands, this must fail.
-  const noPaidIn = new Set(["vof-i-class-a2"]);
+  // VANTAGE OAK (Stage 10lb), and AL TRUST's Forbidden Foods and Tamasha RUVs
+  // (Stage 10qn, valued on Bharat's 14 Nov HDFC NSDL statement but written off by
+  // the review in 2020, so no capital account or review row records what was paid
+  // in), are in the band, so the book's multiple is REFUSED naming each — the
+  // family chose that over leaving them off this page. The arithmetic is checked
+  // on the band without them; the day any of their paid-in lands, this must fail.
+  const noPaidIn = new Set(["vof-i-class-a2", "al-trust-forbidden-foods-restricted-transferability", "al-trust-tamasha-fc-restricted-transferability"]);
   const onBook = privateMultiples(folios);
   ok("the book's multiple is refused, naming only the holdings no document records a paid-in for",
     onBook.tvpi == null && onBook.dpi == null && onBook.missing.length > 0

@@ -304,9 +304,15 @@ export const SUPERSEDED = [
   // that fund account by dropDepositoryDuplicates once this demat joined
   // DEPOSITORY_PROVIDERS); the 360 ONE and Sky Capital units are the review's
   // own-account lines (60117, SKY003); the par private lines are the review's.
-  // Smartworks, Insolation, the AL Trust Forbidden/Tamasha classes and the small
-  // listed odd-lots the review does not carry — and which are on no other Bharat
-  // account — stay this statement's own valued rows.
+  // Smartworks, Insolation and the small listed odd-lots the review does not
+  // carry — and which are on no other Bharat account — stay this statement's own
+  // valued rows. The AL Trust Forbidden Foods and Tamasha RUVs the review WROTE
+  // OFF (2020, BOOK_REVIEW_WRITTEN_OFF) under its own keys, so it holds no active
+  // valued copy to supersede to; the 14 Nov 2026 custody statement is the newest
+  // source and marks both with a real per-unit NAV (₹76.089, ₹493.52 — not face
+  // value, unlike Karban above), so they stay as this statement's own valued rows
+  // under the standing "newest usable source record" rule. Their book-wide
+  // multiple is refused naming them (no paid-in on record), beside Vantage Oak.
   ...[
     // Par private lines the review carries for Bharat (quantity-only here):
     "everest-fleet", "everest-fleet-private-limited-0-001-series-b-new-pref-18ap43", "integris-medtech",

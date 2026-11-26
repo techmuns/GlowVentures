@@ -793,11 +793,20 @@ holding counted on its own account. Line by line:
   line in `REVIEW_PRIVATE_JOIN` and the demat copies are superseded, the review's
   value standing. The par private lines (Everest Fleet, Integris, Matrix Gas, Big
   Bang Boom, India SME AIF, AL Trust Karban, Zippmat) are the review's, quantity-only.
-- **Genuinely new — on no other Bharat account and not in the review — stay valued:**
-  Smartworks ₹5.17 Cr and Insolation ₹0.63 Cr (listed), 13 small listed odd-lots,
-  and the AL Trust Forbidden Foods / Tamasha RUVs (₹0.41 Cr private — AngelList's
-  `AL Trust` placed private in `FAMILY_MARKET_SIDE`, as the review places its
-  sibling AL Trust lines).
+- **Genuinely new — on no other Bharat account and not carried valued by the
+  review — stay valued:** Smartworks ₹5.17 Cr and Insolation ₹0.63 Cr (listed),
+  13 small listed odd-lots, and the AL Trust Forbidden Foods / Tamasha RUVs
+  (₹0.41 Cr private — AngelList's `AL Trust` placed private in `FAMILY_MARKET_SIDE`).
+  The review in fact **wrote both RUVs off in 2020** (`BOOK_REVIEW_WRITTEN_OFF`,
+  under its own `tamasha-angel-list` / `forbidden-foods-brb` keys), so it holds no
+  active valued copy to supersede to. The 14 Nov custody statement is the newest
+  source and marks each with a real per-unit NAV — ₹493.52 for Tamasha (7,500 u),
+  ₹76.089 for Forbidden Foods (5,000 u), not the face value that leaves AL Trust
+  Karban unvalued — so under the standing "newest usable source record" rule they
+  stay as this statement's own valued rows. Gamepe Technologies (Tamasha) and
+  Forbidden Foods Private Limited join `BRAND_NAMES`; carrying no paid-in record,
+  the book's private multiple is refused naming them beside Vantage Oak
+  (`privateMultiples`), the arithmetic checked on the band without them.
 
 Net: the book grows **₹1,110.59 → ₹1,116.82 Cr** (+₹6.22 Cr; listed +₹5.81 Cr,
 private +₹0.41 Cr), 562 positions, **nothing unplaced**. Sanshi, 360 ONE and Sky
