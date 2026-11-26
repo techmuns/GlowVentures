@@ -1032,7 +1032,9 @@
       "keys": [
         "sterlite-grid-5"
       ],
-      "isins": []
+      "isins": [
+        "INE03QT01027"
+      ]
     },
     {
       "id": "instrument-638f080b8dd071c4db5421dc",
@@ -1181,15 +1183,6 @@
       ],
       "isins": [
         "INE02YR01019"
-      ]
-    },
-    {
-      "id": "instrument-771a0b01114d9affd6b7696f",
-      "keys": [
-        "sterlite-grid"
-      ],
-      "isins": [
-        "INE03QT01027"
       ]
     },
     {

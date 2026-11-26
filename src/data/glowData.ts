@@ -16644,9 +16644,9 @@ export const BOOK_POSITIONS: Position[] = [
       "document": "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings",
       "pointer": "/holdings/17"
     },
-    "securityKey": "kei-industries-limited-new",
+    "securityKey": "kei-industries",
     "security": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
-    "symbol": null,
+    "symbol": "KEI",
     "isin": "INE878B01027",
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "memberId": null,
@@ -16770,9 +16770,9 @@ export const BOOK_POSITIONS: Position[] = [
       "document": "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings",
       "pointer": "/holdings/21"
     },
-    "securityKey": "paramount-communications-limited-new",
+    "securityKey": "paramount-communications",
     "security": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
-    "symbol": null,
+    "symbol": "PARACABLES",
     "isin": "INE074B01023",
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "memberId": null,
@@ -50479,27 +50479,6 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
   {
     "statementRecord": {
       "document": "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings",
-      "pointer": "/holdings/43"
-    },
-    "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "ownerId": "bharat-jaisinghani",
-    "securityKey": "procyon-star",
-    "security": "PROCYON STAR PRIVATE LIMITED",
-    "isin": "INE29A501017",
-    "assetClass": "Unlisted",
-    "quantity": 2800,
-    "faceValue": 10,
-    "lastMovementRate": null,
-    "lastMovementValue": null,
-    "lastMovementDate": null,
-    "lastMovementSide": null,
-    "asOf": "2026-11-14",
-    "sameUnitsReportedBy": null,
-    "reason": "the HDFC Bank (NSDL demat) statement of 2026-11-14 records 2800 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings",
       "pointer": "/holdings/25"
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
@@ -50508,7 +50487,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "security": "PROCYON STAR PRIVATE LIMITED",
     "isin": "INE29A501017",
     "assetClass": "Unlisted",
-    "quantity": 4167,
+    "quantity": 6967,
     "faceValue": 10,
     "lastMovementRate": null,
     "lastMovementValue": null,
@@ -50516,7 +50495,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     "lastMovementSide": null,
     "asOf": "2026-11-14",
     "sameUnitsReportedBy": null,
-    "reason": "the HDFC Bank (NSDL demat) statement of 2026-11-14 records 4167 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
+    "reason": "the HDFC Bank (NSDL demat) statement of 2026-11-14 records 6967 unit(s) at their face value of 10, the value they were allotted at — not a mark anybody struck, so they carry a quantity and no value"
   },
   {
     "statementRecord": {
@@ -50567,7 +50546,7 @@ export const BOOK_UNVALUED_HOLDINGS: UnvaluedStatementHolding[] = [
     },
     "accountId": "hdfc-bank-nsdl-demat-22025655",
     "ownerId": "bharat-jaisinghani",
-    "securityKey": "sterlite-electric-limited-pref-02nv36",
+    "securityKey": "sterlite-electric",
     "security": "STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ",
     "isin": "INE110V01015",
     "assetClass": "Unlisted",
@@ -52684,7 +52663,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "securityKey": "sky-capital-rising-titans-fund-i-sky-rtf-hudle-a1-restricted-transferability",
+    "securityKey": "sky-capital-rising-titans-fund-hudle-class-a1",
     "kind": "position",
     "reviewLine": "Sky Capital Titan Rising Funds 1",
     "security": "SKY CAPITAL RISING TITANS FUND I - SKY RTF HUDLE A1 - Restricted Transferability",
@@ -52693,7 +52672,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "securityKey": "sky-capital-rising-titans-fund-i-sky-rtf-ted-a2-restricted-transferability",
+    "securityKey": "sky-capital-rising-titans-fund-ted-class-a2",
     "kind": "position",
     "reviewLine": "Sky Capital Titan Rising Funds 1",
     "security": "SKY CAPITAL RISING TITANS FUND I - SKY RTF TED A2 - Restricted Transferability",
@@ -52702,7 +52681,7 @@ export const BOOK_REVIEW_SUPERSEDED: ReviewSuperseded[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref-15fb42",
+    "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref",
     "kind": "position",
     "reviewLine": "Zippmat Private Ltd - ABHIJEET KUDVA",
     "security": "ZIPPMAT PRIVATE LIMITED - 0.01% SERIES SEED 2 PREF 15FB42",
@@ -105756,7 +105735,7 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "securityKey": "kei-industries-limited-new",
+    "securityKey": "kei-industries",
     "isin": "INE878B01027",
     "asOf": "2026-03-31",
     "quantity": 5,
@@ -105772,7 +105751,7 @@ export const BOOK_EARLIER_BALANCES: EarlierBalance[] = [
   },
   {
     "accountId": "hdfc-bank-nsdl-demat-22025655",
-    "securityKey": "paramount-communications-limited-new",
+    "securityKey": "paramount-communications",
     "isin": "INE074B01023",
     "asOf": "2026-03-31",
     "quantity": 5,

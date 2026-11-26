@@ -56,6 +56,11 @@ export const STATEMENT_NOTES = Object.freeze(new Set([
   "value-is-face-value-par",
   "value-is-face-value-scheme",
   "value-stitched-across-lines",
+  // A depository holding statement prints one security on more than one balance-type
+  // row — a `Pledge a/c` sub-section alongside the `Free Balance` — and the reader
+  // sums them into the one holding (providers/hdfcNsdl.mjs). Every row is read; the
+  // note records that the units were combined, not that any were dropped.
+  "balance-types-summed",
   // ICICI's NSDL report run long after its date: balances at the date, values at
   // the run's prices. Every row is read; the column is named for what it is and
   // carried as no valuation (providers/nsdlDemat.mjs).

@@ -455,8 +455,8 @@ function readPrintedStatement({ grid, text, source, accountNo, owner, asOf, warn
   if (!records.length) return fail("no-holding-rows", "no table row on this statement carried an ISIN. Nothing is read.");
 
   const byReading = (parts) => join([...parts].sort((a, b) => b.y - a.y).map((p) => p.text));
-  const holdings = [];
-  const unpriced = [];
+  const byIsin = new Map();
+  const summed = [];
   let rowSum = 0;
   for (const r of records) {
     const company = byReading(r.name);
@@ -472,12 +472,40 @@ function readPrintedStatement({ grid, text, source, accountNo, owner, asOf, warn
     }
     rowSum += value;
     const name = isOrdinaryEquity(scrip) || !scrip ? company : `${company} - ${scrip}`;
-    const face = faceValueBasis({ isin: r.isin, name: join([company, scrip]), quantity: qty, value });
-    if (face) unpriced.push(`${name} (${qty} at ${face.price.toFixed(4)})`);
+    /**
+     * THE SAME ISIN ON TWO BALANCE-TYPE ROWS IS ONE HOLDING. A `Pledge a/c`
+     * sub-section prints a security the `Free Balance` section also holds (Procyon
+     * Star on Bharat's 22025655), so the two rows are summed into one position
+     * rather than carried as two rows of the same security with no lot identity —
+     * the publication contract's AMBIGUOUS_HOLDING. `readNative` sums the same way.
+     * The printed-total check still sees both rows' values (added into `rowSum`).
+     */
+    const prior = byIsin.get(r.isin);
+    if (prior) {
+      if (prior.rate !== rate || prior.name !== name) {
+        return fail("one-isin-two-descriptions", `${r.isin} is printed twice with a different name or rate. Nothing is read.`);
+      }
+      prior.qty += qty;
+      prior.value += value;
+      summed.push(name);
+      continue;
+    }
+    byIsin.set(r.isin, { isin: r.isin, name, company, scrip, rate, qty, value });
+  }
+  const holdings = [];
+  const unpriced = [];
+  for (const r of byIsin.values()) {
+    const face = faceValueBasis({ isin: r.isin, name: join([r.company, r.scrip]), quantity: r.qty, value: r.value });
+    if (face) unpriced.push(`${r.name} (${r.qty} at ${face.price.toFixed(4)})`);
     holdings.push(makeHolding({
-      security: name, isin: r.isin, assetClass: assetClassOf(r.isin, join([company, scrip])), quantity: qty,
-      marketPrice: face ? null : rate, marketValue: face ? null : value, faceValue: face ? face.price : null, source,
+      security: r.name, isin: r.isin, assetClass: assetClassOf(r.isin, join([r.company, r.scrip])), quantity: r.qty,
+      marketPrice: face ? null : r.rate, marketValue: face ? null : r.value, faceValue: face ? face.price : null, source,
     }));
+  }
+  if (summed.length) {
+    warn(warnings, "balance-types-summed",
+      `${summed.length} security(ies) are printed on more than one balance-type row (a Pledge a/c alongside the Free `
+      + `balance) and are carried as one holding of the summed units: ${summed.join("; ")}.`);
   }
   const printedTotal = figure((/Total\s+Valuation\s*\(Rs\.?\)\s*:?\s*([\d,]+\.\d{2})/i.exec(text) ?? [])[1]);
   if (printedTotal == null) return fail("no-printed-total", "the statement's own `Total Valuation (Rs.)` was not found. Nothing is emitted.");

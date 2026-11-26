@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-11-26T03:59:13.644Z",
+  "generatedAt": "2026-11-26T04:34:09.310Z",
   "summary": {
     "documents": 511,
     "parsed": 501,
@@ -20,10 +20,10 @@
     "datedRounding": 356,
     "crossReportDeltas": 63,
     "suspectedDuplicates": 0,
-    "quantityOnlyMatches": 4,
+    "quantityOnlyMatches": 5,
     "confirmedSeparateByFamily": 4,
     "suspectedDuplicateEarnings": 1,
-    "securitiesWithoutSymbol": 45,
+    "securitiesWithoutSymbol": 42,
     "ownerNamesUnmatched": 0,
     "stitchesApplied": 134
   },
@@ -678276,6 +678276,77 @@
       "resolution": "NOT a dedupe group. The only figure these rows share is the quantity, and no statement here values them, so there is nothing to double-count and nothing to collapse. Treat as two real holdings unless a statement says otherwise — a shared unit count alone is not evidence of one."
     },
     {
+      "security": "Sky Capital Rising Titans Fund — Hudle — Class A1",
+      "securityKey": "sky-capital-rising-titans-fund-hudle-class-a1",
+      "quantity": 17000,
+      "owners": [
+        "bharat-jaisinghani"
+      ],
+      "accounts": [
+        "SKY003",
+        "22025655"
+      ],
+      "occurrences": [
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-04-30-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-04-30",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-07-31-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-07-31",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-06-30-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-06-30",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-05-31-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-05-31",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-08-31-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-08-31",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
+          "owner": "BHARAT JAISINGHANI",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "22025655",
+          "asOf": "2026-03-31",
+          "reportType": "holdings"
+        },
+        {
+          "docKey": "sky-capital-rising-titans-fund-sky003-2026-10-31-holdings",
+          "owner": "Bharat Jaisinghani",
+          "ownerId": "bharat-jaisinghani",
+          "accountNo": "SKY003",
+          "asOf": "2026-10-31",
+          "reportType": "holdings"
+        }
+      ],
+      "resolution": "NOT a dedupe group. The only figure these rows share is the quantity, and no statement here values them, so there is nothing to double-count and nothing to collapse. Treat as two real holdings unless a statement says otherwise — a shared unit count alone is not evidence of one."
+    },
+    {
       "security": "Sky Capital Rising Titans Fund — Oncare — Class A3",
       "securityKey": "sky-capital-rising-titans-fund-oncare-class-a3",
       "quantity": 7500,
@@ -678743,7 +678814,8 @@
         "security": "STERLITE ELECTRIC LIMITED EQ",
         "securityKey": "sterlite-electric",
         "docs": [
-          "hdfc-securities-3110320-2026-11-02-holdings"
+          "hdfc-securities-3110320-2026-11-02-holdings",
+          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
         ]
       },
       {
@@ -678954,24 +679026,8 @@
         ]
       },
       {
-        "security": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
-        "securityKey": "kei-industries-limited-new",
-        "docs": [
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
-          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
-        ]
-      },
-      {
         "security": "NICCO CORPORATION LIMITED",
         "securityKey": "nicco",
-        "docs": [
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
-          "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
-        ]
-      },
-      {
-        "security": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
-        "securityKey": "paramount-communications-limited-new",
         "docs": [
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
           "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
@@ -678983,13 +679039,6 @@
         "docs": [
           "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings",
           "hdfc-bank-nsdl-demat-22025655-2026-11-14-holdings"
-        ]
-      },
-      {
-        "security": "STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ",
-        "securityKey": "sterlite-electric-limited-pref-02nv36",
-        "docs": [
-          "hdfc-bank-nsdl-demat-22025655-2026-03-31-holdings"
         ]
       },
       {

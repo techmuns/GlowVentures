@@ -805,6 +805,18 @@ Capital are unchanged to the rupee — the private book stays on the review — 
 Bharat's Polycab block is valued on its own page. The six scanned transaction tapes
 remain held for the OCR transaction reader.
 
+The clean statement also pinned down several same-ISIN name variants. Its reader
+spells some scrips differently from the book's established key — and re-enriches the
+account's 31 Mar scan — so the publication contract's SECURITY_SPLIT needed eleven
+folds in `KEY_ALIASES`, each ISIN to one canonical key (the isolated odd-lots to the
+cleaner spelling, Sky Capital's two classes to the SKY003 class keys). `STERLITE
+GRID 5 LIMITED` is the one that also sits on Ajay's HDFC Securities account — there
+under the full name, here with its ISIN INE03QT01027 — so the first statement to
+carry both merges its two `financial-identities.json` entries into one. The reader
+now sums a `Pledge a/c` row into its `Free Balance` holding (Procyon Star — the
+contract's AMBIGUOUS_HOLDING), and `balance-types-summed` joins the statement-note
+list.
+
 `check:reads`, `reconcile:review` (book ₹1,116.82 Cr), `check:financial-integrity`,
-`test:ingest` (golden 162), `build` (tsc + vite) and `test:family` pass; the archive
-regenerates byte-identically.
+`statements:verify` (publication verified), `test:ingest` (golden 162), `build`
+(tsc + vite) and `test:family` pass; the archive regenerates byte-identically.

@@ -20,8 +20,12 @@
  "status": "ok",
  "warnings": [
   {
+   "code": "balance-types-summed",
+   "detail": "1 security(ies) are printed on more than one balance-type row (a Pledge a/c alongside the Free balance) and are carried as one holding of the summed units: PROCYON STAR PRIVATE LIMITED."
+  },
+  {
    "code": "value-is-face-value-par",
-   "detail": "21 holding(s) carry units and NO market value: the implied price is exactly a face-value denomination with no paise, on a name that declares none. Rows: AL TRUST - Karban Envirotech (RUV) - Restricted Transferability (10000 at 100.0000); BIG BANG BOOM SOLUTIONS PRIVATE LIMITED - 0.001% PREF 12SP44 (16 at 10.0000); EVEREST FLEET PRIVATE LIMITED - 0.001% SERIES B NEW PREF 18AP43 (10 at 1.0000); EVEREST FLEET PRIVATE LIMITED (130 at 1.0000); HEAD DIGITAL WORKS PRIVATE LIMITED (59458 at 10.0000); HIGHER ORBIT AGRITECH PRIVATE LIMITED - 0.001% SERIES SEED PREF 28MY43 (814 at 100.0000); INDIA SME INVESTMENTS AIF TRUST II - CL A2 - Restricted Transferability (32500 at 1000.0000); INNOVITI TECHNOLOGIES PRIVATE LIMITED (10673 at 10.0000); INTEGRIS MEDTECH LIMITED (53394 at 1.0000); K.M. GLOBAL CREDIT PRIVATE LIMITED - 0.001% SERIES A1 PREF 26MR43 (16057 at 10.0000); MATRIX GAS AND RENEWABLES LIMITED (37500 at 10.0000); MONEYCLUB TECHNOLOGIES PRIVATE LIMITED (45 at 10.0000); PROCYON STAR PRIVATE LIMITED - 0.001% SERIES SEED PREF 06AG45 (1429 at 10.0000); PROCYON STAR PRIVATE LIMITED (4167 at 10.0000); STAY VISTA PRIVATE LIMITED - 0.001% SERIES 2 (2699 at 10.0000); STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ (10 at 2.0000); STERLITE GRID 5 LIMITED (10 at 2.0000); TIERAMET LIMITED (2 at 2.0000); ZIPPMAT PRIVATE LIMITED - 0.01% SERIES SEED 4 PREF 27AG44 (7 at 100.0000); ZIPPMAT PRIVATE LIMITED (1 at 10.0000); PROCYON STAR PRIVATE LIMITED (2800 at 10.0000)."
+   "detail": "20 holding(s) carry units and NO market value: the implied price is exactly a face-value denomination with no paise, on a name that declares none. Rows: AL TRUST - Karban Envirotech (RUV) - Restricted Transferability (10000 at 100.0000); BIG BANG BOOM SOLUTIONS PRIVATE LIMITED - 0.001% PREF 12SP44 (16 at 10.0000); EVEREST FLEET PRIVATE LIMITED - 0.001% SERIES B NEW PREF 18AP43 (10 at 1.0000); EVEREST FLEET PRIVATE LIMITED (130 at 1.0000); HEAD DIGITAL WORKS PRIVATE LIMITED (59458 at 10.0000); HIGHER ORBIT AGRITECH PRIVATE LIMITED - 0.001% SERIES SEED PREF 28MY43 (814 at 100.0000); INDIA SME INVESTMENTS AIF TRUST II - CL A2 - Restricted Transferability (32500 at 1000.0000); INNOVITI TECHNOLOGIES PRIVATE LIMITED (10673 at 10.0000); INTEGRIS MEDTECH LIMITED (53394 at 1.0000); K.M. GLOBAL CREDIT PRIVATE LIMITED - 0.001% SERIES A1 PREF 26MR43 (16057 at 10.0000); MATRIX GAS AND RENEWABLES LIMITED (37500 at 10.0000); MONEYCLUB TECHNOLOGIES PRIVATE LIMITED (45 at 10.0000); PROCYON STAR PRIVATE LIMITED - 0.001% SERIES SEED PREF 06AG45 (1429 at 10.0000); PROCYON STAR PRIVATE LIMITED (6967 at 10.0000); STAY VISTA PRIVATE LIMITED - 0.001% SERIES 2 (2699 at 10.0000); STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ (10 at 2.0000); STERLITE GRID 5 LIMITED (10 at 2.0000); TIERAMET LIMITED (2 at 2.0000); ZIPPMAT PRIVATE LIMITED - 0.01% SERIES SEED 4 PREF 27AG44 (7 at 100.0000); ZIPPMAT PRIVATE LIMITED (1 at 10.0000)."
   }
  ],
  "holdings": [
@@ -741,7 +745,7 @@
   },
   {
    "security": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
-   "securityKey": "kei-industries-limited-new",
+   "securityKey": "kei-industries",
    "isin": "INE878B01027",
    "symbol": null,
    "printedSecurity": null,
@@ -909,7 +913,7 @@
   },
   {
    "security": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
-   "securityKey": "paramount-communications-limited-new",
+   "securityKey": "paramount-communications",
    "isin": "INE074B01023",
    "symbol": null,
    "printedSecurity": null,
@@ -1085,7 +1089,7 @@
    "providerSector": null,
    "manager": null,
    "memberId": null,
-   "quantity": 4167,
+   "quantity": 6967,
    "unitCost": null,
    "totalCost": null,
    "marketPrice": null,
@@ -1203,7 +1207,7 @@
   },
   {
    "security": "SKY CAPITAL RISING TITANS FUND I - SKY RTF HUDLE A1 - Restricted Transferability",
-   "securityKey": "sky-capital-rising-titans-fund-i-sky-rtf-hudle-a1-restricted-transferability",
+   "securityKey": "sky-capital-rising-titans-fund-hudle-class-a1",
    "isin": "INF1V9N22019",
    "symbol": null,
    "printedSecurity": null,
@@ -1245,7 +1249,7 @@
   },
   {
    "security": "SKY CAPITAL RISING TITANS FUND I - SKY RTF TED A2 - Restricted Transferability",
-   "securityKey": "sky-capital-rising-titans-fund-i-sky-rtf-ted-a2-restricted-transferability",
+   "securityKey": "sky-capital-rising-titans-fund-ted-class-a2",
    "isin": "INF1V9N22043",
    "symbol": null,
    "printedSecurity": null,
@@ -1371,7 +1375,7 @@
   },
   {
    "security": "STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ",
-   "securityKey": "sterlite-electric-limited-pref-02nv36",
+   "securityKey": "sterlite-electric",
    "isin": "INE110V01015",
    "symbol": null,
    "printedSecurity": null,
@@ -1707,7 +1711,7 @@
   },
   {
    "security": "ZIPPMAT PRIVATE LIMITED - 0.01% SERIES SEED 2 PREF 15FB42",
-   "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref-15fb42",
+   "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref",
    "isin": "INE0X3603063",
    "symbol": null,
    "printedSecurity": null,
@@ -1800,48 +1804,6 @@
    "manager": null,
    "memberId": null,
    "quantity": 1,
-   "unitCost": null,
-   "totalCost": null,
-   "marketPrice": null,
-   "accruedIncome": null,
-   "distributedIncome": null,
-   "realized": null,
-   "positionIrrPct": null,
-   "benchmarkIrrPct": null,
-   "absoluteYieldPct": null,
-   "annualizedYieldPct": null,
-   "priceAsOn": null,
-   "faceValue": 10,
-   "lastMovementRate": null,
-   "lastMovementValue": null,
-   "marketValue": null,
-   "gainLoss": null,
-   "pctGainLoss": null,
-   "pctAssets": null,
-   "unrealized": null,
-   "printed": {
-    "marketValue": null,
-    "gainLoss": null,
-    "pctGainLoss": null,
-    "pctAssets": null,
-    "unrealized": null
-   },
-   "marketValueFromPrinted": false,
-   "dedupeGroup": null,
-   "alsoReportedUnder": [],
-   "source": null
-  },
-  {
-   "security": "PROCYON STAR PRIVATE LIMITED",
-   "securityKey": "procyon-star",
-   "isin": "INE29A501017",
-   "symbol": null,
-   "printedSecurity": null,
-   "assetClass": "Unlisted",
-   "providerSector": null,
-   "manager": null,
-   "memberId": null,
-   "quantity": 2800,
    "unitCost": null,
    "totalCost": null,
    "marketPrice": null,

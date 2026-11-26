@@ -316,11 +316,12 @@ export const SUPERSEDED = [
     "zippmat", "zippmat-private-limited-0-01-series-seed-4-pref-27ag44",
   ].map((securityKey) => ({ accountId: "hdfc-bank-nsdl-demat-22025655", securityKey, kind: "unvalued" })),
   ...[
-    // Now-valued depository copies of holdings counted on their own accounts:
+    // Now-valued depository copies of holdings counted on their own accounts (the
+    // 14 Nov scrip spellings fold to these canonical keys via KEY_ALIASES):
     "360-one-private-equity-fund-spl-opp-fd-sr-8-cl-a3-restricted-transferability", // -> 360-one-private-wealth-60117
-    "sky-capital-rising-titans-fund-i-sky-rtf-hudle-a1-restricted-transferability", // -> sky-capital-rising-titans-fund-SKY003
-    "sky-capital-rising-titans-fund-i-sky-rtf-ted-a2-restricted-transferability",   // -> sky-capital-rising-titans-fund-SKY003
-    "zippmat-private-limited-0-01-series-seed-2-pref-15fb42",                        // -> the review's Zippmat line (Bharat)
+    "sky-capital-rising-titans-fund-hudle-class-a1",                                // -> sky-capital-rising-titans-fund-SKY003
+    "sky-capital-rising-titans-fund-ted-class-a2",                                  // -> sky-capital-rising-titans-fund-SKY003
+    "zippmat-private-limited-0-01-series-seed-2-pref",                              // -> the review's Zippmat line (Bharat)
   ].map((securityKey) => ({ accountId: "hdfc-bank-nsdl-demat-22025655", securityKey, kind: "position" })),
 ];
 

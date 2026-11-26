@@ -711,7 +711,7 @@
   },
   {
    "security": "KEI INDUSTRIES LIMITED - NEW EQ RS. 2/",
-   "securityKey": "kei-industries-limited-new",
+   "securityKey": "kei-industries",
    "isin": "INE878B01027",
    "symbol": null,
    "printedSecurity": "KEI INDUSTRIES LIMITED NEW EQRS. 2/",
@@ -837,7 +837,7 @@
   },
   {
    "security": "PARAMOUNT COMMUNICATIONS LIMITED - NEW EQ RS. 2/",
-   "securityKey": "paramount-communications-limited-new",
+   "securityKey": "paramount-communications",
    "isin": "INE074B01023",
    "symbol": null,
    "printedSecurity": "PARAMOUNT COMMUNICATIONS LIMITED NEWEQRS.",
@@ -1089,7 +1089,7 @@
   },
   {
    "security": "SKY CAPITAL RISING TITANS FUND I - SKY RTF HUDLE A1 - Restricted Transferability",
-   "securityKey": "sky-capital-rising-titans-fund-i-sky-rtf-hudle-a1-restricted-transferability",
+   "securityKey": "sky-capital-rising-titans-fund-hudle-class-a1",
    "isin": "INF1V9N22019",
    "symbol": null,
    "printedSecurity": "SKY CAPITAL RISING TITANS FUND I SKY RTF HUDLE Al - Restricted Transferability",
@@ -1215,7 +1215,7 @@
   },
   {
    "security": "STERLITE ELECTRIC LIMITED - PREF 02NV36 EQ",
-   "securityKey": "sterlite-electric-limited-pref-02nv36",
+   "securityKey": "sterlite-electric",
    "isin": "INE110V01015",
    "symbol": null,
    "printedSecurity": "STERLITE ELECTRIC LIMITED EQ",
@@ -1509,7 +1509,7 @@
   },
   {
    "security": "ZIPPMAT PRIVATE LIMITED - 0.01% SERIES SEED 2 PREF 15FB42",
-   "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref-15fb42",
+   "securityKey": "zippmat-private-limited-0-01-series-seed-2-pref",
    "isin": "INE0X3603063",
    "symbol": null,
    "printedSecurity": "ZIPPMAT PRIVATE LIMITED 0.01% SERIES SEED 2 PREF",
