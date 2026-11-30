@@ -39,7 +39,7 @@ writeFileSync(process.argv[2], JSON.stringify({
   accounts: BOOK_ACCOUNTS.map((a) => ({ accountId: a.accountId, accountNo: a.accountNo, owner: a.owner, provider: a.provider, engagement: a.engagement, asOf: a.asOf })),
   positions,
   unvalued: BOOK_UNVALUED_HOLDINGS.map((u) => ({ accountId: u.accountId, securityKey: u.securityKey, isin: u.isin, quantity: u.quantity })),
-  recovered: BOOK_RECOVERED_COSTS.map((r) => ({ accountId: r.accountId, isin: r.isin, quantity: r.quantity })),
+  recovered: BOOK_RECOVERED_COSTS.map((r) => ({ accountId: r.accountId, isin: r.isin, quantity: r.quantity, dated: !!r.cashRecord?.length })),
   movements: Object.values(BOOK_SHARE_MOVEMENTS).map((m) => ({ accountId: m.accountId, securityKey: m.securityKey, isin: m.isin, closing: m.closing, periodTo: m.periodTo })),
   advised: BOOK_ADVISED_BALANCES.map((b) => ({ accountId: b.accountId, isin: b.isin, recordQuantity: b.recordQuantity, quantity: b.quantity, on: b.on })),
   // Each account's dated valuations and the opening of its verified return

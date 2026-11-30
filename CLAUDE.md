@@ -357,7 +357,6 @@ extraction mirrors each archive's own path under `source/`.
 | Kotak Mahindra Mutual Fund | 7111389 | Ajay Jaisinghani | 2026-11-02 | ₹8.50 Cr |
 | Helios Mutual Fund | 10056154 | Ankita Jaisinghani | 2026-11-03 | ₹7.98 Cr |
 | Goldstandard Wealth Private Limited | 100022 | Ankita Jaisinghani | 2026-10-06 | ₹7.67 Cr |
-| HDFC Bank (NSDL demat) | 67613361 | Ankita Jaisinghani | 2026-11-14 | ₹7.34 Cr |
 | Consolidated review (MOPWM) | MOPWM | Not attributed to a member | 2026-06-30 | ₹7.26 Cr |
 | HDFC Bank (NSDL demat) | 22025655 | Bharat Jaisinghani | 2026-11-14 | ₹6.22 Cr\*\* |
 | V.E.C Assago Capital Management LLP | 128004 | Ankita Jaisinghani | 2026-10-07 | ₹6.11 Cr |
@@ -404,6 +403,7 @@ extraction mirrors each archive's own path under `source/`.
 | DSP Mutual Fund | 5799104 | Ajay Jaisinghani | 2026-11-19 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
 | DSP Mutual Fund | 5827311 | Ankita Jaisinghani | 2026-11-19 | ₹0 (a MEASURED zero — every scheme redeemed to nil) |
 | HDFC Bank (NSDL demat) | 58094757 | Bharat Jaisinghani Family Trust | 2026-11-14 | — (**its Polycab is ring-fenced to the Polycab page; its fund units are the depository copy of a folio counted on the owner's own account**) |
+| HDFC Bank (NSDL demat) | 67613361 | Ankita Jaisinghani | 2026-11-14 | — (**the custody demat of the Goldstandard Wealth Private Limited PMS 100022; its shares are counted on the mandate**, Stage 10qo) |
 | HDFC Bank (NSDL demat) | 67786137 | Bharat Jaisinghani Family Trust 3 | 2026-11-14 | — (**its private holding is counted under the review**, Stage 10dh) |
 | HDFC Bank (NSDL demat) | 67786547 | Bharat Jaisinghani Family Trust 2 | 2026-11-14 | — (**its private holding is counted under the review**, Stage 10dh) |
 | HDFC Mutual Fund | 16180583 | Bharat Jaisinghani | 2026-10-05 | ₹0 (a MEASURED zero — both schemes redeemed to nil) |

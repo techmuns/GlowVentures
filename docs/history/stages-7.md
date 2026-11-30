@@ -829,3 +829,44 @@ list.
 `check:reads`, `reconcile:review` (book ₹1,116.82 Cr), `check:financial-integrity`,
 `statements:verify` (publication verified), `test:ingest` (golden 162), `build`
 (tsc + vite) and `test:family` pass; the archive regenerates byte-identically.
+
+### Stage 10qo — HPR on Direct Equity: the custody demat counted once, and five ICICI costs from the register and the trade book
+
+*"Why is HPR absolute still empty for a lot of direct equity holding !! i am sure we
+have all the data for that"* — the family, 30 Nov 2026. 50 of Direct Equity's 68 rows
+had no cost; the records for most of them were already in `source/`.
+
+- **Ankita's HDFC NSDL demat 67613361 is Goldstandard 100022's custody account**
+  (`scripts/lib/pmsCustodyDemats.mjs`). Stage 10qm read it as a new account and put its
+  32 shares under Direct Equity with no cost, while the mandate's own statement already
+  carried 29 of them at the same units, with the manager's cost: the book counted
+  ₹7.34 Cr twice. The statement is addressed care of HDFC Bank Custody Operations and
+  Goldstandard bills a monthly custody fee. The link is declared and held to the
+  statements on every build (same owner, a PMS, ≥ 80% of the demat's lines and value
+  the mandate's at the same units), and the demat's lines are not counted; the five
+  that differ from the manager's 6 Oct statement (Caplin 877 vs 900, Tamilnad
+  Mercantile, Vadilal; Great Eastern and Zydus gone) are named on the account. Book
+  ₹1,116.82 → **₹1,109.48 Cr**, 562 → 530 positions.
+- **Cost from the register and the account's own trades, witnessed by the depository**
+  (`fromDepositoryWindow` in `recoverHoldingCosts.mjs`). Ajay's ICICI demat's NSDL
+  statement prints each holding's units on 1 Jan 2025, every credit and debit since,
+  and its 17 Nov close. A record is published only where the register lots before the
+  window are its opening, the lots and priced buys inside it are its credits, the
+  priced sells its debits, and its close the holding's units. Five now carry cost:
+  ESDS (register 22a/22b/23a/23b, ₹5,22,90,974 — the depository's 10,182-share credit
+  of 6 Feb 2025 at ₹225 ties row 61's ₹22,90,950, which its "10224 at 224" text does
+  not; the review's ₹5.00 Cr omits it), Yash Highvoltage (register 9a/9b plus the
+  trade book's 48,250 shares sold: cost ₹65.15 L, realised ₹4.52 Cr), EMA Partners
+  (register plus 44,000 sold), Federal Bank (one trade-book buy of every share) and
+  Borosil Renewables (2,83,018 warrants at ₹530, converted 2 Nov 2026: cost ₹15.00 Cr;
+  the 75% balance is undated, so no XIRR).
+- Still without a price on file, and named so in `COST-RECOVERY.md`: Indian Bank,
+  IndusInd, RBL and Karur Vysya (credited 2 Jul 2026 through ICICI Securities' clearing,
+  on no trade book), 25,117 of City Union's 1,04,400, and Bharat's 22025655 odd lots.
+- `client:request`: ESDS, Federal Bank, Yash and EMA move to resolved, and Borosil asks
+  for the balance-payment date. The script was already stopping on `main` on Bharat's
+  22025655 items and its start-of-year section (stale since 10qk/10qn); left for a
+  follow-up.
+
+`check:reads`, `reconcile:review` (book ₹1,109.48 Cr), `statements:verify`,
+`test:statements`, `test:ingest` (golden 162) and `build` (tsc + vite) pass.

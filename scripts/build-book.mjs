@@ -45,6 +45,7 @@ import { buildAccountReturnRecords } from "./lib/accountReturnRecords.mjs";
 import { periodEvidence } from "./lib/periodEvidence.mjs";
 import { returnCoverageReport } from "./lib/returnCoverageReport.mjs";
 import { recoverHoldingCosts, recoveryReport } from "./lib/recoverHoldingCosts.mjs";
+import { dropPmsCustodyDemats } from "./lib/pmsCustodyDemats.mjs";
 import { applyRecoveredCost } from "../shared/recoveredCosts.mjs";
 import { loadMopwmTransactions, rollMopwmShareTrades, rollMopwmFundTrades, mopwmCapitalExits, MOTILAL_DEMAT } from "./lib/mopwmTransactions.mjs";
 
@@ -5030,6 +5031,8 @@ function build(archived, archiveCount = archived.length, references = {}) {
     positions.splice(i, 1);
   }
   dropDepositoryDuplicates(positions, accounts, notes);
+  // A PMS mandate's custody demat is the mandate seen from custody (Stage 10qo).
+  dropPmsCustodyDemats(positions, unvaluedHoldings, accounts, notes);
 
   positions.sort((a, b) => a.accountId.localeCompare(b.accountId) || a.securityKey.localeCompare(b.securityKey));
 
@@ -5689,7 +5692,7 @@ function build(archived, archiveCount = archived.length, references = {}) {
 
   const holdingCostRecovery = recoverHoldingCosts({ root: ROOT, accounts, positions,
     unvalued: unvaluedHoldings, shareMovements, docs, archiveCount, mopwm: references.mopwm,
-    reviewWorkbook: references.reviewWorkbook, registerWorkbook: references.registerWorkbook });
+    reviewWorkbook: references.reviewWorkbook, registerWorkbook: references.registerWorkbook, holdingTrades });
   for (const p of positions) Object.assign(p, applyRecoveredCost(p, holdingCostRecovery.records));
   // THE REVIEW'S DATED TRADES PAST A STATEMENT WITH NO TAPE OF ITS OWN (Stage
   // 10hb) — the live layer's roll, as `rolledForward`, where the account's own

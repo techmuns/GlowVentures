@@ -18,11 +18,11 @@ export const BOOK_AS_OF = "2026-11-19";
 
 export const BOOK_SUMMARY: BookSummary = {
   "asOf": "2026-11-19",
-  "listedValue": 8402320006.69,
+  "listedValue": 8328899048.89,
   "privateValue": 2765858718.81,
   "unplacedValue": 0,
-  "totalValue": 11168178725.5,
-  "positionsCount": 562,
+  "totalValue": 11094757767.7,
+  "positionsCount": 530,
   "entitiesCount": 11,
   "startupsCount": 0,
   "accountsCount": 100
@@ -778,7 +778,7 @@ export const BOOK_ACCOUNTS: Account[] = [
     "inceptionDate": null,
     "capitalRecordTo": null,
     "custodian": "HDFC Bank (NSDL demat)",
-    "noPositionsReason": null,
+    "noPositionsReason": "this demat is the custody account of Ankita Jaisinghani's Goldstandard Wealth Private Limited PMS (100022): 29 of its 32 lines are the mandate's own holdings at the same units, so its shares are counted once, on the mandate, with the manager's cost — the 14 Nov 2026 holding statement is addressed care of HDFC Bank Limited Custody Operations, and Goldstandard's bank book for 100022 charges a custody fee every month. Its 2026-11-14 balances differ from the manager's 2026-10-06 statement on 5 line(s), the mandate's later trades, carried when its next statement arrives: CAPLIN POINT LABORATORIES LIMITED 877 (the manager's 900); TAMILNAD MERCANTILE BANK LIMITED 2400 (not on the manager's statement); VADILAL INDUSTRIES LIMITED 60 (not on the manager's statement); Zydus Lifesciences Ltd. (the manager's 2800; not in the demat); Great Eastern Shipping Co. Ltd. (the manager's 2000; not in the demat)",
     "demat": {
       "printed": {
         "depository": "NSDL",
@@ -17376,2022 +17376,6 @@ export const BOOK_POSITIONS: Position[] = [
   },
   {
     "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/0"
-    },
-    "securityKey": "banco-products-india",
-    "security": "BANCO PRODUCTS (INDIA) LIMITED",
-    "symbol": "BANCOINDIA",
-    "isin": "INE213C01025",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2000,
-    "avgCost": null,
-    "currentPrice": 673.95,
-    "costBasis": null,
-    "marketValue": 1347900,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-63923353675bc51182438adb",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/1"
-    },
-    "securityKey": "bls-international-services",
-    "security": "BLS INTERNATIONAL SERVICES LIMITED",
-    "symbol": "BLS",
-    "isin": "INE153T01027",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 6000,
-    "avgCost": null,
-    "currentPrice": 225.5,
-    "costBasis": null,
-    "marketValue": 1353000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-a0517a4803b8f7a099bdfbdc",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/2"
-    },
-    "securityKey": "blue-jet-healthcare",
-    "security": "BLUE JET HEALTHCARE LIMITED",
-    "symbol": "BLUEJET",
-    "isin": "INE0KBH01020",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 6000,
-    "avgCost": null,
-    "currentPrice": 526.6,
-    "costBasis": null,
-    "marketValue": 3159600,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-eec72b53aaf0418b69f8e8b4",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/3"
-    },
-    "securityKey": "can-fin-homes",
-    "security": "CAN FIN HOMES LIMITED",
-    "symbol": "CANFINHOME",
-    "isin": "INE477A01020",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 3000,
-    "avgCost": null,
-    "currentPrice": 776.1,
-    "costBasis": null,
-    "marketValue": 2328300,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-40e64be853ce54cfc39e0e13",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/4"
-    },
-    "securityKey": "caplin-point-laboratories",
-    "security": "CAPLIN POINT LABORATORIES LIMITED",
-    "symbol": "CAPLIPOINT",
-    "isin": "INE475E01026",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 877,
-    "avgCost": null,
-    "currentPrice": 2355.4,
-    "costBasis": null,
-    "marketValue": 2065685.8,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-dd81b8d94ee9aed3e431bfc3",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/5"
-    },
-    "securityKey": "deep-industries",
-    "security": "DEEP INDUSTRIES LIMITED",
-    "symbol": "DEEPINDS",
-    "isin": "INE0FHS01024",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 3200,
-    "avgCost": null,
-    "currentPrice": 647.55,
-    "costBasis": null,
-    "marketValue": 2072160,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-8813eb217d8f911bb7ab0cb3",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/6"
-    },
-    "securityKey": "eclerx-services",
-    "security": "ECLERX SERVICES LIMITED",
-    "symbol": "ECLERX",
-    "isin": "INE738I01010",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 1600,
-    "avgCost": null,
-    "currentPrice": 1565,
-    "costBasis": null,
-    "marketValue": 2504000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-c9e23c03f7955152ef5fa930",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/7"
-    },
-    "securityKey": "eih",
-    "security": "EIH LIMITED",
-    "symbol": "EIHOTEL",
-    "isin": "INE230A01023",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 9500,
-    "avgCost": null,
-    "currentPrice": 311.05,
-    "costBasis": null,
-    "marketValue": 2954975,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-0b582c1b48998e79b7e18a4a",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/8"
-    },
-    "securityKey": "hdfc-asset-management",
-    "security": "HDFC ASSET MANAGEMENT COMPANY LIMITED",
-    "symbol": "HDFCAMC",
-    "isin": "INE127D01025",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 1100,
-    "avgCost": null,
-    "currentPrice": 2648.75,
-    "costBasis": null,
-    "marketValue": 2913625,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-7a2accbc7cd6bc302b2fffa5",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/9"
-    },
-    "securityKey": "icici-bank",
-    "security": "ICICI BANK LIMITED # NEW EQ SH WITH FV RS.2/- AFTER SUB-DIVISION",
-    "symbol": "ICICIBANK",
-    "isin": "INE090A01021",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2000,
-    "avgCost": null,
-    "currentPrice": 1587.7,
-    "costBasis": null,
-    "marketValue": 3175400,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-59730e2f3df2f667e665b872",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/10"
-    },
-    "securityKey": "indian-energy-exchange",
-    "security": "INDIAN ENERGY EXCHANGE LIMITED - FV RS. 2/- EQ NEW FV RS 1",
-    "symbol": "IEX",
-    "isin": "INE022Q01020",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 15000,
-    "avgCost": null,
-    "currentPrice": 116.2,
-    "costBasis": null,
-    "marketValue": 1743000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-5219f12d89652689e94b95f2",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/11"
-    },
-    "securityKey": "indraprastha-medical",
-    "security": "INDRAPRASTHA MEDICAL CORPORATION LIMITED",
-    "symbol": "INDRAMEDCO",
-    "isin": "INE681B01017",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 7750,
-    "avgCost": null,
-    "currentPrice": 352.95,
-    "costBasis": null,
-    "marketValue": 2735362.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-4d2c8756b0c37e8d560b9677",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/12"
-    },
-    "securityKey": "jindal-stainless",
-    "security": "JINDAL STAINLESS LIMITED",
-    "symbol": "JSL",
-    "isin": "INE220G01021",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 3250,
-    "avgCost": null,
-    "currentPrice": 722.45,
-    "costBasis": null,
-    "marketValue": 2347962.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-10c42cbb8516565e9a611d0b",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/28"
-    },
-    "securityKey": "karur-vysya-bank",
-    "security": "THE KARUR VYSYA BANK LIMITED # NEW EQ SH WITH FV RE 2/- AFTER SUB DIVISION",
-    "symbol": "KARURVYSYA",
-    "isin": "INE036D01028",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 8500,
-    "avgCost": null,
-    "currentPrice": 393.5,
-    "costBasis": null,
-    "marketValue": 3344750,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-fc4905ac7bae17d7842699ba",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/13"
-    },
-    "securityKey": "kovai-medical-center-and-hospital",
-    "security": "KOVAI MEDICAL CENTER AND HOSPITAL LIMITED",
-    "symbol": "KOVAI",
-    "isin": "INE177F01017",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 500,
-    "avgCost": null,
-    "currentPrice": 6434.25,
-    "costBasis": null,
-    "marketValue": 3217125,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-c5d609a3dcfa4d308b9cfb6d",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/14"
-    },
-    "securityKey": "life-insurance-corp-of-india",
-    "security": "LIFE INSURANCE CORPORATION OF INDIA",
-    "symbol": "LICI",
-    "isin": "INE0J1Y01017",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 6000,
-    "avgCost": null,
-    "currentPrice": 401,
-    "costBasis": null,
-    "marketValue": 2406000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-7a600a5fb9ed614f8a77feb5",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/15"
-    },
-    "securityKey": "lupin",
-    "security": "LUPIN LIMITED",
-    "symbol": "LUPIN",
-    "isin": "INE326A01037",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 900,
-    "avgCost": null,
-    "currentPrice": 1977.5,
-    "costBasis": null,
-    "marketValue": 1779750,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-4ed72fe3fe7f08e62931dc9a",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/16"
-    },
-    "securityKey": "mahindra-and-mahindra",
-    "security": "MAHINDRA AND MAHINDRA LIMITED",
-    "symbol": "M&M",
-    "isin": "INE101A01026",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 800,
-    "avgCost": null,
-    "currentPrice": 3325.25,
-    "costBasis": null,
-    "marketValue": 2660200,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-026f88ecef65e5473d97626e",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/17"
-    },
-    "securityKey": "motilal-oswal-financial-services",
-    "security": "MOTILAL OSWAL FINANCIAL SERVICES LIMITED",
-    "symbol": "MOTILALOFS",
-    "isin": "INE338I01027",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2250,
-    "avgCost": null,
-    "currentPrice": 1217.25,
-    "costBasis": null,
-    "marketValue": 2738812.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-9c7a49cf3443dfab69240b14",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/18"
-    },
-    "securityKey": "mps",
-    "security": "MPS LIMITED",
-    "symbol": "MPSLTD",
-    "isin": "INE943D01017",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 1250,
-    "avgCost": null,
-    "currentPrice": 2238.95,
-    "costBasis": null,
-    "marketValue": 2798687.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-fe46677fe0d37f509fd7e7a0",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/19"
-    },
-    "securityKey": "oberoi-realty",
-    "security": "OBEROI REALTY LIMITED",
-    "symbol": "OBEROIRLTY",
-    "isin": "INE093I01010",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 1000,
-    "avgCost": null,
-    "currentPrice": 1767,
-    "costBasis": null,
-    "marketValue": 1767000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-d8c8bf0f76cadbe4f4330950",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/20"
-    },
-    "securityKey": "poojaa-precision-engineering",
-    "security": "POOJAA PRECISION ENGG. LIMITED",
-    "symbol": null,
-    "isin": "INE288301026",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2550,
-    "avgCost": null,
-    "currentPrice": 948.65,
-    "costBasis": null,
-    "marketValue": 2419057.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-1e83db416eb0aac5a3805d7f",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/21"
-    },
-    "securityKey": "sagility",
-    "security": "SAGILITY LIMITED",
-    "symbol": "SAGILITY",
-    "isin": "INE0W2G01015",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 45000,
-    "avgCost": null,
-    "currentPrice": 43.04,
-    "costBasis": null,
-    "marketValue": 1936800,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-1fd6c2d738345fdbea1cc1c3",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/22"
-    },
-    "securityKey": "sharda-motor-industries",
-    "security": "SHARDA MOTOR INDUSTRIES LIMITED",
-    "symbol": "SHARDAMOTR",
-    "isin": "INE597I01028",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 1250,
-    "avgCost": null,
-    "currentPrice": 956.85,
-    "costBasis": null,
-    "marketValue": 1196062.5,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-0c9f681764e04767fe0fed0d",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/23"
-    },
-    "securityKey": "sonata-software",
-    "security": "SONATA SOFTWARE LIMITED",
-    "symbol": "SONATSOFTW",
-    "isin": "INE269A01021",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 9000,
-    "avgCost": null,
-    "currentPrice": 242.9,
-    "costBasis": null,
-    "marketValue": 2186100,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-7da194ea46d1b7131558bf2b",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/24"
-    },
-    "securityKey": "state-bank-of-india",
-    "security": "STATE BANK OF INDIA",
-    "symbol": "SBIN",
-    "isin": "INE062A01020",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2250,
-    "avgCost": null,
-    "currentPrice": 1091,
-    "costBasis": null,
-    "marketValue": 2454750,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-d944311221d4eb26f7dc1232",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/25"
-    },
-    "securityKey": "suprajit-engineering",
-    "security": "SUPRAJIT ENGINEERING LIMITED - RE. 1/- EQ NEW F.V RE.1/",
-    "symbol": "SUPRAJIT",
-    "isin": "INE399C01030",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 6000,
-    "avgCost": null,
-    "currentPrice": 460,
-    "costBasis": null,
-    "marketValue": 2760000,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-0852dec079719d2e8785f08a",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/26"
-    },
-    "securityKey": "tamilnad-mercantile-bank",
-    "security": "TAMILNAD MERCANTILE BANK LIMITED",
-    "symbol": null,
-    "isin": "INE668A01016",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 2400,
-    "avgCost": null,
-    "currentPrice": 891.05,
-    "costBasis": null,
-    "marketValue": 2138520,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-55f86b477f54d5736c0bd856",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/27"
-    },
-    "securityKey": "tenneco-clean-air-india",
-    "security": "TENNECO CLEAN AIR INDIA LIMITED",
-    "symbol": "TENNIND",
-    "isin": "INE19RI01016",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 5000,
-    "avgCost": null,
-    "currentPrice": 436.95,
-    "costBasis": null,
-    "marketValue": 2184750,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-396ac77223d13ebe79e08eed",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/29"
-    },
-    "securityKey": "transport-corp-of-india",
-    "security": "TRANSPORT CORPORATION OF INDIA LIMITED - NEW EQ RS. 2/",
-    "symbol": "TCI",
-    "isin": "INE688A01022",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 3750,
-    "avgCost": null,
-    "currentPrice": 825.3,
-    "costBasis": null,
-    "marketValue": 3094875,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-f219e35350429d47423e1ec1",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/30"
-    },
-    "securityKey": "vadilal-industries",
-    "security": "VADILAL INDUSTRIES LIMITED",
-    "symbol": null,
-    "isin": "INE694D01016",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 60,
-    "avgCost": null,
-    "currentPrice": 6937.45,
-    "costBasis": null,
-    "marketValue": 416247,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-52b96ad7f3d588d93dfa1342",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
-      "document": "hdfc-bank-nsdl-demat-67613361-2026-11-14-holdings",
-      "pointer": "/holdings/31"
-    },
-    "securityKey": "waaree-energies",
-    "security": "WAAREE ENERGIES LIMITED",
-    "symbol": "WAAREEENER",
-    "isin": "INE377N01017",
-    "accountId": "hdfc-bank-nsdl-demat-67613361",
-    "memberId": null,
-    "sector": "Unclassified",
-    "providerSector": null,
-    "assetClass": "Equity",
-    "marketSide": "listed",
-    "quantity": 500,
-    "avgCost": null,
-    "currentPrice": 2441,
-    "costBasis": null,
-    "marketValue": 1220500,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
-    "stCostBasis": null,
-    "ltCostBasis": null,
-    "daysToLT": null,
-    "heldSince": null,
-    "accruedIncome": null,
-    "dividendReceived": null,
-    "positionIrrPct": null,
-    "integrity": {
-      "positionId": "position-df16390148bb2f8be05d14a6",
-      "quantityAsOf": "2026-11-14",
-      "formulaVersion": "financial-integrity-v1",
-      "metrics": {
-        "quantity": {
-          "status": "source-backed",
-          "basis": "statement-unit-balance",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "marketValue": {
-          "status": "source-backed",
-          "basis": "statement-valuation",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        },
-        "unrealizedPnL": {
-          "status": "missing",
-          "basis": "derived",
-          "effectiveDate": "2026-11-14",
-          "exceptions": []
-        }
-      }
-    }
-  },
-  {
-    "statementRecord": {
       "document": "hdfc-bank-nsdl-demat-67776424-2026-10-29-holdings",
       "pointer": "/holdings/0"
     },
@@ -23937,14 +21921,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "Equity",
     "marketSide": "listed",
     "quantity": 283018,
-    "avgCost": null,
+    "avgCost": 530,
     "currentPrice": null,
-    "costBasis": null,
+    "costBasis": 149999540,
+    "costBasisSource": "supplementary-record",
     "marketValue": 113391161.7,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
+    "unrealizedPnL": -36608378.3,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": -24.405660377358487,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -23953,6 +21938,42 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "isin": "INE666D01022",
+      "quantity": 283018,
+      "asOf": "2026-11-17",
+      "costBasis": 149999540,
+      "heldPurchases": {
+        "first": "2025-02-13",
+        "last": "2026-11-02",
+        "lots": 1
+      },
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "AJAY SIR - AARTI",
+          "rows": [
+            72
+          ]
+        },
+        {
+          "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+          "sheet": "depository statement",
+          "rows": []
+        }
+      ],
+      "notes": [
+        "the register's 1 dated purchase lot(s) hold every unit the depository statement moves from 2025-01-01 (0 held) to 2026-11-17 (2,83,018)",
+        "2,83,018 warrants at ₹530: ₹3,74,99,885 (25%) paid on 2025-02-13, the balance of ₹11,24,99,655 on conversion by 2026-11-02, a date no record prints",
+        "No dividend record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-fcaa2198e2c5653c1494c5a6",
       "quantityAsOf": "2026-11-17",
@@ -23965,8 +21986,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-17",
           "exceptions": []
         },
@@ -23977,7 +21998,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-16",
           "exceptions": []
@@ -24171,14 +22192,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "Equity",
     "marketSide": "listed",
     "quantity": 643,
-    "avgCost": null,
+    "avgCost": 104,
     "currentPrice": null,
-    "costBasis": null,
+    "costBasis": 66872,
+    "costBasisSource": "supplementary-record",
     "marketValue": 61760.15,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
+    "unrealizedPnL": -5111.8499999999985,
+    "realizedPnL": -974723.25,
+    "costOfUnitsSold": 4576000,
+    "returnPct": -21.10407308235075,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -24187,6 +22209,83 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "isin": "INE0ZOL01023",
+      "quantity": 643,
+      "asOf": "2026-11-17",
+      "costBasis": 66872,
+      "heldPurchases": {
+        "first": "2024-08-30",
+        "last": "2024-08-30",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2024-08-30",
+          "side": "buy",
+          "amount": 4642872
+        },
+        {
+          "date": "2026-10-26",
+          "side": "sell",
+          "amount": 327388.8
+        },
+        {
+          "date": "2026-10-26",
+          "side": "sell",
+          "amount": 1636944.01
+        },
+        {
+          "date": "2026-10-26",
+          "side": "sell",
+          "amount": 1636943.94
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-08-30",
+          "units": 44643
+        },
+        {
+          "date": "2026-10-26",
+          "units": 643
+        }
+      ],
+      "realizedPnL": -974723.25,
+      "costOfUnitsSold": 4576000,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "AJAY SIR - AARTI",
+          "rows": [
+            46
+          ]
+        },
+        {
+          "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+          "sheet": "depository statement",
+          "rows": []
+        },
+        {
+          "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+          "sheet": "order book",
+          "rows": []
+        },
+        {
+          "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+          "sheet": "order book",
+          "rows": []
+        }
+      ],
+      "notes": [
+        "the register's 1 dated purchase lot(s) and the account's 3 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (44,643 held) to 2026-11-17 (643)",
+        "No dividend record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-1eec55024552c9a3a6b72568",
       "quantityAsOf": "2026-11-17",
@@ -24199,8 +22298,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-17",
           "exceptions": []
         },
@@ -24211,7 +22310,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-16",
           "exceptions": []
@@ -24235,14 +22334,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "Equity",
     "marketSide": "listed",
     "quantity": 330898,
-    "avgCost": null,
+    "avgCost": 158.02747070094108,
     "currentPrice": null,
-    "costBasis": null,
+    "costBasis": 52290974,
+    "costBasisSource": "supplementary-record",
     "marketValue": 396250355,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
+    "unrealizedPnL": 343959381,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 657.7796408994027,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -24251,6 +22351,81 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "isin": "INE0DRI01029",
+      "quantity": 330898,
+      "asOf": "2026-11-17",
+      "costBasis": 52290974,
+      "heldPurchases": {
+        "first": "2024-09-17",
+        "last": "2025-01-29",
+        "lots": 3
+      },
+      "cashRecord": [
+        {
+          "date": "2024-09-17",
+          "side": "buy",
+          "amount": 35643628
+        },
+        {
+          "date": "2024-09-30",
+          "side": "buy",
+          "amount": 4356332
+        },
+        {
+          "date": "2024-10-17",
+          "side": "buy",
+          "amount": 10000064
+        },
+        {
+          "date": "2025-01-29",
+          "side": "buy",
+          "amount": 2290950
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-09-17",
+          "units": 259740
+        },
+        {
+          "date": "2024-10-17",
+          "units": 320716
+        },
+        {
+          "date": "2025-02-06",
+          "units": 330898
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "AJAY SIR - AARTI",
+          "rows": [
+            56,
+            57,
+            60,
+            61
+          ]
+        },
+        {
+          "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+          "sheet": "depository statement",
+          "rows": []
+        }
+      ],
+      "notes": [
+        "the register's 3 dated purchase lot(s) hold every unit the depository statement moves from 2025-01-01 (3,20,716 held) to 2026-11-17 (3,30,898)",
+        "register AJAY SIR - AARTI row 61 pays ₹22,90,950 and describes it as \"EQUITY SHARES 10224 AT A PRICE OF RS. 224 EACH\", which does not tie to its own amount; the depository's 2025-02-06 credit of 10,182 shares at ₹225 does, to the rupee",
+        "No dividend record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-5cc5ef677576b2063549e07c",
       "quantityAsOf": "2026-11-17",
@@ -24263,8 +22438,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-17",
           "exceptions": []
         },
@@ -24275,7 +22450,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-16",
           "exceptions": []
@@ -24299,14 +22474,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "Equity",
     "marketSide": "listed",
     "quantity": 90361,
-    "avgCost": null,
+    "avgCost": 331.64968393444076,
     "currentPrice": null,
-    "costBasis": null,
+    "costBasis": 29968197.09,
+    "costBasisSource": "supplementary-record",
     "marketValue": 32710682,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
+    "unrealizedPnL": 2742484.91,
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "returnPct": 9.151317651054597,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -24315,6 +22491,57 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "isin": "INE171A01029",
+      "quantity": 90361,
+      "asOf": "2026-11-17",
+      "costBasis": 29968197.09,
+      "heldPurchases": {
+        "first": "2026-07-02",
+        "last": "2026-07-02",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2026-07-02",
+          "side": "buy",
+          "amount": 29968197.09
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2026-07-02",
+          "units": 90361
+        }
+      ],
+      "realizedPnL": 0,
+      "costOfUnitsSold": 0,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+          "sheet": "depository statement",
+          "rows": []
+        },
+        {
+          "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+          "sheet": "order book",
+          "rows": []
+        },
+        {
+          "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+          "sheet": "order book",
+          "rows": []
+        }
+      ],
+      "notes": [
+        "no earlier purchase and the account's 1 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (0 held) to 2026-11-17 (90,361)",
+        "No dividend record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-29ca219b4b0f9f936f8ce21e",
       "quantityAsOf": "2026-11-17",
@@ -24327,8 +22554,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-17",
           "exceptions": []
         },
@@ -24339,7 +22566,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-16",
           "exceptions": []
@@ -25262,14 +23489,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "Equity",
     "marketSide": "listed",
     "quantity": 90212,
-    "avgCost": null,
+    "avgCost": 72.22284817984304,
     "currentPrice": null,
-    "costBasis": null,
+    "costBasis": 6515367.58,
+    "costBasisSource": "supplementary-record",
     "marketValue": 115435275.2,
-    "unrealizedPnL": null,
-    "realizedPnL": null,
-    "costOfUnitsSold": null,
-    "returnPct": null,
+    "unrealizedPnL": 108919907.62,
+    "realizedPnL": 45220293.74,
+    "costOfUnitsSold": 3484752.42,
+    "returnPct": 1541.383516997796,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -25278,6 +23506,183 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "icici-bank-nsdl-demat-49794950",
+      "isin": "INE00GK01023",
+      "quantity": 90212,
+      "asOf": "2026-11-17",
+      "costBasis": 6515367.58,
+      "heldPurchases": {
+        "first": "2024-04-15",
+        "last": "2024-04-15",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2024-04-15",
+          "side": "buy",
+          "amount": 7000084
+        },
+        {
+          "date": "2024-05-15",
+          "side": "buy",
+          "amount": 3000036
+        },
+        {
+          "date": "2026-06-24",
+          "side": "sell",
+          "amount": 2197781.49
+        },
+        {
+          "date": "2026-06-24",
+          "side": "sell",
+          "amount": 1321933.59
+        },
+        {
+          "date": "2026-06-24",
+          "side": "sell",
+          "amount": 884103.3
+        },
+        {
+          "date": "2026-06-24",
+          "side": "sell",
+          "amount": 1789725.97
+        },
+        {
+          "date": "2026-06-24",
+          "side": "sell",
+          "amount": 4410062.98
+        },
+        {
+          "date": "2026-06-25",
+          "side": "sell",
+          "amount": 4418068.97
+        },
+        {
+          "date": "2026-06-30",
+          "side": "sell",
+          "amount": 1746745.21
+        },
+        {
+          "date": "2026-06-30",
+          "side": "sell",
+          "amount": 2621067.08
+        },
+        {
+          "date": "2026-07-07",
+          "side": "sell",
+          "amount": 1332667.27
+        },
+        {
+          "date": "2026-07-08",
+          "side": "sell",
+          "amount": 4541538.72
+        },
+        {
+          "date": "2026-07-09",
+          "side": "sell",
+          "amount": 1434334.23
+        },
+        {
+          "date": "2026-07-09",
+          "side": "sell",
+          "amount": 953225.44
+        },
+        {
+          "date": "2026-07-09",
+          "side": "sell",
+          "amount": 950227.99
+        },
+        {
+          "date": "2026-07-09",
+          "side": "sell",
+          "amount": 949228.86
+        },
+        {
+          "date": "2026-07-09",
+          "side": "sell",
+          "amount": 948254.68
+        },
+        {
+          "date": "2026-11-03",
+          "side": "sell",
+          "amount": 12776196.75
+        },
+        {
+          "date": "2026-11-03",
+          "side": "sell",
+          "amount": 5429883.63
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2024-04-15",
+          "units": 138462
+        },
+        {
+          "date": "2026-06-24",
+          "units": 126462
+        },
+        {
+          "date": "2026-06-25",
+          "units": 121462
+        },
+        {
+          "date": "2026-06-30",
+          "units": 116462
+        },
+        {
+          "date": "2026-07-07",
+          "units": 114962
+        },
+        {
+          "date": "2026-07-08",
+          "units": 109962
+        },
+        {
+          "date": "2026-07-09",
+          "units": 104462
+        },
+        {
+          "date": "2026-11-03",
+          "units": 90212
+        }
+      ],
+      "realizedPnL": 45220293.74,
+      "costOfUnitsSold": 3484752.42,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "AJAY SIR - AARTI",
+          "rows": [
+            23,
+            24
+          ]
+        },
+        {
+          "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+          "sheet": "depository statement",
+          "rows": []
+        },
+        {
+          "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+          "sheet": "order book",
+          "rows": []
+        },
+        {
+          "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+          "sheet": "order book",
+          "rows": []
+        }
+      ],
+      "notes": [
+        "the register's 1 dated purchase lot(s) and the account's 17 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (1,38,462 held) to 2026-11-17 (90,212)",
+        "No dividend record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-a00572c592768bcb56f47737",
       "quantityAsOf": "2026-11-17",
@@ -25290,8 +23695,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-17",
           "exceptions": []
         },
@@ -25302,7 +23707,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-16",
           "exceptions": []
@@ -46998,6 +45403,181 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
+    "isin": "INE00GK01023",
+    "quantity": 90212,
+    "asOf": "2026-11-17",
+    "costBasis": 6515367.58,
+    "heldPurchases": {
+      "first": "2024-04-15",
+      "last": "2024-04-15",
+      "lots": 1
+    },
+    "cashRecord": [
+      {
+        "date": "2024-04-15",
+        "side": "buy",
+        "amount": 7000084
+      },
+      {
+        "date": "2024-05-15",
+        "side": "buy",
+        "amount": 3000036
+      },
+      {
+        "date": "2026-06-24",
+        "side": "sell",
+        "amount": 2197781.49
+      },
+      {
+        "date": "2026-06-24",
+        "side": "sell",
+        "amount": 1321933.59
+      },
+      {
+        "date": "2026-06-24",
+        "side": "sell",
+        "amount": 884103.3
+      },
+      {
+        "date": "2026-06-24",
+        "side": "sell",
+        "amount": 1789725.97
+      },
+      {
+        "date": "2026-06-24",
+        "side": "sell",
+        "amount": 4410062.98
+      },
+      {
+        "date": "2026-06-25",
+        "side": "sell",
+        "amount": 4418068.97
+      },
+      {
+        "date": "2026-06-30",
+        "side": "sell",
+        "amount": 1746745.21
+      },
+      {
+        "date": "2026-06-30",
+        "side": "sell",
+        "amount": 2621067.08
+      },
+      {
+        "date": "2026-07-07",
+        "side": "sell",
+        "amount": 1332667.27
+      },
+      {
+        "date": "2026-07-08",
+        "side": "sell",
+        "amount": 4541538.72
+      },
+      {
+        "date": "2026-07-09",
+        "side": "sell",
+        "amount": 1434334.23
+      },
+      {
+        "date": "2026-07-09",
+        "side": "sell",
+        "amount": 953225.44
+      },
+      {
+        "date": "2026-07-09",
+        "side": "sell",
+        "amount": 950227.99
+      },
+      {
+        "date": "2026-07-09",
+        "side": "sell",
+        "amount": 949228.86
+      },
+      {
+        "date": "2026-07-09",
+        "side": "sell",
+        "amount": 948254.68
+      },
+      {
+        "date": "2026-11-03",
+        "side": "sell",
+        "amount": 12776196.75
+      },
+      {
+        "date": "2026-11-03",
+        "side": "sell",
+        "amount": 5429883.63
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-04-15",
+        "units": 138462
+      },
+      {
+        "date": "2026-06-24",
+        "units": 126462
+      },
+      {
+        "date": "2026-06-25",
+        "units": 121462
+      },
+      {
+        "date": "2026-06-30",
+        "units": 116462
+      },
+      {
+        "date": "2026-07-07",
+        "units": 114962
+      },
+      {
+        "date": "2026-07-08",
+        "units": 109962
+      },
+      {
+        "date": "2026-07-09",
+        "units": 104462
+      },
+      {
+        "date": "2026-11-03",
+        "units": 90212
+      }
+    ],
+    "realizedPnL": 45220293.74,
+    "costOfUnitsSold": 3484752.42,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "AJAY SIR - AARTI",
+        "rows": [
+          23,
+          24
+        ]
+      },
+      {
+        "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+        "sheet": "depository statement",
+        "rows": []
+      },
+      {
+        "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+        "sheet": "order book",
+        "rows": []
+      },
+      {
+        "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+        "sheet": "order book",
+        "rows": []
+      }
+    ],
+    "notes": [
+      "the register's 1 dated purchase lot(s) and the account's 17 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (1,38,462 held) to 2026-11-17 (90,212)",
+      "No dividend record is claimed"
+    ]
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE00YJ01010",
     "quantity": 116979,
     "asOf": "2026-11-17",
@@ -47044,6 +45624,154 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": []
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "isin": "INE0DRI01029",
+    "quantity": 330898,
+    "asOf": "2026-11-17",
+    "costBasis": 52290974,
+    "heldPurchases": {
+      "first": "2024-09-17",
+      "last": "2025-01-29",
+      "lots": 3
+    },
+    "cashRecord": [
+      {
+        "date": "2024-09-17",
+        "side": "buy",
+        "amount": 35643628
+      },
+      {
+        "date": "2024-09-30",
+        "side": "buy",
+        "amount": 4356332
+      },
+      {
+        "date": "2024-10-17",
+        "side": "buy",
+        "amount": 10000064
+      },
+      {
+        "date": "2025-01-29",
+        "side": "buy",
+        "amount": 2290950
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-09-17",
+        "units": 259740
+      },
+      {
+        "date": "2024-10-17",
+        "units": 320716
+      },
+      {
+        "date": "2025-02-06",
+        "units": 330898
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "AJAY SIR - AARTI",
+        "rows": [
+          56,
+          57,
+          60,
+          61
+        ]
+      },
+      {
+        "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+        "sheet": "depository statement",
+        "rows": []
+      }
+    ],
+    "notes": [
+      "the register's 3 dated purchase lot(s) hold every unit the depository statement moves from 2025-01-01 (3,20,716 held) to 2026-11-17 (3,30,898)",
+      "register AJAY SIR - AARTI row 61 pays ₹22,90,950 and describes it as \"EQUITY SHARES 10224 AT A PRICE OF RS. 224 EACH\", which does not tie to its own amount; the depository's 2025-02-06 credit of 10,182 shares at ₹225 does, to the rupee",
+      "No dividend record is claimed"
+    ]
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "isin": "INE0ZOL01023",
+    "quantity": 643,
+    "asOf": "2026-11-17",
+    "costBasis": 66872,
+    "heldPurchases": {
+      "first": "2024-08-30",
+      "last": "2024-08-30",
+      "lots": 1
+    },
+    "cashRecord": [
+      {
+        "date": "2024-08-30",
+        "side": "buy",
+        "amount": 4642872
+      },
+      {
+        "date": "2026-10-26",
+        "side": "sell",
+        "amount": 327388.8
+      },
+      {
+        "date": "2026-10-26",
+        "side": "sell",
+        "amount": 1636944.01
+      },
+      {
+        "date": "2026-10-26",
+        "side": "sell",
+        "amount": 1636943.94
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-08-30",
+        "units": 44643
+      },
+      {
+        "date": "2026-10-26",
+        "units": 643
+      }
+    ],
+    "realizedPnL": -974723.25,
+    "costOfUnitsSold": 4576000,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "AJAY SIR - AARTI",
+        "rows": [
+          46
+        ]
+      },
+      {
+        "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+        "sheet": "depository statement",
+        "rows": []
+      },
+      {
+        "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+        "sheet": "order book",
+        "rows": []
+      },
+      {
+        "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+        "sheet": "order book",
+        "rows": []
+      }
+    ],
+    "notes": [
+      "the register's 1 dated purchase lot(s) and the account's 3 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (44,643 held) to 2026-11-17 (643)",
+      "No dividend record is claimed"
+    ]
   },
   {
     "accountId": "icici-bank-nsdl-demat-49794950",
@@ -47155,6 +45883,55 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       "Payment register: 11,364 shares at ₹1,100 on 2024-07-12 and 46,875 shares at ₹160 on 2025-11-03; with the 10:1 bonus of 2025-06-25 they are every unit held",
       "Sotefin Bharat Limited, Red Herring Prospectus (BSE, 9 Jul 2026), bonus allotment of 25 Jun 2025: \"Ajay T Jaisinghani 1,13,640\" — https://www.bseindia.com/downloads/ipo/Sotefin%20Bharat%20Ltd%20-%20RHP&GID_150720262012.zip",
       "No complete separate sales/income record is claimed"
+    ]
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "isin": "INE171A01029",
+    "quantity": 90361,
+    "asOf": "2026-11-17",
+    "costBasis": 29968197.09,
+    "heldPurchases": {
+      "first": "2026-07-02",
+      "last": "2026-07-02",
+      "lots": 1
+    },
+    "cashRecord": [
+      {
+        "date": "2026-07-02",
+        "side": "buy",
+        "amount": 29968197.09
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2026-07-02",
+        "units": 90361
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+        "sheet": "depository statement",
+        "rows": []
+      },
+      {
+        "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
+        "sheet": "order book",
+        "rows": []
+      },
+      {
+        "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
+        "sheet": "order book",
+        "rows": []
+      }
+    ],
+    "notes": [
+      "no earlier purchase and the account's 1 priced trade(s) hold every unit the depository statement moves from 2025-01-01 (0 held) to 2026-11-17 (90,361)",
+      "No dividend record is claimed"
     ]
   },
   {
@@ -47278,6 +46055,40 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": []
+  },
+  {
+    "accountId": "icici-bank-nsdl-demat-49794950",
+    "isin": "INE666D01022",
+    "quantity": 283018,
+    "asOf": "2026-11-17",
+    "costBasis": 149999540,
+    "heldPurchases": {
+      "first": "2025-02-13",
+      "last": "2026-11-02",
+      "lots": 1
+    },
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "AJAY SIR - AARTI",
+        "rows": [
+          72
+        ]
+      },
+      {
+        "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
+        "sheet": "depository statement",
+        "rows": []
+      }
+    ],
+    "notes": [
+      "the register's 1 dated purchase lot(s) hold every unit the depository statement moves from 2025-01-01 (0 held) to 2026-11-17 (2,83,018)",
+      "2,83,018 warrants at ₹530: ₹3,74,99,885 (25%) paid on 2025-02-13, the balance of ₹11,24,99,655 on conversion by 2026-11-02, a date no record prints",
+      "No dividend record is claimed"
+    ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
@@ -55627,7 +54438,7 @@ export const BOOK_NAV_COVERAGE: NavCoverage = {
       "provider": "HDFC Bank (NSDL demat)",
       "accountNo": "67613361",
       "date": "2026-11-14",
-      "bookValue": 73420957.8
+      "bookValue": 0
     },
     {
       "accountId": "hdfc-bank-nsdl-demat-67776424",
@@ -56043,7 +54854,7 @@ export const BOOK_ATTRIBUTION: Attribution = {
   "enteredValue": 302007760.26,
   "exitedValue": 99872612.94,
   "undecomposedValue": 26335028.43,
-  "bookValue": 11168178725.5,
+  "bookValue": 11094757767.7,
   "coveredBookValue": 6807610641.71,
   "accounts": [
     {
@@ -66592,7 +65403,7 @@ export const BOOK_ACCOUNT_RETURN_RECORDS: Record<string, AccountReturnCoverage> 
   "hdfc-bank-nsdl-demat-67613361": {
     "latestValuationDate": "2026-11-14",
     "record": null,
-    "gap": "Opening valuation and complete dated cash flows are missing"
+    "gap": "No complete valued portfolio for a return"
   },
   "hdfc-bank-nsdl-demat-67776424": {
     "latestValuationDate": "2026-10-29",

@@ -7,7 +7,7 @@ import { readSpreadsheet } from '../ingest/lib/sheet.mjs';
 import { readTransactions, serialToIso, REVIEW_WORKBOOK, REVIEW_AS_OF } from './reviewPrivateRead.mjs';
 import { fifoLedger, UNIT_TIE } from '../../shared/fifo.mjs';
 import { ownerIdFor } from '../../shared/owners.mjs';
-import { registerAllotment } from './registerRecords.mjs';
+import { registerAllotment, registerRow } from './registerRecords.mjs';
 import { MOPWM_TRANSACTIONS, loadMopwmTransactions, mopwmRowsFor, replayMopwmRows, reportDate } from './mopwmTransactions.mjs';
 
 // Identity aliases, not cost overrides. No amount, quantity or purchase date is
@@ -46,6 +46,7 @@ export const REVIEW_FUNDS = Object.freeze({
   INF109KA11J9: 'ICICI Prudential Equity Savings Fund - Direct Plan',
 });
 const r2 = (v) => Math.round(v * 100) / 100;
+const r6 = (v) => Math.round(v * 1e6) / 1e6;
 const finite = (v) => typeof v === 'number' && Number.isFinite(v);
 export const REGISTER = 'source/august-2026-f/NEW INVESTMENT SHEET.xlsx';
 /** The priced purchases and sales of a replay, with its dated income, oldest first. Noncash switches move no money. */
@@ -216,7 +217,164 @@ function fromMopwm(report,t,a,prior=NO_RECORD) {
       ...(m.salesAfter?[`${m.salesAfter} sale(s) after ${t.asOf} (rows ${m.salesAfterRows.join(', ')}); a newer holding balance is required`]:[])]}};
 }
 
-export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovements,docs,archiveCount=docs.length,mopwm=loadMopwmTransactions(root),reviewWorkbook,registerWorkbook}) {
+// ── THE REGISTER'S PAYMENTS AND THE ACCOUNT'S OWN PRICED TRADES, EVERY UNIT
+//    WITNESSED BY THE DEPOSITORY (Stage 10qo) ─────────────────────────────────
+//
+//   *"Why is HPR absolute still empty for a lot of direct equity holding !! i am
+//    sure we have all the data for that"* — the family, 30 Nov 2026.
+//
+// Ajay's ICICI demat (49794950) carried ₹75.75 Cr of shares with no cost, each
+// "No quantity-matched owner-specific acquisition record", because the paths
+// above read the review, the register and MOPWM's report alone and ask each to
+// hold the custodian's units BY ITSELF. Five of them are held by two records
+// together: the register's payments for what was bought before the account's
+// ICICI trade books begin, and those trade books' priced buys and sells after —
+// ESDS (three payments), Yash Highvoltage (one purchase, 48,250 shares since sold
+// on the trade book), EMA Partners (one purchase, 44,000 sold), Federal Bank (one
+// trade-book buy) and Borosil Renewables (warrants converted into shares).
+//
+// The witness is the account's own NSDL transaction statement, which prints each
+// holding's units at its window's start, every credit and debit inside it, and
+// its close. A record is published only where:
+//   • the register lots before the window are exactly its opening units;
+//   • the lots dated inside it plus the priced buys are exactly its credits;
+//   • the priced sells are exactly its debits, and no corporate action moves it;
+//   • and its close is the holding statement's own units on the same day.
+// The register rows are found by sheet and serial and must carry the name and
+// holder written here (`registerRow`), or the build stops.
+const AJAY_ICICI = 'icici-bank-nsdl-demat-49794950';
+const ajayRow = (sr, name) => ({ sheet:'AJAY SIR - AARTI', sr, name, under:'AJAY' });
+export const DEPOSITORY_LOTS = Object.freeze([
+  // 1,38,462 shares for ₹1,00,00,120 in two escrow payments; the review's
+  // Transactions since inception prints the same purchase (row 433).
+  { accountId:AJAY_ICICI, isin:'INE00GK01023', security:'Yash Highvoltage',
+    lots:[{ rows:[ajayRow('9a', /YASH HIGH VOLTAGE$/), ajayRow('9b', /YASH HIGH VOLTAGE$/)], units:/^TOTAL - ([\d,]+) EQUITY SHARES OF RS\. ([\d.]+)$/ }] },
+  { accountId:AJAY_ICICI, isin:'INE0ZOL01023', security:'EMA Partners India',
+    lots:[{ rows:[ajayRow('17', /^EMA PARTNERS INDIA PVT LTD$/)], units:/^([\d,]+) EQUITY SHARES OF RS\. ([\d.]+) EACH$/ }] },
+  // 2,59,740 from ESDS Partners LLC at ₹154 (₹43,56,332 of it the TDS paid to the
+  // government on the seller's behalf), 60,976 from the company at ₹164, and the
+  // depository's 6 Feb 2025 private-placement credit of 10,182 at ₹225. The review
+  // prints the first two only (₹5.00 Cr, Private Investments!D16).
+  { accountId:AJAY_ICICI, isin:'INE0DRI01029', security:'ESDS Software Solution',
+    lots:[
+      { rows:[ajayRow('22a', /^ESDS PARTNERS LLC$/), ajayRow('22b', /^ESDS PARTNERS LLC$/)], units:/^([\d,]+) SHARES OF RS\. ([\d.]+) EACH$/ },
+      { rows:[ajayRow('23a', /^ESDS SOFTWARE SOLUTION LIMITED$/)], units:/^EQUITY SHARES ([\d,]+) AT A PRICE OF RS\. ([\d.]+) EACH$/ },
+      { rows:[ajayRow('23b', /^ESDS SOFTWARE SOLUTION LIMITED$/)], receipt:{ date:'2025-02-06', units:10182, kind:/Private Placement/i }, rate:225 },
+    ] },
+  // 2,83,018 warrants at ₹530, a quarter paid on subscription; the depository
+  // credits 2,83,018 shares "By Conv of warrants into shares" on 2 Nov 2026, which
+  // a warrant does only once its issue price is paid in full. No record dates
+  // that balance, so the holding has a cost and no money-weighted return.
+  { accountId:AJAY_ICICI, isin:'INE666D01022', security:'Borosil Renewables',
+    lots:[{ rows:[ajayRow('32', /^BOROSIL RENEWABLE LTD$/)], units:/^([\d,]+) WARRANTS OF RS\. ([\d.]+) EACH$/, upfront:0.25,
+      receipt:{ date:'2026-11-02', units:283018, kind:/Conv of warrants/i } }] },
+]);
+
+const inr = (v) => `₹${Number(v).toLocaleString('en-IN', { maximumFractionDigits:2 })}`;
+
+/** One register lot, held to its own arithmetic and, where it names one, the depository's dated credit. */
+function depositoryLot(wb, spec, credits) {
+  const rows = spec.rows.map((x) => registerRow(wb, x));
+  const paid = rows.reduce((s, r) => s + r.amount, 0);
+  const head = rows[0];
+  let units = null, rate = null;
+  const m = spec.units?.exec(head.detail);
+  if (spec.units && !m) return { reason:`register ${head.sheet} row ${head.row} no longer prints its units and rate ("${head.detail}")` };
+  if (m) { units = Number(m[1].replaceAll(',', '')); rate = Number(m[2].replaceAll(',', '')); }
+  const notes = [];
+  if (spec.receipt) {
+    const hit = credits.filter((x) => x.date === spec.receipt.date && Math.abs(x.quantity - spec.receipt.units) <= UNIT_TIE && spec.receipt.kind.test(x.description ?? ''));
+    if (hit.length !== 1) return { reason:`the depository statement does not credit ${spec.receipt.units} units on ${spec.receipt.date}` };
+    if (units == null) {
+      units = spec.receipt.units; rate = spec.rate;
+      notes.push(`register ${head.sheet} row ${head.row} pays ${inr(head.amount)} and describes it as "${head.detail}", which does not tie to its own amount; the depository's ${spec.receipt.date} credit of ${units.toLocaleString('en-IN')} shares at ${inr(rate)} does, to the rupee`);
+    } else if (Math.abs(units - spec.receipt.units) > UNIT_TIE) return { reason:`the register's ${units} units are not the depository's ${spec.receipt.units} credited on ${spec.receipt.date}` };
+  }
+  const price = units * rate;
+  if (spec.upfront) {
+    if (Math.abs(price * spec.upfront - paid) > 1) return { reason:`register row ${head.row}: ${spec.upfront * 100}% of ${units} × ${rate} is not the ${inr(paid)} paid` };
+    notes.push(`${units.toLocaleString('en-IN')} warrants at ${inr(rate)}: ${inr(paid)} (${spec.upfront * 100}%) paid on ${head.date}, the balance of ${inr(price - paid)} on conversion by ${spec.receipt.date}, a date no record prints`);
+  } else if (Math.abs(price - paid) > 1) return { reason:`register row ${head.row}: ${units} × ${rate} is not the ${inr(paid)} paid` };
+  return { date:head.date, unitsOn:spec.receipt?.date ?? head.date, units, cost:r2(spec.upfront ? price : paid),
+    payments:spec.upfront ? null : rows.map((r) => ({ date:r.date, amount:r.amount })), evidence:{ sheet:head.sheet, rows:rows.map((r) => r.row) }, notes };
+}
+
+/**
+ * A holding's cost from register lots and the account's own priced trades,
+ * witnessed by the depository — `{ record }`, `{ reason }`, or null where the
+ * account has neither for this ISIN.
+ */
+export function fromDepositoryWindow(t, a, { wb, docs, holdingTrades }) {
+  const spec = DEPOSITORY_LOTS.find((s) => s.accountId === t.accountId && s.isin === t.isin);
+  const trades = (holdingTrades[`${t.accountId}|${t.securityKey}`] ?? []).filter((x) => x.date <= t.asOf);
+  const accountTrades = Object.keys(holdingTrades).some((k) => k.startsWith(`${t.accountId}|`));
+  const windows = docs.filter((d) => d.reportType === 'demat-transactions' && d.provider === a.provider && d.accountNo === a.accountNo && d.periodFrom && d.periodTo === t.asOf);
+  if (!spec && !trades.length && !accountTrades) return null;
+  if (windows.length !== 1) return spec || trades.length ? { reason:`no single depository transaction statement of this account runs to the holding's own date, ${t.asOf}, to witness its units` } : null;
+  const w = windows[0];
+  const at = w.positionsAsOf?.find((p) => p.isin === t.isin);
+  if (!at) return spec || trades.length ? { reason:`the depository statement to ${w.periodTo} carries no balance of this ISIN` } : null;
+  const mv = at.movements ?? {};
+  const credits = (w.transactions ?? []).filter((x) => x.isin === t.isin && x.side === 'receipt');
+  const span = credits.map((x) => x.date).sort();
+  const n = (v) => Number(v).toLocaleString('en-IN');
+  if (!spec && !trades.length) {
+    return { reason:`the depository statement credits ${n(mv.unitsIn ?? 0)} of its ${n(t.quantity)} units${span.length ? ` from ${span[0]} to ${span.at(-1)}` : ''}${at.opening ? ` and holds ${n(at.opening)} on ${w.periodFrom}` : ''}, and no trade book, contract note or register payment in this drop prices them` };
+  }
+  if (at.movementsReason || mv.unclassified || mv.corporateActionIn || mv.corporateActionOut) return { reason:`the depository statement's movements of it do not reconcile, or a corporate action moves it` };
+  if (trades.some((x) => !(x.quantity > 0) || !Number.isFinite(x.amount))) return { reason:'a trade of it prints no units or no settled amount' };
+  const lots = [];
+  for (const l of spec?.lots ?? []) {
+    const lot = depositoryLot(wb, l, credits);
+    if (lot.reason) return { reason:lot.reason };
+    lots.push(lot);
+  }
+  const sum = (xs, f) => xs.reduce((s, x) => s + f(x), 0);
+  const buys = (from, to) => sum(trades.filter((x) => x.side === 'buy' && x.date >= from && x.date <= to), (x) => x.quantity);
+  const sells = (from, to) => sum(trades.filter((x) => x.side === 'sell' && x.date >= from && x.date <= to), (x) => x.quantity);
+  const before = r6(sum(lots.filter((l) => l.unitsOn < w.periodFrom), (l) => l.units));
+  const tradesBefore = trades.filter((x) => x.date < w.periodFrom);
+  if (tradesBefore.length) return { reason:`${tradesBefore.length} of its priced trades fall before the depository statement opens on ${w.periodFrom}` };
+  const lotsIn = r6(sum(lots.filter((l) => l.unitsOn >= w.periodFrom && l.unitsOn <= w.periodTo), (l) => l.units));
+  const boughtIn = r6(buys(w.periodFrom, w.periodTo)), soldIn = r6(sells(w.periodFrom, w.periodTo));
+  if (Math.abs(before - at.opening) > UNIT_TIE) return { reason:`the depository holds ${n(at.opening)} units on ${w.periodFrom}; the dated payments before it bought ${n(before)}` };
+  if (Math.abs(lotsIn + boughtIn - mv.unitsIn) > UNIT_TIE) return { reason:`the depository credits ${n(mv.unitsIn)} units from ${w.periodFrom} to ${w.periodTo}; the priced trades and payments in that window buy ${n(lotsIn + boughtIn)}, so ${n(r6(mv.unitsIn - lotsIn - boughtIn))} arrived on no priced record` };
+  if (Math.abs(soldIn - mv.unitsOut) > UNIT_TIE) return { reason:`the depository debits ${n(mv.unitsOut)} units in its window; the priced trades sell ${n(soldIn)}` };
+  if (Math.abs(at.quantity - t.quantity) > UNIT_TIE) return { reason:`the depository closes on ${n(at.quantity)} units; the holding statement holds ${n(t.quantity)}` };
+
+  const events = [
+    ...lots.map((l) => ({ date:l.date, kind:'buy', cls:t.isin, units:l.units, amount:l.cost })),
+    ...trades.map((x) => ({ date:x.date, kind:x.side, cls:t.isin, units:x.quantity, amount:x.amount })),
+  ];
+  const ledger = fifoLedger(events);
+  if (ledger.shortfalls.length) return { reason:'a sale takes units no earlier purchase holds' };
+  if (Math.abs(ledger.unitsHeld - t.quantity) > UNIT_TIE) return { reason:`FIFO holds ${ledger.unitsHeld} units; custodian records ${t.quantity}` };
+  const held = ledger.lots.filter((l) => l.units > UNIT_TIE);
+  // A warrant's shares are held from the conversion that completed their payment.
+  const lastOf = (d) => lots.find((l) => l.date === d && !l.payments)?.unitsOn ?? d;
+  const heldDates = held.map((l) => l.date).sort();
+  // EVERY RUPEE ON ITS OWN DAY — unless a payment is undated (Borosil's warrant
+  // balance), when the holding has a cost and no money-weighted return.
+  const dated = lots.every((l) => l.payments);
+  const steps = [...lots.map((l) => ({ date:l.unitsOn, units:l.units })), ...trades.map((x) => ({ date:x.date, units:x.side === 'buy' ? x.quantity : -x.quantity }))]
+    .sort((x, y) => x.date.localeCompare(y.date));
+  let units = 0;
+  const unitRecord = [...new Map(steps.map((s) => [s.date, r6(units += s.units)])).entries()].map(([date, u]) => ({ date, units:u }));
+  const cashRecord = !dated ? null : [...lots.flatMap((l) => l.payments.map((p) => ({ date:p.date, side:'buy', amount:r2(p.amount) }))),
+    ...trades.map((x) => ({ date:x.date, side:x.side, amount:r2(x.amount) }))].sort((x, y) => x.date.localeCompare(y.date));
+  const orderBooks = [...new Set(docs.filter((d) => d.reportType === 'transaction-statement' && d.provider === a.provider && d.accountNo === a.accountNo && (d.transactions ?? []).some((x) => x.isin === t.isin)).map((d) => d.sourcePath))].sort();
+  return { record:{ accountId:t.accountId, isin:t.isin, quantity:t.quantity, asOf:t.asOf, costBasis:r2(ledger.costHeld),
+    ...(heldDates.length ? { heldPurchases:{ first:heldDates[0], last:lastOf(heldDates.at(-1)), lots:held.length } } : {}),
+    ...(dated ? { cashRecord, unitRecord } : {}),
+    realizedPnL:trades.some((x) => x.side === 'sell') ? r2(ledger.realisedGain) : 0, costOfUnitsSold:r2(ledger.costSold), dividendReceived:null,
+    evidence:[...(lots.length ? [{ path:REGISTER, sheet:lots[0].evidence.sheet, rows:lots.flatMap((l) => l.evidence.rows) }] : []),
+      { path:w.sourcePath, sheet:'depository statement', rows:[] },
+      ...orderBooks.map((p) => ({ path:p, sheet:'order book', rows:[] }))],
+    notes:[`${spec ? `the register's ${lots.length} dated purchase lot(s)` : 'no earlier purchase'}${trades.length ? ` and the account's ${trades.length} priced trade(s)` : ''} hold every unit the depository statement moves from ${w.periodFrom} (${n(at.opening)} held) to ${w.periodTo} (${n(at.quantity)})`,
+      ...lots.flatMap((l) => l.notes), 'No dividend record is claimed'] } };
+}
+
+export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovements,docs,archiveCount=docs.length,mopwm=loadMopwmTransactions(root),reviewWorkbook,registerWorkbook,holdingTrades={}}) {
   const workbook=reviewWorkbook ?? readSpreadsheet(fs.readFileSync(path.join(root,REVIEW_WORKBOOK)));
   const rows=readTransactions(workbook).rows;
   const registerWb=registerWorkbook ?? readSpreadsheet(fs.readFileSync(path.join(root,REGISTER)));
@@ -224,8 +382,11 @@ export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovem
   /** A record from the transaction report, or the holding left unresolved with the reason. */
   const settle=(t,a,prior)=>{
     const m=fromMopwm(mopwm,t,a,prior);
-    if(m?.record) records.push(m.record);
-    else unresolved.push({...t,owner:a.owner,reason:m?.reason??prior});
+    if(m?.record) { records.push(m.record); return; }
+    // The register's payments and the account's own priced trades (Stage 10qo).
+    const d=fromDepositoryWindow(t,a,{wb:registerWb,docs,holdingTrades});
+    if(d?.record) { records.push(d.record); return; }
+    unresolved.push({...t,owner:a.owner,reason:d?.reason??m?.reason??prior});
   };
   const targets=new Map();
   const add=(p,asOf)=>{

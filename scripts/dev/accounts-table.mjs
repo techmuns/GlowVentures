@@ -128,6 +128,10 @@ const emptyCell = (reason) => {
   // The ring-fence (Polycab) and the depository dedupe between them leave the
   // account with nothing to value here; its value lives on the Polycab page and
   // on the owner's own fund folio.
+  // A PMS mandate's custody demat (Stage 10qo): its shares are the mandate's, counted there.
+  const custody = /^this demat is the custody account of .+?'s (.+?) PMS \((\w+)\)/.exec(reason);
+  if (custody)
+    return { cell: `— (**the custody demat of the ${custody[1]} PMS ${custody[2]}; its shares are counted on the mandate**, Stage 10qo)` };
   if (/ring-fenced promoter block/.test(reason))
     return { cell: "— (**its Polycab is ring-fenced to the Polycab page; its fund units are the depository copy of a folio counted on the owner's own account**)" };
   return { cell: "—", unmatched: true };
