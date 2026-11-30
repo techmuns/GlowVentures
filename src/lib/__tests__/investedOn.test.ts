@@ -157,11 +157,16 @@ const ACC = new Map(BOOK_ACCOUNTS.map((a) => [a.accountId, a]));
 {
   const all = [...BOOK_POSITIONS, ...shareCandidates(), ...depositoryFundHoldings(), ...unpricedStatementUnits()];
   const esds = all.find(p=>p.isin==='INE0DRI01029')!;
-  const review = investedOnOf([esds]);
-  ok('ESDS retains reviewed context without claiming its disputed custody lots reconcile',review?.first==='2024-09-09'&&!!review.reviewSource&&/not reconciled/.test(investedOnTitle(review)));
+  // Stage 10qo: the register's three payments hold every one of its 3,30,898 shares,
+  // witnessed by ICICI's NSDL statement — so ESDS is dated by its own lots.
+  const lots = investedOnOf([esds]);
+  ok('ESDS is dated by its reconciled register lots, not the product range',lots?.first==='2024-09-17'&&lots.last==='2025-01-29'&&lots.payments===3&&lots.sources.includes('recovered-lots')&&!lots.reviewSource);
+  // Without them, the review's product range is context, never a claim about these units.
+  const review = investedOnOf([{...esds,recoveredCost:undefined}]);
+  ok('ESDS without its lots retains reviewed context without claiming custody lots reconcile',review?.first==='2024-09-09'&&!!review.reviewSource&&/not reconciled/.test(investedOnTitle(review)));
   const markup=renderToStaticMarkup(createElement(InvestedOnCell,{d:review,why:'No purchase date'}));
   ok('review context is visibly qualified and explains the source limit',/review<\/span>/.test(markup)&&/not reconciled/.test(markup));
-  ok('an unmatched security cannot inherit a product date',investedOnOf([{...esds,securityKey:'unmatched',reviewSource:undefined}])===null);
+  ok('an unmatched security cannot inherit a product date',investedOnOf([{...esds,recoveredCost:undefined,securityKey:'unmatched',reviewSource:undefined}])===null);
   const managerMps=BOOK_POSITIONS.find(p=>p.accountId.endsWith('100022')&&p.securityKey==='mps')!;
   const directMps=all.find(p=>p.recoveredCost&&p.securityKey==='mps')!;
   ok('direct product dates never date a manager-held stock',!!managerMps&&investedOnOf([managerMps])===null);

@@ -41,8 +41,11 @@ for (const [account, isin, units] of FOLIO_COSTED_DEMATS)
 // Bharat, which the investment register dates through its bonus (Stage 10mv). Plus
 // Nuvama on Ajay's Motilal demat, corrected to its 31 Oct count of 9,500 (Stage 10pz):
 // the review dates 1,900 bought on 2024-06-26 and the 5:1 sub-division to 9,500 — an
-// exact owner/ISIN/quantity match the stale 3,695 tape closing never made.
-assert.equal(BOOK_RECOVERED_COSTS.length, 60 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
+// exact owner/ISIN/quantity match the stale 3,695 tape closing never made. Plus five
+// on Ajay's ICICI demat (Stage 10qo) — ESDS, Yash Highvoltage, EMA Partners, Federal
+// Bank and Borosil — whose register payments and the account's own priced trades
+// hold every unit its NSDL transaction statement moves.
+assert.equal(BOOK_RECOVERED_COSTS.length, 65 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
 const MOPWM = "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx";
 assert.equal(BOOK_RECOVERED_COSTS.filter(r => r.evidence.some(e => e.path === MOPWM)).length, 17);
 // Bharat's scanned HDFC Bank NSDL statement (Stage 10gk) prints the 1,01,111
@@ -52,13 +55,19 @@ const bharat = BOOK_RECOVERED_COSTS.filter(r => r.accountId === "hdfc-bank-nsdl-
 assert.deepEqual(bharat.map(r => [r.isin, r.quantity, r.costBasis]), [["INE0NAZ01010", 101111, 45499950]]);
 const icici = BOOK_POSITIONS.filter(p => p.accountId === "icici-bank-nsdl-demat-49794950");
 const recovered = icici.filter(p => p.recoveredCost);
-assert.equal(recovered.length, 6);
+assert.equal(recovered.length, 11);
 const expected: Record<string, [number, number]> = {
   INE647U01026: [94967, 93857991], INE212S01015: [180185, 176878881],
   INE12E301017: [262125, 16277250],
   INE00YJ01010: [116979, 75000350], INE1H7V01011: [59000, 10030000],
   // Sotefin Bharat: the register's 11,364 at ₹1,100 and 46,875 at ₹160, through the 10:1 bonus (Stage 10mv).
   INE12Z301012: [171879, 20000400],
+  // Stage 10qo — the register's lots and the ICICI trade book, every unit witnessed by
+  // the NSDL statement: ESDS's three payments; Yash's 1,38,462 less 48,250 sold; EMA's
+  // 44,643 less 44,000 sold; Federal Bank's one trade-book buy; Borosil's 2,83,018
+  // warrants at ₹530, converted to shares on 2 Nov 2026.
+  INE0DRI01029: [330898, 52290974], INE00GK01023: [90212, 6515367.58], INE0ZOL01023: [643, 66872],
+  INE171A01029: [90361, 29968197.09], INE666D01022: [283018, 149999540],
 };
 for (const p of recovered) {
   const [units, cost] = expected[p.isin!];
@@ -71,14 +80,20 @@ for (const p of recovered) {
 }
 assert.equal(BOOK_ACCOUNTS.find(a => a.accountId === recovered[0].accountId)!.asOf, "2026-11-17");
 // The 17 Nov statement holds fewer EMA Partners and Yash Highvoltage shares than
-// the purchase records bought: no exact match, so no recovered cost — never the
-// old record divided down to the new count.
-for (const [isin, units] of [["INE0ZOL01023", 643], ["INE00GK01023", 90212]] as const) {
+// the purchase records bought. They are costed only because the ICICI trade book
+// prices every share sold in between (Stage 10qo) — FIFO over those sales, never
+// the old record divided down to the new count — and their realised gain is struck.
+for (const [isin, units, sold] of [["INE0ZOL01023", 643, 44000], ["INE00GK01023", 90212, 48250]] as const) {
   const p = icici.find(p => p.isin === isin)!;
   assert.equal(p.quantity, units);
-  assert.equal(p.recoveredCost ?? null, null);
-  assert.equal(p.costBasis ?? null, null);
+  assert.equal(p.recoveredCost!.cashRecord!.filter(x => x.side === "sell").length > 0, true);
+  assert.ok(p.recoveredCost!.evidence.some(e => e.sheet === "order book"), "the sales are the account's own priced trades");
+  assert.ok(p.realizedPnL != null && p.costOfUnitsSold! > 0, `${sold} sold: cost sold and realised gain are struck`);
 }
+// Borosil's 75% warrant balance has no recorded date: a cost, and no dated cash.
+const borosil = icici.find(p => p.isin === "INE666D01022")!.recoveredCost!;
+assert.equal(borosil.cashRecord, undefined);
+assert.match(borosil.undatedPayment ?? "", /warrants at ₹530/);
 
 const candidates = shareCandidates();
 // Twelve: Bharat's Smartworks shares on his HDFC Bank NSDL statement (Stage 10gk) are the twelfth.

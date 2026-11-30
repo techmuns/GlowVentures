@@ -18,6 +18,7 @@ import { BOOK_ACCOUNTS, BOOK_POSITIONS } from "../../data/glowData";
 import { applyCorporateActionQuotes, liveWithheldReason, positionActionKey, SHARE_EVENT_LEAD_DAYS } from "../corporateActions";
 import { normalizeActionFeed, type ActionFeed } from "../../../shared/corporateActions.mjs";
 import type { Account, Position } from "../types";
+import { fifoReturnPct } from "../../../shared/fifo.mjs";
 import { symbolFor, type QuoteFeed } from "../quotes";
 
 let passed = 0;
@@ -129,7 +130,11 @@ ok("Yash Highvoltage is the 17 Nov statement's 90,212 shares: nothing rolls, and
   assert.equal(live.quantity, 90212);
   assert.equal(live.marketValue, 90212 * 950);
   assert.equal(live.dayChange, 90212 * 10);
-  assert.equal(live.returnPct, null, "no cost is recorded, so no return is struck");
+  // Its cost is recovered (Stage 10qo): the register's purchase, less the shares the
+  // ICICI trade book sold. The quote moves the value; cost, realised and cost sold do not.
+  assert.equal(live.costBasis, y.costBasis);
+  assert.ok(Math.abs(live.returnPct! - fifoReturnPct(live.marketValue, y.costBasis, y.realizedPnL, y.costOfUnitsSold, y.dividendReceived)!) < 1e-9,
+    "the recovered cost strikes the return on the quote");
   const offline = applyCorporateActionQuotes([y], BOOK_ACCOUNTS as Account[], null, f).positions[0];
   assert.equal(offline.quantity, 90212);
   assert.equal(offline.marketValue, y.marketValue, "without a quote the statement's own value stands");

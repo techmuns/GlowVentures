@@ -235,6 +235,12 @@ export type RecoveredHoldingCost = {
   /** Purchase lots reconcile, but a recorded sale has no verified proceeds. */
   hprUnavailableReason?: string;
   /**
+   * The cost is every rupee paid, but one payment's DATE is on no record — a
+   * warrant's balance paid on conversion (Stage 10qo) — so `cashRecord` is absent
+   * and the holding has an HPR and no money-weighted return.
+   */
+  undatedPayment?: string;
+  /**
    * The review's dated trades past `asOf`, rolled to its own closing (Stage
    * 10hb) — `build-book` publishes it as `Position.rolledForward`, or names
    * `reason` where the rows do not tie.

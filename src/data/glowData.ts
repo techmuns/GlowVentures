@@ -21951,6 +21951,7 @@ export const BOOK_POSITIONS: Position[] = [
         "last": "2026-11-02",
         "lots": 1
       },
+      "undatedPayment": "2,83,018 warrants at ₹530: ₹3,74,99,885 (25%) paid on 2025-02-13, the balance of ₹11,24,99,655 on conversion by 2026-11-02, a date no record prints",
       "realizedPnL": 0,
       "costOfUnitsSold": 0,
       "dividendReceived": null,
@@ -21964,8 +21965,10 @@ export const BOOK_POSITIONS: Position[] = [
         },
         {
           "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-          "sheet": "depository statement",
-          "rows": []
+          "sheet": "depository transactions",
+          "rows": [
+            15
+          ]
         }
       ],
       "notes": [
@@ -22267,18 +22270,30 @@ export const BOOK_POSITIONS: Position[] = [
         },
         {
           "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-          "sheet": "depository statement",
-          "rows": []
+          "sheet": "depository transactions",
+          "rows": [
+            65,
+            66,
+            67
+          ]
         },
         {
           "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            15,
+            20,
+            21
+          ]
         },
         {
           "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            17,
+            22,
+            23
+          ]
         }
       ],
       "notes": [
@@ -22416,8 +22431,10 @@ export const BOOK_POSITIONS: Position[] = [
         },
         {
           "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-          "sheet": "depository statement",
-          "rows": []
+          "sheet": "depository transactions",
+          "rows": [
+            69
+          ]
         }
       ],
       "notes": [
@@ -22523,18 +22540,25 @@ export const BOOK_POSITIONS: Position[] = [
       "evidence": [
         {
           "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-          "sheet": "depository statement",
-          "rows": []
+          "sheet": "depository transactions",
+          "rows": [
+            334,
+            335
+          ]
         },
         {
           "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            64
+          ]
         },
         {
           "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            66
+          ]
         }
       ],
       "notes": [
@@ -23664,18 +23688,70 @@ export const BOOK_POSITIONS: Position[] = [
         },
         {
           "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-          "sheet": "depository statement",
-          "rows": []
+          "sheet": "depository transactions",
+          "rows": [
+            385,
+            386,
+            387,
+            388,
+            389,
+            390,
+            391,
+            392,
+            393,
+            394,
+            395,
+            396,
+            397,
+            398,
+            399,
+            400,
+            401
+          ]
         },
         {
           "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            54,
+            55,
+            56,
+            57,
+            58,
+            59,
+            60,
+            66,
+            67,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73
+          ]
         },
         {
           "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
           "sheet": "order book",
-          "rows": []
+          "rows": [
+            1,
+            2,
+            56,
+            57,
+            58,
+            59,
+            60,
+            61,
+            62,
+            68,
+            69,
+            70,
+            71,
+            72,
+            73,
+            74,
+            75
+          ]
         }
       ],
       "notes": [
@@ -45557,18 +45633,70 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       },
       {
         "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-        "sheet": "depository statement",
-        "rows": []
+        "sheet": "depository transactions",
+        "rows": [
+          385,
+          386,
+          387,
+          388,
+          389,
+          390,
+          391,
+          392,
+          393,
+          394,
+          395,
+          396,
+          397,
+          398,
+          399,
+          400,
+          401
+        ]
       },
       {
         "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          54,
+          55,
+          56,
+          57,
+          58,
+          59,
+          60,
+          66,
+          67,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73
+        ]
       },
       {
         "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          1,
+          2,
+          56,
+          57,
+          58,
+          59,
+          60,
+          61,
+          62,
+          68,
+          69,
+          70,
+          71,
+          72,
+          73,
+          74,
+          75
+        ]
       }
     ],
     "notes": [
@@ -45688,8 +45816,10 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       },
       {
         "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-        "sheet": "depository statement",
-        "rows": []
+        "sheet": "depository transactions",
+        "rows": [
+          69
+        ]
       }
     ],
     "notes": [
@@ -45754,18 +45884,30 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       },
       {
         "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-        "sheet": "depository statement",
-        "rows": []
+        "sheet": "depository transactions",
+        "rows": [
+          65,
+          66,
+          67
+        ]
       },
       {
         "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          15,
+          20,
+          21
+        ]
       },
       {
         "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          17,
+          22,
+          23
+        ]
       }
     ],
     "notes": [
@@ -45915,18 +46057,25 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "evidence": [
       {
         "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-        "sheet": "depository statement",
-        "rows": []
+        "sheet": "depository transactions",
+        "rows": [
+          334,
+          335
+        ]
       },
       {
         "path": "source/_extracted/november-2026-b/ATJ Reports - ICICI + HDFC as on 31-10-2026/orderBook_Equity_1793618367072.csv",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          64
+        ]
       },
       {
         "path": "source/november-2026-i/ICICI DEMAT ORDER BOOK/TRADE_REPORT_APR_26_TO_AS_ON_DATE-_AJAY.xls",
         "sheet": "order book",
-        "rows": []
+        "rows": [
+          66
+        ]
       }
     ],
     "notes": [
@@ -46067,6 +46216,7 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       "last": "2026-11-02",
       "lots": 1
     },
+    "undatedPayment": "2,83,018 warrants at ₹530: ₹3,74,99,885 (25%) paid on 2025-02-13, the balance of ₹11,24,99,655 on conversion by 2026-11-02, a date no record prints",
     "realizedPnL": 0,
     "costOfUnitsSold": 0,
     "dividendReceived": null,
@@ -46080,8 +46230,10 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       },
       {
         "path": "source/november-2026-n/icici-ajay/Mr Ajay Jaisinghani - DEMAT Transaction Statement till 17th Nov 2026.pdf",
-        "sheet": "depository statement",
-        "rows": []
+        "sheet": "depository transactions",
+        "rows": [
+          15
+        ]
       }
     ],
     "notes": [

@@ -362,14 +362,17 @@ export function fromDepositoryWindow(t, a, { wb, docs, holdingTrades }) {
   const unitRecord = [...new Map(steps.map((s) => [s.date, r6(units += s.units)])).entries()].map(([date, u]) => ({ date, units:u }));
   const cashRecord = !dated ? null : [...lots.flatMap((l) => l.payments.map((p) => ({ date:p.date, side:'buy', amount:r2(p.amount) }))),
     ...trades.map((x) => ({ date:x.date, side:x.side, amount:r2(x.amount) }))].sort((x, y) => x.date.localeCompare(y.date));
-  const orderBooks = [...new Set(docs.filter((d) => d.reportType === 'transaction-statement' && d.provider === a.provider && d.accountNo === a.accountNo && (d.transactions ?? []).some((x) => x.isin === t.isin)).map((d) => d.sourcePath))].sort();
+  // EXACT POINTERS: the 1-based rows of each document's transactions that move this ISIN.
+  const rowsOf = (d, keep) => (d.transactions ?? []).map((x, i) => (x.isin === t.isin && keep(x) ? i + 1 : 0)).filter(Boolean);
+  const orderBooks = docs.filter((d) => d.reportType === 'transaction-statement' && d.provider === a.provider && d.accountNo === a.accountNo && rowsOf(d, () => true).length)
+    .sort((x, y) => x.sourcePath.localeCompare(y.sourcePath));
   return { record:{ accountId:t.accountId, isin:t.isin, quantity:t.quantity, asOf:t.asOf, costBasis:r2(ledger.costHeld),
     ...(heldDates.length ? { heldPurchases:{ first:heldDates[0], last:lastOf(heldDates.at(-1)), lots:held.length } } : {}),
-    ...(dated ? { cashRecord, unitRecord } : {}),
+    ...(dated ? { cashRecord, unitRecord } : { undatedPayment:lots.filter((l) => !l.payments).flatMap((l) => l.notes).join('; ') }),
     realizedPnL:trades.some((x) => x.side === 'sell') ? r2(ledger.realisedGain) : 0, costOfUnitsSold:r2(ledger.costSold), dividendReceived:null,
     evidence:[...(lots.length ? [{ path:REGISTER, sheet:lots[0].evidence.sheet, rows:lots.flatMap((l) => l.evidence.rows) }] : []),
-      { path:w.sourcePath, sheet:'depository statement', rows:[] },
-      ...orderBooks.map((p) => ({ path:p, sheet:'order book', rows:[] }))],
+      { path:w.sourcePath, sheet:'depository transactions', rows:rowsOf(w, (x) => x.side === 'receipt' || x.side === 'delivery') },
+      ...orderBooks.map((d) => ({ path:d.sourcePath, sheet:'order book', rows:rowsOf(d, () => true) }))],
     notes:[`${spec ? `the register's ${lots.length} dated purchase lot(s)` : 'no earlier purchase'}${trades.length ? ` and the account's ${trades.length} priced trade(s)` : ''} hold every unit the depository statement moves from ${w.periodFrom} (${n(at.opening)} held) to ${w.periodTo} (${n(at.quantity)})`,
       ...lots.flatMap((l) => l.notes), 'No dividend record is claimed'] } };
 }

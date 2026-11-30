@@ -868,5 +868,12 @@ had no cost; the records for most of them were already in `source/`.
   22025655 items and its start-of-year section (stale since 10qk/10qn); left for a
   follow-up.
 
+A recovered record with an undated payment names it (`undatedPayment`), so the rule
+that only an unverified sale leaves a record without dated cash still holds. Five
+family suites that encoded the old state now assert the new facts; the new ingest suite
+`depositoryCost` breaks each witness on a copy and requires a refusal.
+
 `check:reads`, `reconcile:review` (book ₹1,109.48 Cr), `statements:verify`,
-`test:statements`, `test:ingest` (golden 162) and `build` (tsc + vite) pass.
+`test:statements`, `test:ingest` (golden 162), `check:financial-integrity`,
+`test:family` and `build` (tsc + vite) pass; `check:pages ONLY=monitor,family` fails
+the same 11 invariants `main` does.

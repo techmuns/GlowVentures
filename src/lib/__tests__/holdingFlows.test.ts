@@ -166,8 +166,10 @@ ok("the book dates holdings' money by their trades and by their lots", byTrades.
       || (r.realizedPnL != null && Math.abs(sum("sell") - soldCost - r.realizedPnL) > 1);
   });
   ok("every recovered record's dated cash ties to the cost and gain its FIFO printed", untied.length === 0, untied.map((r) => r.isin).join(", "));
-  const notDated = BOOK_RECOVERED_COSTS.filter((r) => !r.cashRecord && !r.hprUnavailableReason);
-  ok("only a sale with unverified proceeds leaves a record without dated cash", notDated.length === 0, notDated.map((r) => r.isin).join(", "));
+  // …or a payment whose date no record prints, named on the record (Borosil's warrant balance, Stage 10qo).
+  const notDated = BOOK_RECOVERED_COSTS.filter((r) => !r.cashRecord && !r.hprUnavailableReason && !r.undatedPayment);
+  ok("only an unverified sale or a named undated payment leaves a record without dated cash", notDated.length === 0, notDated.map((r) => r.isin).join(", "));
+  ok("a record with an undated payment dates no return", BOOK_POSITIONS.filter((p) => p.recoveredCost?.undatedPayment).every((p) => flowsOf(p) === null));
   ok("a record with an unverified sale dates no return", BOOK_POSITIONS.filter((p) => p.recoveredCost?.hprUnavailableReason).every((p) => flowsOf(p) === null));
   ok("a holding with later sales dates no return until a newer balance arrives", BOOK_POSITIONS.filter((p) => p.recoveredCost?.salesAfter).every((p) => flowsOf(p)?.dated !== true || flowsOf(p)?.dated && (flowsOf(p) as { basis: string }).basis !== "recovered"));
   const one = byRecovered[0];
