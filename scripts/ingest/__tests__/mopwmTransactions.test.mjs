@@ -53,7 +53,34 @@ assert.equal(r.salesAfter, 1, "a sale after the statement is counted, never appl
 assert.deepEqual(r.rows, [1, 2, 3]);
 assert.match(replayMopwmRows(trades, { isin, asOf: "2026-07-31", quantity: 6 }).reason, /FIFO holds 5 units; custodian records 6/);
 assert.match(replayMopwmRows([...trades, eq(5, "2022-06-01", "PURCHASE", 10, 0, "SPLIT/01/06/2022/1")], { isin, asOf: "2026-07-31", quantity: 15 }).reason,
-  /SPLIT entry, not a trade/, "a corporate-action entry refuses rather than re-dating the lots");
+  /does not take out and put back the same number of lots/, "a split block that is not a restatement of every lot refuses rather than re-dating the lots");
+// A SPLIT THAT RESTATES EVERY LOT carries the lots through it (Stage 10qo, as the
+// share roll has since Stage 10kk): Manorama's 1:5 of 7 Mar 2024.
+{
+  const split = [eq(1, "2023-08-22", "PURCHASE", 30, 3000), eq(2, "2023-08-23", "PURCHASE", 10, 2000),
+    eq(3, "2024-03-07", "SELL", 30, 3000, "SPLIT/07/03/2024/1"), eq(4, "2024-03-07", "PURCHASE", 150, 3000, "SPLIT/07/03/2024/1"),
+    eq(5, "2024-03-07", "SELL", 10, 2000, "SPLIT/07/03/2024/1"), eq(6, "2024-03-07", "PURCHASE", 50, 2000, "SPLIT/07/03/2024/1"),
+    eq(7, "2024-12-19", "SELL", 100, 4000)];
+  const s5 = replayMopwmRows(split, { isin, asOf: "2026-07-31", quantity: 100 });
+  assert.equal(s5.costBasis, 3000, "the 150 of lot 1 are sold first: 50 of them and lot 2's 50 remain");
+  assert.equal(s5.costOfUnitsSold, 2000);
+  assert.deepEqual(s5.heldPurchases, { first: "2023-08-22", last: "2023-08-23", lots: 2 }, "each lot keeps its purchase date");
+  assert.deepEqual(s5.cashRecord.map((c) => c.side), ["buy", "buy", "sell"], "a split moves no money");
+  assert.deepEqual(s5.unitRecord, [{ date: "2023-08-22", units: 30 }, { date: "2023-08-23", units: 40 }, { date: "2024-03-07", units: 200 }, { date: "2024-12-19", units: 100 }]);
+}
+// A BONUS at a whole-number ratio restates the lots the same way: BSE's 2:1.
+{
+  const bse = [eq(157, "2023-07-19", "PURCHASE", 13500, 10073798), eq(158, "2024-10-23", "PURCHASE", 9500, 40251224),
+    { ...eq(159, "2025-05-23", "PURCHASE", 46000, 0, "BONUS/23/05/2025/939014"), price: 0 }, eq(160, "2025-08-26", "SELL", 29000, 64738365)];
+  const b = replayMopwmRows(bse, { isin, asOf: "2026-10-31", quantity: 40000 });
+  assert.equal(b.costBasis, 43111685.16, "11,500 of lot 1's 40,500 and all 28,500 of lot 2");
+  assert.equal(b.costOfUnitsSold, 7213336.84);
+  assert.deepEqual(b.heldPurchases, { first: "2023-07-19", last: "2024-10-23", lots: 2 }, "bonus shares keep their lots' dates, as Stage 10ly carries them");
+  assert.equal(b.cashRecord.length, 3, "a bonus is no cash flow");
+  assert.match(replayMopwmRows([bse[0], { ...bse[2], qty: 1000 }], { isin, asOf: "2026-10-31", quantity: 14500 }).reason, /not a whole-number bonus ratio/);
+  assert.match(replayMopwmRows([bse[0], { ...bse[2], amount: 5 }], { isin, asOf: "2026-10-31", quantity: 59500 }).reason, /a bonus is allotted at nil cost/);
+  assert.match(replayMopwmRows([{ ...bse[2] }], { isin, asOf: "2026-10-31", quantity: 46000 }).reason, /on no units held/);
+}
 assert.match(replayMopwmRows([{ ...trades[0], amount: 1200 }], { isin, asOf: "2026-07-31", quantity: 10 }).reason, /does not tie/);
 assert.match(replayMopwmRows([trades[2]], { isin, asOf: "2026-07-31", quantity: 0 }).reason, /no purchase lots/);
 assert.match(replayMopwmRows([eq(1, "2020-01-01", "PURCHASE", 5, 500), eq(2, "2021-01-01", "SELL", 6, 900)], { isin, asOf: "2026-07-31", quantity: 0 }).reason,
@@ -68,7 +95,7 @@ const f = replayMopwmRows(units, { isin: fund, asOf: "2026-07-31", quantity: 71 
 assert.equal(f.costBasis, 730.02, "stamp duty rides in the purchase amount; the switch-in is a priced acquisition");
 assert.equal(f.realizedPnL, 99.98);
 assert.match(replayMopwmRows([...units, mf(5, "2025-05-01", "Buy", "Corpus In", 1, 10)], { isin: fund, asOf: "2026-07-31", quantity: 72 }).reason,
-  /unsupported transaction Buy \/ Corpus In/);
+  /does not take out and put back the same number of lots/, "a lone Corpus In is not a sub-division");
 
 // ── which rows may speak for a holding ───────────────────────────────────────
 const demat = { ownerId: "ankita-jaisinghani", accountNo: "1201090012838316", provider: "Motilal Oswal Financial Services (demat)" };

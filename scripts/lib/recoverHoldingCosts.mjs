@@ -7,9 +7,9 @@ import { readSpreadsheet } from '../ingest/lib/sheet.mjs';
 import { readTransactions, serialToIso, REVIEW_WORKBOOK, REVIEW_AS_OF } from './reviewPrivateRead.mjs';
 import { fifoLedger, UNIT_TIE } from '../../shared/fifo.mjs';
 import { ownerIdFor } from '../../shared/owners.mjs';
-import { registerAllotment, registerRow } from './registerRecords.mjs';
+import { registerAllotment, registerRow, registerPayments, registerDate } from './registerRecords.mjs';
 import { MOPWM_TRANSACTIONS, MOPWM_SECURITIES, MOTILAL_DEMAT, loadMopwmTransactions, mopwmRowsFor, replayMopwmRows, reportDate } from './mopwmTransactions.mjs';
-import { costEvidenceIndex, costEvidenceFor, evidenceText, namesMatch } from './costEvidence.mjs';
+import { costEvidenceIndex, costEvidenceFor, evidenceText, namesMatch, holdingNames, registerOwnerId } from './costEvidence.mjs';
 import { COST_EVIDENCE_REVIEWED } from './costEvidenceReviewed.mjs';
 
 // Identity aliases, not cost overrides. No amount, quantity or purchase date is
@@ -243,7 +243,7 @@ function byName(t,candidates,replay) {
 }
 const groupBy=(rows,key)=>[...rows.reduce((m,r)=>m.set(key(r),[...(m.get(key(r))??[]),r]),new Map())].map(([name,rows])=>({name,rows}));
 const isShare=(t)=>/^INE/.test(t.isin??'');
-const namedBy=(t,name)=>[t.security,t.securityKey?.replace(/-/g,' ')].filter(Boolean).some((n)=>namesMatch(n,name));
+const namedBy=(t,name)=>holdingNames(t).some((n)=>namesMatch(n,name));
 
 /** MOPWM's report, by name, where no alias pins the share: `{ record }`, `{ reason }` or null. */
 function fromMopwmByName(report,t,a) {
@@ -418,6 +418,57 @@ export function fromDepositoryWindow(t, a, { wb, docs, holdingTrades }) {
       ...lots.flatMap((l) => l.notes), 'No dividend record is claimed'] } };
 }
 
+// ── THE REGISTER'S PAYMENTS, WHERE THE UNITS THEY STATE ARE THE UNITS HELD ────
+//    (Stage 10qo)
+//
+// The register prints, beside each payment, what it bought: "7500 EQUITY SHARES
+// OF 1000 EACH", "NO OF UNITS 10000". Bharat's AL Trust units of Tamasha (7,500)
+// and Forbidden Foods (5,000) sat in his HDFC demat with no cost while the
+// register held one payment for each, at exactly those units — and nothing read
+// it, because no path looked at an AIF line and the register entries in
+// `registerRecords.mjs` are written by hand. A holding no path above has costed
+// takes its owner's register payments that name it (`namesMatch`) only where:
+//   • every one of them states its units, and together they are EXACTLY the
+//     units held (a payment that states none, or a sum short or over, refuses);
+//   • every one is dated, and the account has no priced trade of it (a sale
+//     after the payments would leave fewer units than they bought).
+// It values nothing: the cost is the money paid, dated as paid.
+const STATED_UNITS = [
+  /^(?:TOTAL\s*-\s*)?([\d,]+(?:\.\d+)?)\s+(?:EQUITY\s+SHARES|SHARES|UNITS|CCPS|CCDS?|OCPS|PREFERENCE\s+SHARES)\b/i,
+  /\bNO\.?\s*OF\s*(?:UNITS|SHARES)\s*[:-]?\s*([\d,]+(?:\.\d+)?)\b/i,
+];
+export function statedUnits(detail) {
+  for (const re of STATED_UNITS) {
+    const m = re.exec(String(detail ?? '').trim());
+    if (m) { const v = Number(m[1].replace(/,/g, '')); if (v > 0) return v; }
+  }
+  return null;
+}
+export function fromRegisterUnits(t, a, { wb, holdingTrades = {} }) {
+  if (!a?.ownerId || !(t.quantity > 0)) return null;
+  const rows = registerPayments(wb).filter((x) => registerOwnerId(x.under) === a.ownerId && holdingNames(t).some((n) => namesMatch(n, x.name)));
+  if (!rows.length) return null;
+  const at = (x) => `${x.sheet} row ${x.row}`;
+  const unstated = rows.find((x) => statedUnits(x.detail) == null);
+  if (unstated) return { reason: `the register's ${at(unstated)} ("${unstated.name}") states no units` };
+  const undated = rows.find((x) => !registerDate(x));
+  if (undated) return { reason: `the register's ${at(undated)} carries no date` };
+  const units = rows.reduce((s, x) => s + statedUnits(x.detail), 0);
+  if (Math.abs(units - t.quantity) > UNIT_TIE) return { reason: `the register's ${rows.length} payment(s) naming it state ${units} units; ${t.quantity} are held` };
+  if ((holdingTrades[`${t.accountId}|${t.securityKey}`] ?? []).some((x) => x.side === 'buy' || x.side === 'sell'))
+    return { reason: 'the account trades it, so the register\'s payments alone do not date every unit' };
+  const buys = rows.map((x) => ({ ...x, date: registerDate(x), units: statedUnits(x.detail) })).sort((p, q) => p.date.localeCompare(q.date) || p.row - q.row);
+  const sheets = [...new Set(buys.map((b) => b.sheet))];
+  return { record: { accountId:t.accountId, isin:t.isin, quantity:t.quantity, asOf:t.asOf, costBasis:r2(buys.reduce((s, b) => s + b.amount, 0)),
+    heldPurchases:{ first:buys[0].date, last:buys.at(-1).date, lots:buys.length },
+    cashRecord:buys.map((b) => ({ date:b.date, side:'buy', amount:r2(b.amount) })),
+    unitRecord:buys.reduce((acc, b) => { const u = r6((acc.at(-1)?.units ?? 0) + b.units); return acc.at(-1)?.date === b.date ? [...acc.slice(0, -1), { date:b.date, units:u }] : [...acc, { date:b.date, units:u }]; }, []),
+    realizedPnL:null, costOfUnitsSold:null, dividendReceived:null,
+    evidence:sheets.map((sheet) => ({ path:REGISTER, sheet, rows:buys.filter((b) => b.sheet === sheet).map((b) => b.row) })),
+    notes:[`Investment register, by name and stated units: ${buys.map((b) => `"${b.name}", ${b.units.toLocaleString('en-IN')} units for ₹${b.amount.toLocaleString('en-IN')} on ${b.date} (${at(b)})`).join('; ')} — every unit held, no trade of it on the account (Stage 10qo)`,
+      'No complete separate sales/income record is claimed'] } };
+}
+
 export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovements,docs,archiveCount=docs.length,mopwm=loadMopwmTransactions(root),reviewWorkbook,registerWorkbook,holdingTrades={}}) {
   const workbook=reviewWorkbook ?? readSpreadsheet(fs.readFileSync(path.join(root,REVIEW_WORKBOOK)));
   const rows=readTransactions(workbook).rows;
@@ -441,8 +492,11 @@ export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovem
     // The register's payments and the account's own priced trades (Stage 10qo).
     const d=fromDepositoryWindow(t,a,{wb:registerWb,docs,holdingTrades});
     if(d?.record) { records.push(d.record); return; }
+    // The register's payments by name, where their stated units are every unit held (Stage 10qo).
+    const ru=fromRegisterUnits(t,a,{wb:registerWb,holdingTrades});
+    if(ru?.record) { records.push(ru.record); return; }
     const evidence=evidenceOf(t,a);
-    const reason=d?.reason??mn?.reason??m?.reason??prior;
+    const reason=d?.reason??mn?.reason??m?.reason??(ru?.reason&&prior===NO_RECORD?`${NO_RECORD}; ${ru.reason}`:prior);
     // A MISSING RECORD IS A CLAIM, AND IT IS CHECKED: where a gap says a record is
     // missing ("No quantity-matched…", "…need priced trade/transfer evidence…",
     // "no trade book… prices them") while rows on file name the holding, the gap
@@ -453,15 +507,23 @@ export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovem
         :`${reason}; yet rows on file name it (listed beside)`});
   };
   const targets=new Map();
-  const add=(p,asOf)=>{
+  /** Why cost recovery does not read this holding, or null where it does. */
+  const outside=(p,asOf,{aif=false}={})=>{
     const allowed=p.assetClass==='Equity'&&p.isin?.startsWith('INE')
-      || ['Mutual Fund','ETF'].includes(p.assetClass)&&p.isin?.startsWith('INF');
+      || ['Mutual Fund','ETF'].includes(p.assetClass)&&p.isin?.startsWith('INF')
+      // An AIF's units counted in the book (Stage 10qo): AL Trust series held in a demat.
+      || aif&&p.assetClass==='AIF'&&p.isin?.startsWith('INF');
     const duplicate=positions.some(x=>x.costBasis!=null&&x.isin===p.isin&&Math.abs(x.quantity-p.quantity)<=UNIT_TIE
       && accountById.get(x.accountId)?.ownerId===accountById.get(p.accountId)?.ownerId);
-    if(allowed&&p.quantity>0&&asOf&&!p.sameUnitsReportedBy&&!duplicate)
-      targets.set(`${p.accountId}|${p.isin}`,{...p,asOf});
+    if(!allowed) return `a ${p.assetClass ?? 'unclassed'} line ${p.isin?`(${p.isin})`:'with no ISIN'}, which no recovery path reads`;
+    if(!(p.quantity>0)) return 'no units held';
+    if(!asOf) return 'its account carries no statement date';
+    if(p.sameUnitsReportedBy) return `its units are reported by ${p.sameUnitsReportedBy}`;
+    if(duplicate) return 'the same units are costed on another of the owner\'s accounts';
+    return null;
   };
-  for(const p of positions) if(p.costBasis==null&&!p.review) add(p,accountById.get(p.accountId)?.asOf);
+  const add=(p,asOf,opts)=>{ if(!outside(p,asOf,opts)) targets.set(`${p.accountId}|${p.isin}`,{...p,asOf}); };
+  for(const p of positions) if(p.costBasis==null&&!p.review) add(p,accountById.get(p.accountId)?.asOf,{aif:true});
   for(const p of unvalued) add(p,p.asOf);
   for(const m of Object.values(shareMovements)) if(accountById.get(m.accountId)?.transactionsOnly && !m.reason)
     add({...m,assetClass:m.isin?.startsWith('INE')?'Equity':'Mutual Fund',quantity:m.closing},m.periodTo);
@@ -517,10 +579,23 @@ export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovem
       ...(roll?{reviewRoll:roll}:{}),
       evidence:[{path:REVIEW_WORKBOOK,sheet:'Transactions since inception',rows:result.rows}],notes:result.notes});
   }
-  return {records,unresolved,sourceAudit:{archived:archiveCount,documents:docs.length}};
+  // OUT OF REACH (Stage 10qo): a holding counted in the book with no cost that no
+  // recovery path reads — a review line, an unclassed or ISIN-less line, a copy —
+  // while rows on file name it. check:costs fails on each until it is read or reviewed.
+  const outOfReach=[];
+  for(const p of positions) {
+    if(p.costBasis!=null||!(p.quantity>0)||targets.has(`${p.accountId}|${p.isin}`)) continue;
+    const a=accountById.get(p.accountId);
+    if(!a) continue;
+    const evidence=evidenceOf(p,a);
+    if(!evidence.length) continue;
+    outOfReach.push({accountId:p.accountId,isin:p.isin??null,security:p.security,securityKey:p.securityKey,quantity:p.quantity,owner:a.owner,evidence,
+      reason:p.review?'a line of the consolidated review, costed by the review alone':outside(p,a.asOf,{aif:true})??'not read'});
+  }
+  return {records,unresolved,outOfReach,sourceAudit:{archived:archiveCount,documents:docs.length}};
 }
 
-export function recoveryReport({ records, unresolved, sourceAudit }, accounts) {
+export function recoveryReport({ records, unresolved, outOfReach = [], sourceAudit }, accounts) {
   const accountById=new Map(accounts.map((a)=>[a.accountId,a]));
   const lines=['# Recovered purchase costs and remaining source gaps','',
     'Generated by `npm run build-book`. Recovery is limited to the recorded holding date and quantity; source rows never replace a valuation or advance a holding date.','',
@@ -540,6 +615,16 @@ export function recoveryReport({ records, unresolved, sourceAudit }, accounts) {
     const rows=r.evidence?.length?evidenceText(r.evidence):'none';
     lines.push(`| ${a?.owner} | ${a?.accountNo} | ${r.security} | ${r.isin} | ${r.quantity} | ${r.reason}${reviewed?` — **Reviewed:** ${reviewed.reason}`:''} | ${rows} |`);
   }
+  if(outOfReach.length) {
+    lines.push('', '## Out of recovery\'s reach', '',
+      'Counted in the book with no cost, of a kind no recovery path reads, while rows on file name them (Stage 10qo). `npm run check:costs` fails on each until it is read or reviewed.', '',
+      '| Holder | Account | Security | ISIN | Units | Why recovery does not read it | Rows on file that name it |','| --- | --- | --- | --- | ---: | --- | --- |');
+    for(const r of outOfReach){
+      const a=accountById.get(r.accountId);
+      const reviewed=COST_EVIDENCE_REVIEWED.find((x)=>x.accountId===r.accountId&&(x.isin??null)===(r.isin??null)&&(x.isin||x.securityKey===r.securityKey));
+      lines.push(`| ${a?.owner} | ${a?.accountNo} | ${r.security} | ${r.isin??'—'} | ${r.quantity} | ${r.reason}${reviewed?` — **Reviewed:** ${reviewed.reason}`:''} | ${evidenceText(r.evidence)} |`);
+    }
+  }
   lines.push('', '## Source qualifications', '',
     '- The March ICICI snapshot keeps its March quantity and mark on the statement basis. Yash has later June disposals whose cash signs conflict with their transaction type. At the family\'s choice (22 Oct 2026) the live layer rolls it forward on those dated units, which tie to the review\'s own 30 Jun closing; the proceeds stay unverified, so realised gain and HPR remain absent until sale confirmations arrive.',
     '- Grand Continent’s split row repeats a purchase amount. It is excluded from cash only because its duplicate and the independent closing-at-cost control agree; the split carries the original lots and their cost.',
@@ -547,7 +632,7 @@ export function recoveryReport({ records, unresolved, sourceAudit }, accounts) {
     '- A Closing row terminates one review folio block. A second folio of the same product and owner is never pooled with it; exactly one block must close at the recorded holding quantity.',
     '- ICICI Equity Savings: the original purchase and sold units reconcile, so remaining cost is recovered. The sale cash has the wrong sign; realised gain, HPR and pooled HPR remain absent until proceeds are verified.',
     '- Remaining differences include Motilal Arbitrage (0.066 units) and Hope India Trust Kotak Liquid (0.506 units between the dated summary/ledger and the available-unit balance). No rounding or proportional cost allocation closes those gaps.',
-    `- MOPWM's transaction report (generated ${reportDate()}) is tried only where the review and register leave a holding unrecovered. Its rows are replayed to the statement's own date and must leave exactly the recorded units; a fund's rows must be in the folio that is the holding's account, a share's in the Motilal Oswal depository its trades settle in. A split, merger, demerger, bonus or transfer entry refuses the holding, because its original lots are not mapped. The report carries no cash dividends, so none are claimed.`,
+    `- MOPWM's transaction report (generated ${reportDate()}) is tried only where the review and register leave a holding unrecovered. Its rows are replayed to the statement's own date and must leave exactly the recorded units; a fund's rows must be in the folio that is the holding's account, a share's in the Motilal Oswal depository its trades settle in. A split that restates every lot at its own amount carries the lots through it; a bonus at a whole-number ratio of the units held restates them the same way, each lot keeping its cost and date (Stage 10qo, as Stage 10ly and the register's bonuses read one). A merger, demerger or transfer entry refuses the holding, because its original lots are not mapped. The report carries no cash dividends, so none are claimed.`,
     `- ${records.filter(r=>r.salesAfter&&r.evidence.some(e=>e.path===MOPWM_TRANSACTIONS)).length} holding(s) recovered from the transaction report were sold after their statement date. They stay at the statement's quantity, named as needing a newer holding balance; the report has no closing balance to witness a roll-forward.`,
     '- Existing statement costs take precedence; supplementary records never overwrite them.',
     '- Full HPR includes recorded realised gains and income. It does not claim income or transactions after the evidenced period.',

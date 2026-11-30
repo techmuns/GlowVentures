@@ -608,9 +608,10 @@ All steps are idempotent; `glowData.ts` regenerates byte-identically.
 - **`npm run check:costs` is the gate on every blank cost** (Stage 10qo; CI's book job).
   A holding shown without a cost whose gap says a record is missing, while rows in
   the register, the review or MOPWM's report name it for its owner
-  (`scripts/lib/costEvidence.mjs`), fails it, as does a PMS custody demat that is not
-  declared. Reconcile the rows into recovery; only rows that truly cannot cost a
-  holding go in `scripts/lib/costEvidenceReviewed.mjs`, with the reason.
+  (`scripts/lib/costEvidence.mjs`), fails it, as does one counted that no recovery path
+  reads at all (`outOfReach`) and a PMS custody demat that is not declared. Reconcile the
+  rows into recovery; only rows that truly cannot cost a holding go in
+  `scripts/lib/costEvidenceReviewed.mjs`, with the reason.
 - **Every file feeds the dashboard** (the family, 21 Oct 2026); the review,
   register and transaction report feed it as records, not as statements; `acceptedUnread.mjs` is empty. Hope India
   Trust is its own entity in the book (`shared/owners.mjs`), not a person's.

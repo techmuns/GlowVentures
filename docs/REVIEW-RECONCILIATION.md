@@ -327,8 +327,8 @@ most actionable thing here, because the two halves need different documents.
 | | |
 | --- | ---: |
 | Review, invested at cost (its own tab totals) | **₹1,076.01 Cr** |
-| Book, invested at cost | **₹897.94 Cr** |
-| **Shortfall** | **₹178.07 Cr** |
+| Book, invested at cost | **₹898.07 Cr** |
+| **Shortfall** | **₹177.94 Cr** |
 
 Per tab, so the shortfall can be attributed rather than asserted:
 
@@ -352,17 +352,17 @@ does not hold in general. Split on exactly that line:
 
 | Cause | Invested | NAV | Size |
 | --- | :---: | :---: | ---: |
-| **A. Held, valued, and no cost reported** — 54 of 530 positions | understated | **not affected** | ₹15.34 Cr of market value already in NAV |
+| **A. Held, valued, and no cost reported** — 52 of 530 positions | understated | **not affected** | ₹14.93 Cr of market value already in NAV |
 | **B. On no statement in `source/`** — section D | understated | understated | ₹61.18 Cr at the review's marks |
 | **B2. On a statement as a quantity this book does not value** — section D | understated | understated | ₹135.69 Cr at the review's marks |
 
 **CAUSE A IS THE WHOLE OF WHY INVESTED CAPITAL LOOKS WRONG WITHOUT NAV LOOKING WRONG.**
-26 of those 54 positions carry a value; by account:
+24 of those 52 positions carry a value; by account:
 
 | Account | Costless rows | Their market value |
 | --- | ---: | ---: |
 | ICICI Bank (NSDL demat) 49794950 | 6 | ₹14.06 Cr |
-| HDFC Bank (NSDL demat) 22025655 | 16 | ₹1.05 Cr |
+| HDFC Bank (NSDL demat) 22025655 | 14 | ₹0.64 Cr |
 | HDFC Securities 3110320 | 2 | ₹0.15 Cr |
 | Kotak Mahindra Mutual Fund 4295974 | 6 | ₹0.08 Cr |
 | LKP Securities 98245 | 1 | ₹0.00 Cr |

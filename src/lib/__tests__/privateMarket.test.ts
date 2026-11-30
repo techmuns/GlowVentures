@@ -267,14 +267,16 @@ near("cost = what every row reports", sumOrNull(funds.map((f) => f.cost)), sumOr
 // so the valued review lines' cost is ₹41,614.08 above the review's own sum.
 near("cost", sumOrNull(funds.map((f) => f.cost)), 48583720 + 200000000 + (349608469.84 + 2 * 20807.04) + 1406775806.88 - 20000400 + 158745849.75 + 476210083
   + (56500000 - 44092619.87) /* Sky Vision Cure: the LLP ledgers complete it, Stage 10px */
-  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */);
+  - 37499885 /* Borosil Renewables' at-cost line left for the listed side, Stage 10ql */
+  + 765000 + 500000 /* AL Trust's Tamasha (7,500 units) and Forbidden Foods (5,000): the register's payments at those units, Stage 10qo */);
 near("…the at-cost lines' cost is their value", sum(atCostReview.map((p) => p.costBasis ?? NaN)), sum(atCostReview.map((p) => p.marketValue)));
 ok("an at-cost line carries no P&L, no return and no per-unit mark",
   atCostReview.every((p) => p.unrealizedPnL == null && p.returnPct == null && p.currentPrice == null));
 // Vantage Oak's statement reports no cost, so it has no P&L to add (Stage 10lb).
 near("unrealised P&L = value less cost on the valued rows alone", sumOrNull(funds.map((f) => f.pnl)),
   sum([...statementPrivate, ...valuedReview].filter((p) => p.costBasis != null).map((p) => p.marketValue - (p.costBasis as number))));
-near("unrealised P&L", sumOrNull(funds.map((f) => f.pnl)), (55498303.25 - 48583720) + (199990000.57 - 200000000) + (119061690.39 - 2 * 20807.04));
+near("unrealised P&L", sumOrNull(funds.map((f) => f.pnl)), (55498303.25 - 48583720) + (199990000.57 - 200000000) + (119061690.39 - 2 * 20807.04)
+  + (3701400 - 765000) + (380445 - 500000) /* AL Trust's Tamasha and Forbidden Foods on Bharat's demat, at their register cost (Stage 10qo) */);
 ok("an at-cost fund shows no P&L and no return", funds.filter((f) => f.atCost).every((f) => f.pnl == null && f.returnPct == null));
 // DERIVED, NOT TYPED. The coverage count is a fact about which holdings are
 // private, and that is exactly what changed — a literal here went stale once

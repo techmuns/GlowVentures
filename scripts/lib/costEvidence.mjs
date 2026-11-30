@@ -29,7 +29,14 @@ import { REGISTER } from "./registerRecords.mjs";
 /** Words that name no company: legal form, depository furniture, share-class text. */
 const STOP = new Set(("the limited ltd pvt private co company corp corporation inc llp eq equity equities share shares new fv rs re "
   + "of and nse bse paid up partly fully each face value sub division after with dvr ord ordinary pref preference class series "
-  + "direct regular plan growth option idcw dividend reinvestment payout fund").split(" "));
+  + "direct regular plan growth option idcw dividend reinvestment payout fund restricted transferability fc").split(" "));
+/**
+ * An angel vehicle's name in front of the company it holds ("AL TRUST - Tamasha",
+ * "LV Angel Fund - Lets Venture (HOOPR)"): the company is the name. Left in,
+ * every AL Trust series matched every other — Tamasha's units were matched to
+ * Karban Envirotech's register row and not to its own (Stage 10qo).
+ */
+const VEHICLE = /^\s*(?:AL\s+TRUST|ANGEL\s*LIST|LV\s+ANGEL\s+FUND)\s*[-–]\s*/i;
 /**
  * A first word too common to name one company alone — "Indian" is Indian Bank
  * and Indian Energy Exchange, "HDFC" a bank, an AMC and a dozen funds. A holding
@@ -39,10 +46,16 @@ const COMMON = new Set(("india indian state national city life tata hdfc icici a
   + "bajaj mahindra sbi nippon uti dsp bandhan mirae franklin sundaram power great first global union central punjab "
   + "bank capital finance financial housing home infra energy green blue new asset securities investment investments").split(" "));
 
+/** The exchanges' own names: furniture after a company's name, the name itself in "BSE Ltd". */
+const EXCHANGES = new Set(["nse", "bse"]);
+
 /** The words that name a company, in order, lower-case. */
 export function nameTokens(s) {
-  return String(s ?? "").toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/)
-    .filter((t) => t && !STOP.has(t) && !/^\d+$/.test(t) && t.length > 1);
+  const raw = String(s ?? "").replace(VEHICLE, "").toLowerCase().replace(/&/g, " and ").split(/[^a-z0-9]+/)
+    .filter((t) => t && !/^\d+$/.test(t) && t.length > 1);
+  const words = raw.filter((t) => !STOP.has(t));
+  // A name that is nothing but an exchange's is that exchange (BSE Limited, Stage 10qo).
+  return words.length ? words : raw.filter((t) => EXCHANGES.has(t)).slice(0, 1);
 }
 
 /** Every word and every pair of adjacent words run together ("high voltage" is "highvoltage"). */
@@ -51,15 +64,23 @@ const wordSet = (tokens) => new Set([...tokens, ...tokens.slice(1).map((t, i) =>
 /**
  * Does `source` name the company `holding` names? Its first two words both, or —
  * where the first is distinctive (four letters or more, and not `COMMON`) — its
- * first word alone: "ESDS Partners LLC" is the ESDS a register paid for.
+ * first word alone: "ESDS Partners LLC" is the ESDS a register paid for. A name
+ * that is ONE word once its legal form is gone ("BSE Limited", "ITC Ltd") is
+ * matched by a source that begins with that word: three letters are too few to
+ * find anywhere in a name, and too many companies' only word to be skipped —
+ * BSE's 40,000 shares were invisible to the first rule (Stage 10qo).
  */
 export function namesMatch(holding, source) {
   const h = nameTokens(holding);
   if (!h.length) return false;
-  const s = wordSet(nameTokens(source));
+  const src = nameTokens(source), s = wordSet(src);
   if (h.length >= 2 && ((s.has(h[0]) && s.has(h[1])) || s.has(h[0] + h[1]))) return true;
+  if (h.length === 1 && src[0] === h[0]) return true;
   return s.has(h[0]) && h[0].length >= 4 && !COMMON.has(h[0]);
 }
+
+/** Every name a holding goes by: as printed, its key, and its exchange symbol. */
+export const holdingNames = (t) => [t.security, t.securityKey?.replace(/-/g, " "), t.symbol].filter(Boolean);
 
 /** The register's holder words ("AJAY", "BHARAT JAISINGHANI FAMILY TRUST 2") as owner ids. */
 export function registerOwnerId(under) {
@@ -118,7 +139,7 @@ export function costEvidenceIndex({ registerWorkbook, reviewWorkbook, mopwm }) {
  * names it: the "no record" a gap may then honestly say.
  */
 export function costEvidenceFor(t, { ownerId, index, holdingTrades = {}, positions = [], accountById = new Map() }) {
-  const names = [t.security, t.securityKey?.replace(/-/g, " ")].filter(Boolean);
+  const names = holdingNames(t);
   const fund = /^INF/.test(t.isin ?? "");
   const hits = (index.byOwner.get(ownerId) ?? []).filter((r) => (r.source !== "mopwm" || !!r.fund === fund)
     && ((t.isin && r.text.includes(t.isin)) || names.some((n) => namesMatch(n, r.name))));

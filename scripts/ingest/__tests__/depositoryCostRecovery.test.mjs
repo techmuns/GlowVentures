@@ -102,7 +102,17 @@ const LINK = [{ dematAccountId: "d", mandateAccountId: "m", ownerId: "o", eviden
   assert.match(as[0].noPositionsReason, /^this demat is the custody account of O's Manager PMS \(9\): 9 of its 10 lines/);
   assert.match(as[0].noPositionsReason, /S0 999 \(the manager's 10\)/);
 }
-assert.throws(() => dropPmsCustodyDemats(book(3), [], accounts(), [], LINK), /only 7 of its 10 lines/, "a demat that is not the mandate's stops the build");
+{
+  // A MANAGER THAT TRADED BETWEEN ITS STATEMENTS: a declared link at 70% is still
+  // its custody account — counted once and named as drifted, never a stopped
+  // build (a routine upload the month a mandate rebalanced must still publish).
+  const ps = book(3), notes = [];
+  const review = dropPmsCustodyDemats(ps, [], accounts(), notes, LINK);
+  assert.equal(ps.filter((p) => p.accountId === "d").length, 0, "a declared custody demat is counted once even as it drifts");
+  assert.deepEqual(review.drifted.map((o) => [o.dematAccountId, o.matched, o.lines]), [["d", 7, 10]]);
+}
+assert.throws(() => dropPmsCustodyDemats(book(6), [], accounts(), [], LINK), /only 4 of its 10 lines.*not the mandate's custody account as declared/,
+  "a demat mostly not the mandate's is a wrong declaration, and stops the build");
 assert.throws(() => dropPmsCustodyDemats(book(0), [], accounts().map((a) => (a.accountId === "m" ? { ...a, engagement: "Direct" } : a)), [], LINK), /not PMS/);
 assert.throws(() => dropPmsCustodyDemats(book(0), [], accounts().map((a) => (a.accountId === "d" ? { ...a, ownerId: "x" } : a)), [], LINK), /not both o's/);
 {
@@ -113,7 +123,7 @@ assert.throws(() => dropPmsCustodyDemats(book(0), [], accounts().map((a) => (a.a
 console.log("pmsCustodyDemats: a custody demat is dropped only where nearly every line is the mandate's at the same units");
 
 // ── What on file names a holding (Stage 10qo, `costEvidence.mjs`) ────────────
-import { namesMatch, costEvidenceFor, evidenceKey } from "../../lib/costEvidence.mjs";
+import { namesMatch, nameTokens, costEvidenceFor, evidenceKey } from "../../lib/costEvidence.mjs";
 import { custodyOverlaps } from "../../lib/pmsCustodyDemats.mjs";
 assert.ok(namesMatch("ESDS SOFTWARE SOLUTION LIMITED - EQ NEW FV RS .1/", "ESDS PARTNERS LLC"), "a distinctive first word names the company");
 assert.ok(namesMatch("YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/", "KEYUR GIRISHCHANDRA SHAH- YASH HIGH VOLTAGE"), "two words run together are one");
@@ -123,6 +133,18 @@ assert.ok(!namesMatch("INDIAN BANK - EQ", "Indian Energy Exchange Ltd"), "a comm
 assert.ok(!namesMatch("HDFC ASSET MANAGEMENT COMPANY LIMITED", "HDFC Bank Ltd"));
 assert.ok(!namesMatch("TATA MOTORS LIMITED", "Tata Steel Ltd"), "two words, both required, where the first is common");
 assert.ok(namesMatch("DEEPAK FERTS_ CHM", "Deepak Nitrite Ltd"), "a candidate only: recovery's exact unit tie, not the spelling, picks the security");
+// ONE-WORD NAMES (Stage 10qo): "BSE" is three letters and an exchange's name, and
+// was invisible — Ajay's 40,000 BSE shares had rows on file nothing found.
+assert.deepEqual(nameTokens("BSE LIMITED-EQ 2/"), ["bse"], "a name that is only an exchange's is that exchange");
+assert.ok(namesMatch("BSE LIMITED-EQ 2/", "BSE Ltd"));
+assert.ok(!namesMatch("BSE LIMITED-EQ 2/", "BSE Sensex ETF"), "where other words follow, BSE is furniture");
+assert.ok(namesMatch("ITC LIMITED", "ITC Ltd"), "a one-word name is matched where the source begins with it");
+assert.ok(!namesMatch("ITC LIMITED", "Mitcon Consultancy"));
+assert.ok(namesMatch("TATAMOTORS", "Tata Motors Ltd"), "an exchange symbol is two words run together");
+// AN ANGEL VEHICLE IS NOT THE COMPANY: every AL Trust series matched every other.
+assert.ok(namesMatch("AL TRUST - Tamasha -FC - Restricted Transferability", "TAMASHA"));
+assert.ok(!namesMatch("AL TRUST - Tamasha -FC - Restricted Transferability", "AL TRUST - KARBAN ENVIROTECH (RUV)."));
+assert.ok(namesMatch("AL TRUST - Forbidden Foods - Restricted Transferability", "AL TRUST - FORBIDDEN FOODS"));
 {
   const row = (source, name, ownerId, units, r) => ({ source, path: `${source}.xlsx`, sheet: "S", row: r, ownerId, name, text: name, units });
   const index = { byOwner: new Map([["o", [
@@ -159,3 +181,28 @@ assert.ok(namesMatch("DEEPAK FERTS_ CHM", "Deepak Nitrite Ltd"), "a candidate on
   assert.ok(notes.some((n) => /possible double count/.test(n)));
 }
 console.log("costEvidence: rows on file are matched by owner and name, round trips are not purchases, and custody copies are found undeclared");
+
+// ── The register's payments where the units they state are the units held ────
+// (Stage 10qo): Bharat's AL Trust units of Tamasha and Forbidden Foods.
+import { fromRegisterUnits, statedUnits } from "../../lib/recoverHoldingCosts.mjs";
+{
+  assert.equal(statedUnits("7500 EQUITY SHARES OF 1000 EACH"), 7500);
+  assert.equal(statedUnits("NO OF UNITS 10000"), 10000);
+  assert.equal(statedUnits("TOTAL - 1,38,462 EQUITY SHARES OF RS. 10"), 138462);
+  assert.equal(statedUnits("664 CCPS - PER PRICE SHARE 26,383"), 664);
+  assert.equal(statedUnits("COMMITMENT OF 25 LAKHS"), null, "a commitment states no units");
+  const BHARAT = { accountId: "hdfc-bank-nsdl-demat-22025655", ownerId: "bharat-jaisinghani", owner: "Bharat Jaisinghani" };
+  const al = (isin, securityKey, security, quantity) => ({ accountId: BHARAT.accountId, isin, securityKey, security, quantity, asOf: "2026-11-14" });
+  const tamasha = al("INF0RLL22PC7", "al-trust-tamasha-fc-restricted-transferability", "AL TRUST - Tamasha -FC - Restricted Transferability", 7500);
+  const t = fromRegisterUnits(tamasha, BHARAT, { wb });
+  assert.equal(t.record?.costBasis, 765000, "PVT INV row 2: 7,500 units for ₹7,65,000");
+  assert.deepEqual(t.record.cashRecord, [{ date: "2020-08-20", side: "buy", amount: 765000 }], "a register date typed 20.08.2020 is read");
+  assert.deepEqual(t.record.evidence, [{ path: "source/august-2026-f/NEW INVESTMENT SHEET.xlsx", sheet: "PVT INV", rows: [2] }]);
+  const ff = fromRegisterUnits(al("INF0RLL22CH4", "al-trust-forbidden-foods-restricted-transferability", "AL TRUST - Forbidden Foods - Restricted Transferability", 5000), BHARAT, { wb });
+  assert.equal(ff.record?.costBasis, 500000, "a written-off holding still held has the cost it was bought at");
+  assert.match(fromRegisterUnits({ ...tamasha, quantity: 7400 }, BHARAT, { wb }).reason, /state 7500 units; 7400 are held/, "units short of the payments refuse");
+  assert.match(fromRegisterUnits(tamasha, BHARAT, { wb, holdingTrades: { [`${BHARAT.accountId}|${tamasha.securityKey}`]: [{ side: "sell" }] } }).reason,
+    /the account trades it/, "a traded holding is not costed off its payments alone");
+  assert.equal(fromRegisterUnits(tamasha, { ...BHARAT, ownerId: "ajay-jaisinghani" }, { wb }), null, "another owner's payments never cost a holding");
+}
+console.log("registerUnits: a register payment costs a holding only where its stated units are every unit held");

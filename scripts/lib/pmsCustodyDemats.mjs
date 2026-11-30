@@ -13,11 +13,15 @@
 // counting the same shares twice — ₹7.34 Cr on the demat beside ₹7.67 Cr on the
 // mandate.
 //
-// So a link is DECLARED here, never inferred, and held to the statements on every
-// build: both accounts are the same owner's, the mandate is a PMS, and nearly
-// every line the demat holds — by count and by value — is a line the mandate's
-// own statement holds at the same units. A link that stops passing stops the
-// build: it is a question for the family, never a guess.
+// So a link is DECLARED here and held to the statements on every build: both
+// accounts are the same owner's, the mandate is a PMS, and nearly every line the
+// demat holds — by count and by value — is a line the mandate's own statement
+// holds at the same units. A link whose overlap falls below `CUSTODY_OVERLAP` is
+// named (`drifted`: the manager traded between its statements); one that falls
+// below `DECLARED_FLOOR`, or whose owner or engagement no longer fits, stops the
+// build: it is a question for the family, never a guess. An undeclared demat that
+// is a mandate's copy by the same test is counted once all the same, and
+// check:costs fails until it is declared.
 //
 // THE MANDATE'S STATEMENT STAYS THE RECORD, exactly as a fund's own statement does
 // over its depository copy (`dropDepositoryDuplicates`). The demat is newer and
@@ -43,6 +47,26 @@ export const PMS_CUSTODY_DEMATS = Object.freeze([
  */
 export const CUSTODY_OVERLAP = 0.8;
 
+/**
+ * A DECLARED link holds down to half: the declaration is the evidence (the
+ * statement's custody address, the manager's custody fee), and the overlap only
+ * guards against a wrong account number. Between this and `CUSTODY_OVERLAP` the
+ * mandate has traded since its last statement more than usual — still its
+ * custody account, counted once, and named (`drifted`); below it the build stops,
+ * because a demat that is mostly not the mandate's is not its custody account.
+ * A declared link that stopped at 80% would stop a routine upload the month a
+ * manager rebalanced.
+ */
+export const DECLARED_FLOOR = 0.5;
+
+/**
+ * A depository account found sharing lines with a same-owner PMS at the same
+ * units, and confirmed NOT to be its custody account (the owner holds those
+ * shares in her own name too). Pinned to the overlap it was reviewed at: a
+ * different count of matching lines is a new question.
+ */
+export const NOT_CUSTODY = Object.freeze([]);
+
 const UNIT_TIE = 0.0005;
 const isNum = (v) => typeof v === "number" && Number.isFinite(v);
 const cr = (v) => `₹${(v / 1e7).toFixed(2)} Cr`;
@@ -67,7 +91,10 @@ export function custodyOverlaps(positions, accounts, isDepository) {
       const theirs = positions.filter((p) => p.accountId === mandate.accountId && p.assetClass === "Equity");
       const matched = held.filter((p) => theirs.some((q) => sameUnits(p, q)));
       if (matched.length < 3) continue;
-      const byCount = matched.length / held.length, byValue = value(held) > 0 ? value(matched) / value(held) : 0;
+      // By value against EVERYTHING the demat holds, funds and bonds included: a
+      // demat that also carries the owner's own non-equity holdings is not a copy.
+      const whole = value(positions.filter((p) => p.accountId === demat.accountId));
+      const byCount = matched.length / held.length, byValue = whole > 0 ? value(matched) / whole : 0;
       out.push({ dematAccountId: demat.accountId, mandateAccountId: mandate.accountId, ownerId: demat.ownerId,
         matched: matched.length, lines: held.length, matchedValue: value(matched), value: value(held),
         custody: byCount >= CUSTODY_OVERLAP && byValue >= CUSTODY_OVERLAP && held.length >= 5 });
@@ -105,18 +132,20 @@ function applyLink(link, demat, mandate, positions, unvalued, notes) {
 /**
  * Takes every position and unvalued row of each custody demat out of the book —
  * each DECLARED link after checking it against the statements (throws where one
- * no longer holds), and each UNDECLARED demat that is nonetheless a mandate's
- * custody copy by `custodyOverlaps` (Stage 10qo): a statement that arrives
- * through the intake must not count a mandate twice while nobody has looked.
- * Returns what it found, for `npm run check:costs`: `detected` (applied, not yet
- * declared) and `partial` (some lines in common, not enough to be custody — a
- * possible double count) both fail that check until reviewed.
+ * is plainly wrong, `DECLARED_FLOOR`), and each UNDECLARED demat that is
+ * nonetheless a mandate's custody copy by `custodyOverlaps` (Stage 10qo): a
+ * statement that arrives through the intake must not count a mandate twice while
+ * nobody has looked. Returns what it found, for `npm run check:costs`: `detected`
+ * (applied, not yet declared) and `partial` (some lines in common, not enough to
+ * be custody — a possible double count) fail that check until reviewed;
+ * `drifted` (declared, below `CUSTODY_OVERLAP`) and `notCustody` (reviewed in
+ * `NOT_CUSTODY`) are reported.
  */
 export function dropPmsCustodyDemats(positions, unvalued, accounts, notes, links = PMS_CUSTODY_DEMATS, isDepository = () => false) {
   const byId = new Map(accounts.map((a) => [a.accountId, a]));
   const overlaps = custodyOverlaps(positions, accounts, isDepository);
   const declared = new Set(links.map((l) => `${l.dematAccountId}|${l.mandateAccountId}`));
-  const review = { declared: [], detected: [], partial: [] };
+  const review = { declared: [], detected: [], partial: [], drifted: [], notCustody: [] };
   for (const link of links) {
     const demat = byId.get(link.dematAccountId), mandate = byId.get(link.mandateAccountId);
     if (!demat) continue; // the demat's statement is not in this drop
@@ -129,13 +158,22 @@ export function dropPmsCustodyDemats(positions, unvalued, accounts, notes, links
     const theirs = positions.filter((p) => p.accountId === link.mandateAccountId && p.assetClass === "Equity");
     const matched = held.filter((p) => theirs.some((q) => sameUnits(p, q)));
     const byCount = matched.length / held.length, byValue = value(held) > 0 ? value(matched) / value(held) : 0;
+    if (byCount < DECLARED_FLOOR || byValue < DECLARED_FLOOR) {
+      fail(`only ${matched.length} of its ${held.length} lines (${cr(value(matched))} of ${cr(value(held))}) are the mandate's own at the same units — `
+        + "not the mandate's custody account as declared; check the account numbers in PMS_CUSTODY_DEMATS");
+    }
     if (byCount < CUSTODY_OVERLAP || byValue < CUSTODY_OVERLAP) {
-      fail(`only ${matched.length} of its ${held.length} lines (${cr(value(matched))} of ${cr(value(held))}) are the mandate's own at the same units`);
+      review.drifted.push({ dematAccountId: link.dematAccountId, mandateAccountId: link.mandateAccountId, matched: matched.length, lines: held.length,
+        matchedValue: value(matched), value: value(held), dematAsOf: demat.asOf, mandateAsOf: mandate.asOf });
     }
     applyLink(link, demat, mandate, positions, unvalued, notes);
     review.declared.push(link);
   }
+  const reviewedNot = (o) => NOT_CUSTODY.find((n) => n.dematAccountId === o.dematAccountId && n.mandateAccountId === o.mandateAccountId);
   for (const o of overlaps.filter((x) => !declared.has(`${x.dematAccountId}|${x.mandateAccountId}`))) {
+    const n = reviewedNot(o);
+    // Reviewed as the owner's own shares at THIS overlap: both are counted, as they are.
+    if (n && n.matched === o.matched && n.lines === o.lines) { review.notCustody.push(o); continue; }
     if (!o.custody) { review.partial.push(o); continue; }
     const demat = byId.get(o.dematAccountId), mandate = byId.get(o.mandateAccountId);
     if (!positions.some((p) => p.accountId === o.dematAccountId)) continue; // already taken by another link

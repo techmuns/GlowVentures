@@ -176,6 +176,34 @@ function eventOf(r, isin) {
 
 /** The depository's own split reference (`SPLIT/22/09/2026/712101`). */
 const SPLIT = /^SPLIT\//;
+/** The depository's own bonus reference (`BONUS/23/05/2025/939014`). */
+const BONUS = /^BONUS\//;
+
+/**
+ * A BONUS ISSUE AS THE REPORT PRINTS IT (Stage 10qo): one or more PURCHASE rows
+ * under one BONUS reference and one date, with units and NO amount — BSE's 2:1
+ * of 23 May 2025, 46,000 shares on the 23,000 held. Read the way the book already
+ * reads a bonus — the register's Sotefin and NSE allotments (Stage 10mv) and a
+ * holding's purchase dates (Stage 10ly): every lot held is restated by the
+ * bonus's factor and keeps its own cost and date, exactly as a split. Only a
+ * bonus that is a whole a:b ratio (each at most 10) of the units the record holds
+ * that day is read; anything else is a reason.
+ */
+export function bonusOf(rows, held) {
+  const [first] = rows;
+  const where = `${first.ref} (${first.date})`;
+  if (rows.some((r) => r.date !== first.date)) return { reason: `${where} spans more than one date` };
+  if (rows.some((r) => r.type !== "PURCHASE" || !(r.qty > 0))) return { reason: `${where} is not a credit of units alone` };
+  if (rows.some((r) => Number(r.amount) > 0)) return { reason: `${where} carries an amount; a bonus is allotted at nil cost` };
+  const units = rows.reduce((s, r) => s + r.qty, 0);
+  if (!(held > UNIT_TIE)) return { reason: `${where} allots ${units} bonus units on no units held` };
+  for (let b = 1; b <= 10; b++) for (let a = 1; a <= 10; a++) {
+    if (Math.abs(units * b - held * a) <= UNIT_TIE * b) {
+      return { event: { date: first.date, kind: "switch", units: held, unitsIn: held + units }, bonus: { type: "bonus", exDate: first.date, ratio: `${a}:${b}`, factor: (held + units) / held } };
+    }
+  }
+  return { reason: `${where} allots ${units} units on the ${Math.round(held * 1000) / 1000} held, not a whole-number bonus ratio` };
+}
 /** A fund's units restated in place: the lots out and back in of a sub-division. */
 const CORPUS = /^Corpus (In|Out)$/;
 
@@ -210,15 +238,26 @@ export function splitOf(rows, isin) {
 
 /**
  * Every row of one security as FIFO events, a SPLIT block as one switch that
- * must take the whole holding the record has at that moment. A fund's Corpus
+ * must take the whole holding the record has at that moment, and — where the
+ * caller reads them (`bonus`, cost recovery only) — a BONUS block as the same
+ * restatement at the bonus's factor (`bonusOf`). A fund's Corpus
  * block is read the same way, and only as the sub-division
  * `shared/fundUnitSplits.mjs` records for its ISIN, on that ex-date and factor.
  * Returns the splits it read, or the first reason a row cannot be read.
  */
-function eventsOf(rows, isin) {
+function eventsOf(rows, isin, { bonus = false } = {}) {
   const events = [], splits = [], read = new Set();
   for (const r of rows) {
     if (read.has(r)) continue;
+    if (bonus && r.sheet === "Direct Equity" && BONUS.test(r.ref ?? "")) {
+      const block = rows.filter((x) => x.sheet === "Direct Equity" && x.ref === r.ref);
+      for (const x of block) read.add(x);
+      const b = bonusOf(block, fifoLedger(events).unitsHeld);
+      if (b.reason) return { reason: `row ${r.row} (${r.date}): ${b.reason}` };
+      events.push({ ...b.event, from: isin, to: isin });
+      splits.push(b.bonus);
+      continue;
+    }
     const shareSplit = r.sheet === "Direct Equity" && SPLIT.test(r.ref ?? "");
     const fundSplit = r.sheet === "Mutual Funds" && CORPUS.test(r.subType ?? "");
     if (shareSplit || fundSplit) {
@@ -251,13 +290,13 @@ function eventsOf(rows, isin) {
  */
 export function replayMopwmRows(rows, { isin, asOf, quantity }) {
   const ordered = [...rows].sort((a, b) => a.date.localeCompare(b.date) || a.row - b.row);
-  const events = [];
-  for (const r of ordered.filter((x) => x.date <= asOf)) {
-    const e = eventOf(r, isin);
-    if (e.reason) return { reason: e.reason };
-    events.push(e.event);
-  }
-  if (!events.some((e) => e.kind === "buy")) return { reason: "no purchase lots on or before the statement date" };
+  // Splits as the share roll reads them (Stage 10kk), and bonuses the same way
+  // (Stage 10qo): before, any corporate-action row refused the whole record, and
+  // Manorama's 1:5 and BSE's 2:1 left their costs blank.
+  const read = eventsOf(ordered.filter((x) => x.date <= asOf), isin, { bonus: true });
+  if (read.reason) return { reason: read.reason };
+  const { events } = read;
+  if (!events.some((e) => e.kind === "buy" && e.amount > 0)) return { reason: "no purchase lots on or before the statement date" };
   const ledger = fifoLedger(events);
   if (ledger.shortfalls.length) return { reason: "a sale consumes units not covered by recorded purchases" };
   if (Math.abs(ledger.unitsHeld - quantity) > UNIT_TIE)
@@ -268,10 +307,14 @@ export function replayMopwmRows(rows, { isin, asOf, quantity }) {
     costBasis: r2(ledger.costHeld), realizedPnL: r2(ledger.realisedGain), costOfUnitsSold: r2(ledger.costSold),
     ...(heldDates.length ? { heldPurchases: { first: heldDates[0], last: heldDates.at(-1), lots: heldDates.length } } : {}),
     // Every trade on its own day (Stage 10jf); the report carries no dividends.
-    cashRecord: events.map((e) => ({ date: e.date, side: e.kind, amount: r2(e.amount) })),
+    // A split or a bonus moves no money, so it is no cash flow.
+    cashRecord: events.filter((e) => (e.kind === "buy" || e.kind === "sell") && e.amount > 0)
+      .map((e) => ({ date: e.date, side: e.kind, amount: r2(e.amount) })),
     // The units held after each day's trades (Stage 10jo): what 1 January held.
+    // A split restates the holding (`unitsIn` for `units`); a bonus adds to it.
     unitRecord: [...events.reduce((m, e) => {
-      const units = (m.size ? [...m.values()].at(-1) : 0) + (e.kind === "buy" ? e.units : -e.units);
+      const step = e.kind === "buy" ? e.units : e.kind === "sell" ? -e.units : e.kind === "switch" ? e.unitsIn - e.units : 0;
+      const units = (m.size ? [...m.values()].at(-1) : 0) + step;
       m.delete(e.date); return m.set(e.date, Math.round(units * 1e6) / 1e6);
     }, new Map()).entries()].map(([date, units]) => ({ date, units })),
     // The report carries no cash dividends: unreported, never a measured zero.

@@ -48,17 +48,27 @@ for (const [account, isin, units] of FOLIO_COSTED_DEMATS)
 // demat — Tatva Chintan, Kingfa, Deepak Fertilisers and Neuland — whose MOPWM rows
 // no alias named and which the report now matches by name, on the one security
 // whose rows hold exactly the units (Stage 10qo).
-assert.equal(BOOK_RECOVERED_COSTS.length, 69 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
+// …and four more (Stage 10qo, the second pass): Manorama Industries through its
+// 1:5 split and BSE through its 2:1 bonus, once MOPWM's replay read a split or a
+// bonus as the share roll does and "BSE" was a name the matcher could see; and
+// Bharat's AL Trust Tamasha and Forbidden Foods off the register's payments at
+// exactly the units his demat holds.
+assert.equal(BOOK_RECOVERED_COSTS.length, 73 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
 const MOPWM = "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx";
-assert.equal(BOOK_RECOVERED_COSTS.filter(r => r.evidence.some(e => e.path === MOPWM)).length, 21);
+assert.equal(BOOK_RECOVERED_COSTS.filter(r => r.evidence.some(e => e.path === MOPWM)).length, 23);
 // Matched by name (Stage 10qo): each says so, and each ties every unit held.
 const byName = BOOK_RECOVERED_COSTS.filter(r => r.notes.some(n => /matched by name, not by an alias/.test(n)));
-assert.deepEqual(byName.map(r => [r.isin, r.quantity]).sort(), [["INE0GK401011", 21185], ["INE473D01015", 17675], ["INE501A01019", 15000], ["INE794A01010", 4625]]);
+assert.deepEqual(byName.map(r => [r.isin, r.quantity]).sort(), [["INE00VM01036", 73770], ["INE0GK401011", 21185], ["INE118H01025", 40000],
+  ["INE473D01015", 17675], ["INE501A01019", 15000], ["INE794A01010", 4625]]);
+const bse = BOOK_RECOVERED_COSTS.find(r => r.isin === "INE118H01025")!;
+near(bse.costBasis, 43111685.16); near(bse.realizedPnL!, 57525028.16);
+assert.deepEqual(bse.heldPurchases, { first: "2023-07-19", last: "2024-10-23", lots: 2 }, "the bonus restates the lots; each keeps its date");
 // Bharat's scanned HDFC Bank NSDL statement (Stage 10gk) prints the 1,01,111
 // Smartworks shares his saved purchase record bought — an exact match, and the
 // only one the scan adds. The row stays quantity-only: a cost values nothing.
+// His AL Trust units cost what the register paid for exactly those units.
 const bharat = BOOK_RECOVERED_COSTS.filter(r => r.accountId === "hdfc-bank-nsdl-demat-22025655");
-assert.deepEqual(bharat.map(r => [r.isin, r.quantity, r.costBasis]), [["INE0NAZ01010", 101111, 45499950]]);
+assert.deepEqual(bharat.map(r => [r.isin, r.quantity, r.costBasis]).sort(), [["INE0NAZ01010", 101111, 45499950], ["INF0RLL22CH4", 5000, 500000], ["INF0RLL22PC7", 7500, 765000]]);
 const icici = BOOK_POSITIONS.filter(p => p.accountId === "icici-bank-nsdl-demat-49794950");
 const recovered = icici.filter(p => p.recoveredCost);
 assert.equal(recovered.length, 11);
@@ -117,9 +127,10 @@ const candidates = shareCandidates();
 // valued holding carrying its recovered cost (BOOK_RECOVERED_COSTS, asserted
 // above), no longer an unpriced candidate.
 // 21 since Stage 10qo: Ajay's Motilal Tatva Chintan, Kingfa, Deepak Fertilisers and
-// Neuland, the live table's rows MOPWM's report costs by name.
-assert.equal(candidates.filter(p => p.recoveredCost).length, 21);
-for (const isin of ["INE0GK401011", "INE473D01015", "INE501A01019", "INE794A01010"])
+// Neuland, the live table's rows MOPWM's report costs by name — and 23 with his
+// Manorama Industries (through its 1:5 split) and BSE (through its 2:1 bonus).
+assert.equal(candidates.filter(p => p.recoveredCost).length, 23);
+for (const isin of ["INE0GK401011", "INE473D01015", "INE501A01019", "INE794A01010", "INE00VM01036", "INE118H01025"])
   assert.ok(candidates.some(p => p.isin === isin && p.costBasis != null), `${isin} reaches the live table with its cost`);
 assert.ok(!candidates.some(p => p.accountId === "hdfc-bank-nsdl-demat-22025655" && p.isin === "INE0NAZ01010"),
   "priced on the 14 Nov statement, Smartworks leaves the unpriced-candidate set");

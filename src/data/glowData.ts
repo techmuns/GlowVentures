@@ -16277,14 +16277,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "AIF",
     "marketSide": "private",
     "quantity": 5000,
-    "avgCost": null,
+    "avgCost": 100,
     "currentPrice": 76.089,
-    "costBasis": null,
+    "costBasis": 500000,
+    "costBasisSource": "supplementary-record",
     "marketValue": 380445,
-    "unrealizedPnL": null,
+    "unrealizedPnL": -119555,
     "realizedPnL": null,
     "costOfUnitsSold": null,
-    "returnPct": null,
+    "returnPct": -23.910999999999998,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -16292,6 +16293,49 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "hdfc-bank-nsdl-demat-22025655",
+      "isin": "INF0RLL22CH4",
+      "quantity": 5000,
+      "asOf": "2026-11-14",
+      "costBasis": 500000,
+      "heldPurchases": {
+        "first": "2019-10-14",
+        "last": "2019-10-14",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2019-10-14",
+          "side": "buy",
+          "amount": 500000
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2019-10-14",
+          "units": 5000
+        }
+      ],
+      "realizedPnL": null,
+      "costOfUnitsSold": null,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "WRITE OFF - EXIT",
+          "rows": [
+            17
+          ]
+        }
+      ],
+      "notes": [
+        "Investment register, by name and stated units: \"AL TRUST - FORBIDDEN FOODS\", 5,000 units for ₹5,00,000 on 2019-10-14 (WRITE OFF - EXIT row 17) — every unit held, no trade of it on the account (Stage 10qo)",
+        "No complete separate sales/income record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-47312941f65482b949c14b32",
       "quantityAsOf": "2026-11-14",
@@ -16304,8 +16348,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-14",
           "exceptions": []
         },
@@ -16316,7 +16360,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-14",
           "exceptions": []
@@ -16340,14 +16384,15 @@ export const BOOK_POSITIONS: Position[] = [
     "assetClass": "AIF",
     "marketSide": "private",
     "quantity": 7500,
-    "avgCost": null,
+    "avgCost": 102,
     "currentPrice": 493.52,
-    "costBasis": null,
+    "costBasis": 765000,
+    "costBasisSource": "supplementary-record",
     "marketValue": 3701400,
-    "unrealizedPnL": null,
+    "unrealizedPnL": 2936400,
     "realizedPnL": null,
     "costOfUnitsSold": null,
-    "returnPct": null,
+    "returnPct": 383.84313725490193,
     "stCostBasis": null,
     "ltCostBasis": null,
     "daysToLT": null,
@@ -16355,6 +16400,49 @@ export const BOOK_POSITIONS: Position[] = [
     "accruedIncome": null,
     "dividendReceived": null,
     "positionIrrPct": null,
+    "avgCostDerived": true,
+    "costUnavailable": false,
+    "recoveredCost": {
+      "accountId": "hdfc-bank-nsdl-demat-22025655",
+      "isin": "INF0RLL22PC7",
+      "quantity": 7500,
+      "asOf": "2026-11-14",
+      "costBasis": 765000,
+      "heldPurchases": {
+        "first": "2020-08-20",
+        "last": "2020-08-20",
+        "lots": 1
+      },
+      "cashRecord": [
+        {
+          "date": "2020-08-20",
+          "side": "buy",
+          "amount": 765000
+        }
+      ],
+      "unitRecord": [
+        {
+          "date": "2020-08-20",
+          "units": 7500
+        }
+      ],
+      "realizedPnL": null,
+      "costOfUnitsSold": null,
+      "dividendReceived": null,
+      "evidence": [
+        {
+          "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+          "sheet": "PVT INV",
+          "rows": [
+            2
+          ]
+        }
+      ],
+      "notes": [
+        "Investment register, by name and stated units: \"TAMASHA\", 7,500 units for ₹7,65,000 on 2020-08-20 (PVT INV row 2) — every unit held, no trade of it on the account (Stage 10qo)",
+        "No complete separate sales/income record is claimed"
+      ]
+    },
     "integrity": {
       "positionId": "position-9b172acc0b9ab16480866c82",
       "quantityAsOf": "2026-11-14",
@@ -16367,8 +16455,8 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "costBasis": {
-          "status": "missing",
-          "basis": "statement-or-family-review",
+          "status": "source-backed",
+          "basis": "reconciled-acquisition-record",
           "effectiveDate": "2026-11-14",
           "exceptions": []
         },
@@ -16379,7 +16467,7 @@ export const BOOK_POSITIONS: Position[] = [
           "exceptions": []
         },
         "unrealizedPnL": {
-          "status": "missing",
+          "status": "source-backed",
           "basis": "derived",
           "effectiveDate": "2026-11-14",
           "exceptions": []
@@ -45478,6 +45566,88 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "notes": []
   },
   {
+    "accountId": "hdfc-bank-nsdl-demat-22025655",
+    "isin": "INF0RLL22CH4",
+    "quantity": 5000,
+    "asOf": "2026-11-14",
+    "costBasis": 500000,
+    "heldPurchases": {
+      "first": "2019-10-14",
+      "last": "2019-10-14",
+      "lots": 1
+    },
+    "cashRecord": [
+      {
+        "date": "2019-10-14",
+        "side": "buy",
+        "amount": 500000
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2019-10-14",
+        "units": 5000
+      }
+    ],
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "WRITE OFF - EXIT",
+        "rows": [
+          17
+        ]
+      }
+    ],
+    "notes": [
+      "Investment register, by name and stated units: \"AL TRUST - FORBIDDEN FOODS\", 5,000 units for ₹5,00,000 on 2019-10-14 (WRITE OFF - EXIT row 17) — every unit held, no trade of it on the account (Stage 10qo)",
+      "No complete separate sales/income record is claimed"
+    ]
+  },
+  {
+    "accountId": "hdfc-bank-nsdl-demat-22025655",
+    "isin": "INF0RLL22PC7",
+    "quantity": 7500,
+    "asOf": "2026-11-14",
+    "costBasis": 765000,
+    "heldPurchases": {
+      "first": "2020-08-20",
+      "last": "2020-08-20",
+      "lots": 1
+    },
+    "cashRecord": [
+      {
+        "date": "2020-08-20",
+        "side": "buy",
+        "amount": 765000
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2020-08-20",
+        "units": 7500
+      }
+    ],
+    "realizedPnL": null,
+    "costOfUnitsSold": null,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/august-2026-f/NEW INVESTMENT SHEET.xlsx",
+        "sheet": "PVT INV",
+        "rows": [
+          2
+        ]
+      }
+    ],
+    "notes": [
+      "Investment register, by name and stated units: \"TAMASHA\", 7,500 units for ₹7,65,000 on 2020-08-20 (PVT INV row 2) — every unit held, no trade of it on the account (Stage 10qo)",
+      "No complete separate sales/income record is claimed"
+    ]
+  },
+  {
     "accountId": "icici-bank-nsdl-demat-49794950",
     "isin": "INE00GK01023",
     "quantity": 90212,
@@ -46244,6 +46414,139 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE00VM01036",
+    "quantity": 73770,
+    "asOf": "2026-10-31",
+    "costBasis": 82911074.13,
+    "heldPurchases": {
+      "first": "2024-12-19",
+      "last": "2026-01-23",
+      "lots": 3
+    },
+    "cashRecord": [
+      {
+        "date": "2023-08-22",
+        "side": "buy",
+        "amount": 5662854
+      },
+      {
+        "date": "2023-08-23",
+        "side": "buy",
+        "amount": 1863575
+      },
+      {
+        "date": "2023-08-24",
+        "side": "buy",
+        "amount": 2539340
+      },
+      {
+        "date": "2023-08-28",
+        "side": "buy",
+        "amount": 55908
+      },
+      {
+        "date": "2024-12-19",
+        "side": "buy",
+        "amount": 116728973
+      },
+      {
+        "date": "2025-03-04",
+        "side": "buy",
+        "amount": 6596245
+      },
+      {
+        "date": "2026-01-23",
+        "side": "buy",
+        "amount": 13987394
+      },
+      {
+        "date": "2026-08-19",
+        "side": "sell",
+        "amount": 96466459
+      },
+      {
+        "date": "2026-09-08",
+        "side": "sell",
+        "amount": 49760356
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2023-08-22",
+        "units": 3000
+      },
+      {
+        "date": "2023-08-23",
+        "units": 4000
+      },
+      {
+        "date": "2023-08-24",
+        "units": 5349
+      },
+      {
+        "date": "2023-08-28",
+        "units": 5379
+      },
+      {
+        "date": "2024-03-07",
+        "units": 26895
+      },
+      {
+        "date": "2024-12-19",
+        "units": 126895
+      },
+      {
+        "date": "2025-03-04",
+        "units": 134770
+      },
+      {
+        "date": "2026-01-23",
+        "units": 147270
+      },
+      {
+        "date": "2026-08-19",
+        "units": 97270
+      },
+      {
+        "date": "2026-09-08",
+        "units": 73770
+      }
+    ],
+    "realizedPnL": 81703600.13,
+    "costOfUnitsSold": 64523214.87,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          532,
+          533,
+          534,
+          535,
+          536,
+          537,
+          538,
+          539,
+          540,
+          541,
+          542,
+          543,
+          544,
+          545,
+          546,
+          547,
+          548
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"Manorama Industries Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
     "isin": "INE013P01021",
     "quantity": 43000,
     "asOf": "2026-07-31",
@@ -46380,6 +46683,72 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
     "notes": [
       "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
       "matched by name, not by an alias: the report's \"Tatva Chintan Pharma Chem Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE118H01025",
+    "quantity": 40000,
+    "asOf": "2026-10-31",
+    "costBasis": 43111685.16,
+    "heldPurchases": {
+      "first": "2023-07-19",
+      "last": "2024-10-23",
+      "lots": 2
+    },
+    "cashRecord": [
+      {
+        "date": "2023-07-19",
+        "side": "buy",
+        "amount": 10073798
+      },
+      {
+        "date": "2024-10-23",
+        "side": "buy",
+        "amount": 40251224
+      },
+      {
+        "date": "2025-08-26",
+        "side": "sell",
+        "amount": 64738365
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2023-07-19",
+        "units": 13500
+      },
+      {
+        "date": "2024-10-23",
+        "units": 23000
+      },
+      {
+        "date": "2025-05-23",
+        "units": 69000
+      },
+      {
+        "date": "2025-08-26",
+        "units": 40000
+      }
+    ],
+    "realizedPnL": 57525028.16,
+    "costOfUnitsSold": 7213336.84,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          157,
+          158,
+          159,
+          160
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"BSE Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
     ]
   },
   {

@@ -830,7 +830,7 @@ list.
 `statements:verify` (publication verified), `test:ingest` (golden 162), `build`
 (tsc + vite) and `test:family` pass; the archive regenerates byte-identically.
 
-### Stage 10qo — HPR on Direct Equity: the custody demat counted once, nine costs recovered, and `check:costs` on every blank
+### Stage 10qo — HPR on Direct Equity: the custody demat counted once, thirteen costs recovered, and `check:costs` on every blank
 
 *"Why is HPR absolute still empty for a lot of direct equity holding !! i am sure we
 have all the data for that"* — the family, 30 Nov 2026. 50 of Direct Equity's 68 rows
@@ -900,6 +900,37 @@ everything else — a sentence nothing checked, and false for every blank above.
   purchases and the demerger split) and Vedanta Aluminium Metal on Ajay's Motilal demat
   (MOPWM prints every unit, but its demerger allotment's ₹30.88 is carved out of the parent
   Vedanta Ltd and needs a carve-out applied to both).
+
+**The edge cases, second pass** (*"hope the fix is bulletproof"*, same day). A sweep of
+every holding still without a cost, Direct Equity or not, found four more costs on file
+and four ways the first pass could still miss one:
+
+- **A split or bonus no longer refuses MOPWM's replay.** `replayMopwmRows` read neither,
+  though the share roll has read splits since 10kk. It now uses the roll's reader
+  (`eventsOf`), and a bonus at a whole a:b ratio of the units held restates every lot as a
+  split does, each keeping its cost and date (`bonusOf`; as 10ly and the register's
+  Sotefin entry read a bonus). Ajay's Manorama (1:5) and BSE (2:1) are costed: BSE ₹4.31 Cr
+  held, ₹5.75 Cr realised. The share roll is unchanged.
+- **Names the matcher could not see:** a one-word name ("BSE Limited", whose only word was
+  on the exchange-furniture list) matches a source that begins with it; an exchange
+  symbol is a name; and an angel vehicle ("AL TRUST - …") is stripped, because it had
+  matched Tamasha to Karban Envirotech's row and not to its own.
+- **Holdings no path read:** Bharat's AL Trust units of Tamasha (7,500) and Forbidden Foods
+  (5,000) on 22025655, AIF lines recovery never targeted, while the register held one
+  payment for each at exactly those units. `fromRegisterUnits` costs a holding from its
+  owner's register payments only where their stated units are every unit held and the
+  account never trades it (₹7.65 L and ₹5.00 L). Anything counted with no cost that no
+  path reads is now `outOfReach`, and check:costs fails on it as on an unread gap (proved
+  by switching AIF targeting off: it names both).
+- **A declared custody link no longer stops the build when the manager trades.** Below
+  80% overlap it is `drifted` (counted once, named); only below `DECLARED_FLOOR` (50%),
+  a wrong declaration, does it stop. Overlap by value is now over everything the demat
+  holds, and `NOT_CUSTODY` lets a partial overlap be reviewed as the owner's own shares.
+- Reviewed: STL Networks on 3110320, the same 29 Jun review stub as Sterlite. Read and not
+  reconciled (printed by check:costs on every run): Insolation Energy on both demats
+  (MOPWM's own rows sell Ajay's 1,10,000 to nil by May), City Union's 25,117, the two
+  Liquid BeES folios. check:costs runs in CI only; statements published by the intake
+  get every recovery path but not the gate.
 
 A recovered record with an undated payment names it (`undatedPayment`), so the rule
 that only an unverified sale leaves a record without dated cash still holds. Five

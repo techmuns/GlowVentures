@@ -41,8 +41,25 @@ function sheetRows(wb, sheet) {
   const cols = s.rows[header];
   const at = (r, label) => { const i = cols.indexOf(label); return i < 0 ? "" : String(r[i] ?? "").trim(); };
   return s.rows.map((r, i) => ({ row: i + 1, sr: at(r, "SR. NO."), name: at(r, "INVESTMENT NAME"), under: at(r, "INVESTMENT DONE UNDER").toUpperCase(),
-    date: serialToIso(at(r, "INVESTMENT DATE")), amount: num(at(r, "INVESTMENT AMOUNT")), detail: at(r, "VALUATION AT THE TIME OF INVESTMENT") }))
+    date: serialToIso(at(r, "INVESTMENT DATE")), dateCell: at(r, "INVESTMENT DATE"), amount: num(at(r, "INVESTMENT AMOUNT")), detail: at(r, "VALUATION AT THE TIME OF INVESTMENT") }))
     .filter((x, i) => i > header && x.sr && x.name);
+}
+
+/** A register date: an Excel serial, or the "20.08.2020" some rows are typed as. */
+export function registerDate(x) {
+  if (x.date) return x.date;
+  const m = /^(\d{1,2})\.(\d{1,2})\.(\d{4})$/.exec(String(x.dateCell ?? "").trim());
+  if (!m) return null;
+  const [d, mo, y] = [Number(m[1]), Number(m[2]), Number(m[3])];
+  if (mo < 1 || mo > 12 || d < 1 || d > 31) return null;
+  const iso = `${y}-${String(mo).padStart(2, "0")}-${String(d).padStart(2, "0")}`;
+  return new Date(`${iso}T00:00:00Z`).toISOString().slice(0, 10) === iso ? iso : null;
+}
+
+/** Every serial-numbered payment row of every register sheet, with its sheet. */
+export function registerPayments(wb) {
+  return (wb?.sheets ?? []).filter((s) => s.rows.some((r) => r.includes("INVESTMENT NAME")))
+    .flatMap((s) => sheetRows(wb, s.name.trim()).filter((x) => x.amount > 0).map((x) => ({ sheet: s.name.trim(), ...x })));
 }
 
 /** ONE ROW, by sheet and serial number, carrying exactly the name and holder given. */

@@ -21,6 +21,14 @@ export const COST_EVIDENCE_REVIEWED = Object.freeze([
       + "original Sterlite Technologies purchases and the demerger's cost split (STL Networks) — then a register-style entry.",
   },
   {
+    accountId: "hdfc-securities-3110320", isin: "INE1VXE01018", security: "STL Networks (1,850)",
+    evidence: "review:Transactions since inception:2 rows 389–390",
+    reason: "The same stub as Sterlite Technologies beside it: a 'Purchase' of 1,850 STLNETWORK at ₹22.96 on 29 Jun 2026 and a 'Closing' "
+      + "of the same units at the same value that day — the review valuing the shares the demerger gave Ajay, not buying them. Its cost "
+      + "is a slice of the original Sterlite Technologies cost, which no record on file holds. Needs those purchases and the demerger's "
+      + "cost split — then a register-style entry for parent and child together.",
+  },
+  {
     accountId: "motilal-oswal-financial-services-demat-1201090012539150", isin: "INE1CDF01017", security: "Vedanta Aluminium Metal (2,81,000)",
     evidence: "mopwm:Direct Equity:3 rows 902–904 | review:Transactions since inception:20 rows 407–433",
     reason: "MOPWM's report holds every unit: the 30 Apr 2026 demerger allotment of 1,15,000 at ₹30.88 (row 902) and July's purchases "
