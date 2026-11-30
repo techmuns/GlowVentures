@@ -111,3 +111,51 @@ assert.throws(() => dropPmsCustodyDemats(book(0), [], accounts().map((a) => (a.a
   assert.equal(ps.length, 10, "no demat statement in the drop: nothing to do");
 }
 console.log("pmsCustodyDemats: a custody demat is dropped only where nearly every line is the mandate's at the same units");
+
+// ── What on file names a holding (Stage 10qo, `costEvidence.mjs`) ────────────
+import { namesMatch, costEvidenceFor, evidenceKey } from "../../lib/costEvidence.mjs";
+import { custodyOverlaps } from "../../lib/pmsCustodyDemats.mjs";
+assert.ok(namesMatch("ESDS SOFTWARE SOLUTION LIMITED - EQ NEW FV RS .1/", "ESDS PARTNERS LLC"), "a distinctive first word names the company");
+assert.ok(namesMatch("YASH HIGHVOLTAGE LIMITED - EQ NEW FV RS. 5/", "KEYUR GIRISHCHANDRA SHAH- YASH HIGH VOLTAGE"), "two words run together are one");
+assert.ok(namesMatch("BOROSIL RENEWABLES LIMITED - EQ NEW FV RE. 1/", "BOROSIL RENEWABLE LTD"));
+assert.ok(namesMatch("INDIAN BANK - EQ", "Indian Bank"));
+assert.ok(!namesMatch("INDIAN BANK - EQ", "Indian Energy Exchange Ltd"), "a common first word needs the second");
+assert.ok(!namesMatch("HDFC ASSET MANAGEMENT COMPANY LIMITED", "HDFC Bank Ltd"));
+assert.ok(!namesMatch("TATA MOTORS LIMITED", "Tata Steel Ltd"), "two words, both required, where the first is common");
+assert.ok(namesMatch("DEEPAK FERTS_ CHM", "Deepak Nitrite Ltd"), "a candidate only: recovery's exact unit tie, not the spelling, picks the security");
+{
+  const row = (source, name, ownerId, units, r) => ({ source, path: `${source}.xlsx`, sheet: "S", row: r, ownerId, name, text: name, units });
+  const index = { byOwner: new Map([["o", [
+    row("mopwm", "Finolex Cables Ltd", "o", 3233, 992), row("mopwm", "Finolex Cables Ltd", "o", -3233, 993),
+    row("register", "ESDS PARTNERS LLC", "o", null, 56), row("review", "Kingfa Science & Technology Ltd.", "o", 100, 7)]]]) };
+  const t = (security, isin, extra = {}) => ({ accountId: "a", securityKey: security.toLowerCase().replace(/\W+/g, "-"), security, isin, quantity: 5, ...extra });
+  assert.deepEqual(costEvidenceFor(t("FINOLEX CABLES LIMITED", "INE235A01022"), { ownerId: "o", index }), [], "a round trip sold to nil bought none of today's units");
+  assert.deepEqual(costEvidenceFor(t("ESDS SOFTWARE SOLUTION LIMITED", "INE0DRI01029"), { ownerId: "o", index }).map((e) => [e.source, e.rows]), [["register", [56]]]);
+  assert.deepEqual(costEvidenceFor(t("ESDS SOFTWARE SOLUTION LIMITED", "INE0DRI01029"), { ownerId: "x", index }), [], "another owner's rows are not this holding's");
+  const tr = costEvidenceFor(t("KINGFA SCIENCE-EQ", "INE473D01015"), { ownerId: "o", index, holdingTrades: { "a|kingfa-science-eq": [{ side: "buy" }] },
+    positions: [{ accountId: "b", isin: "INE473D01015", quantity: 5, costBasis: 1, security: "Kingfa" }], accountById: new Map([["b", { ownerId: "o" }]]) });
+  assert.deepEqual(tr.map((e) => e.source), ["review", "trades", "twin"], "the review's rows, the account's own trades and a costed twin all count");
+  assert.equal(evidenceKey(tr.slice(0, 1)), "review:S:1 rows 7–7");
+}
+{
+  // Undeclared: a demat whose lines are a mandate's at the same units is counted
+  // once and reported; three shared lines short of custody are a possible double count.
+  const accounts = [
+    { accountId: "d", ownerId: "o", owner: "O", provider: "Bank (NSDL demat)", accountNo: "1", asOf: "2026-11-14", engagement: "Direct", noPositionsReason: null },
+    { accountId: "e", ownerId: "o", owner: "O", provider: "Bank (NSDL demat)", accountNo: "2", asOf: "2026-11-14", engagement: "Direct", noPositionsReason: null },
+    { accountId: "m", ownerId: "o", owner: "O", provider: "Manager", accountNo: "9", asOf: "2026-10-06", engagement: "PMS", noPositionsReason: null },
+  ];
+  const line = (accountId, i, quantity) => ({ accountId, isin: `INE00000${i}`, securityKey: `s${i}`, security: `S${i}`, quantity, marketValue: 100, assetClass: "Equity" });
+  const ps = [...Array.from({ length: 6 }, (_, i) => line("d", i, 10)), ...Array.from({ length: 8 }, (_, i) => line("e", i, i < 3 ? 10 : 7)),
+    ...Array.from({ length: 6 }, (_, i) => line("m", i, 10))];
+  const isDepository = (a) => /demat/.test(a.provider);
+  assert.deepEqual(custodyOverlaps(ps, accounts, isDepository).map((o) => [o.dematAccountId, o.matched, o.custody]), [["d", 6, true], ["e", 3, false]]);
+  const notes = [], review = dropPmsCustodyDemats(ps, [], accounts, notes, [], isDepository);
+  assert.deepEqual(review.detected.map((o) => o.dematAccountId), ["d"], "found without a declaration, and not counted twice");
+  assert.equal(ps.filter((p) => p.accountId === "d").length, 0);
+  assert.match(accounts[0].noPositionsReason, /detected by the build, not yet declared/);
+  assert.deepEqual(review.partial.map((o) => o.dematAccountId), ["e"], "three lines in common: both counted, and named");
+  assert.equal(ps.filter((p) => p.accountId === "e").length, 8);
+  assert.ok(notes.some((n) => /possible double count/.test(n)));
+}
+console.log("costEvidence: rows on file are matched by owner and name, round trips are not purchases, and custody copies are found undeclared");

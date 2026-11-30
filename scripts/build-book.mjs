@@ -5032,7 +5032,7 @@ function build(archived, archiveCount = archived.length, references = {}) {
   }
   dropDepositoryDuplicates(positions, accounts, notes);
   // A PMS mandate's custody demat is the mandate seen from custody (Stage 10qo).
-  dropPmsCustodyDemats(positions, unvaluedHoldings, accounts, notes);
+  const custodyReview = dropPmsCustodyDemats(positions, unvaluedHoldings, accounts, notes, undefined, (a) => DEPOSITORY_PROVIDERS.has(a.provider));
 
   positions.sort((a, b) => a.accountId.localeCompare(b.accountId) || a.securityKey.localeCompare(b.securityKey));
 
@@ -5785,7 +5785,7 @@ function build(archived, archiveCount = archived.length, references = {}) {
   const result = {
     accounts, positions, polycab, owners, capitalGains, accountCashFlows, entityCashFlows, tradeOpenings: rebuiltOpenings.openings,
     accountReturnRecords, ...periodEvidence({ byAccount, accounts, positions, accountReturnRecords }),
-    capitalMoves, positionTranches, shareMovements, shareRolls: shareRolls.rolls, tapeRows: tapeBoughtRows, advisedBalances: advised.balances, holdingCostRecovery,
+    capitalMoves, positionTranches, shareMovements, shareRolls: shareRolls.rolls, tapeRows: tapeBoughtRows, advisedBalances: advised.balances, holdingCostRecovery, custodyReview,
     // Keyed on the holdings this book carries, in key order, so the file
     // regenerates byte-identically however the accounts were walked.
     holdingTrades: Object.fromEntries(Object.keys(holdingTrades).sort()

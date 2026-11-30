@@ -101,6 +101,12 @@ jobs:
 
       # 3. The ingest & reconciliation test suites pass (parseNum, layout,
       #    pipeline, and the golden figures a human read off the real statements).
+      # A blank cost is never shown while rows on file name the holding (Stage 10qo):
+      # every "no record" gap is checked against every workbook the book reads, and
+      # a PMS mandate's custody demat is never counted twice.
+      - name: No holding shows a blank cost while rows on file name it
+        run: npm run check:costs
+
       - name: Published financial graph, decimal journal and metric evidence
         run: npm run check:financial-integrity
 

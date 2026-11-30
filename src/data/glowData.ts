@@ -46303,6 +46303,279 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE0GK401011",
+    "quantity": 21185,
+    "asOf": "2026-10-31",
+    "costBasis": 22300799,
+    "heldPurchases": {
+      "first": "2025-08-20",
+      "last": "2025-09-26",
+      "lots": 5
+    },
+    "cashRecord": [
+      {
+        "date": "2025-08-20",
+        "side": "buy",
+        "amount": 4739860
+      },
+      {
+        "date": "2025-08-21",
+        "side": "buy",
+        "amount": 1241901
+      },
+      {
+        "date": "2025-08-22",
+        "side": "buy",
+        "amount": 359836
+      },
+      {
+        "date": "2025-08-25",
+        "side": "buy",
+        "amount": 6885284
+      },
+      {
+        "date": "2025-09-26",
+        "side": "buy",
+        "amount": 9073918
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2025-08-20",
+        "units": 4360
+      },
+      {
+        "date": "2025-08-21",
+        "units": 5513
+      },
+      {
+        "date": "2025-08-22",
+        "units": 5844
+      },
+      {
+        "date": "2025-08-25",
+        "units": 12219
+      },
+      {
+        "date": "2025-09-26",
+        "units": 21185
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          855,
+          856,
+          857,
+          858,
+          859
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"Tatva Chintan Pharma Chem Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE473D01015",
+    "quantity": 17675,
+    "asOf": "2026-10-31",
+    "costBasis": 49781615,
+    "heldPurchases": {
+      "first": "2024-07-16",
+      "last": "2025-06-20",
+      "lots": 11
+    },
+    "cashRecord": [
+      {
+        "date": "2024-07-16",
+        "side": "buy",
+        "amount": 8691892
+      },
+      {
+        "date": "2024-07-19",
+        "side": "buy",
+        "amount": 4377207
+      },
+      {
+        "date": "2024-07-24",
+        "side": "buy",
+        "amount": 5019816
+      },
+      {
+        "date": "2024-08-14",
+        "side": "buy",
+        "amount": 4277264
+      },
+      {
+        "date": "2025-06-11",
+        "side": "buy",
+        "amount": 5668784
+      },
+      {
+        "date": "2025-06-12",
+        "side": "buy",
+        "amount": 4655939
+      },
+      {
+        "date": "2025-06-13",
+        "side": "buy",
+        "amount": 6597069
+      },
+      {
+        "date": "2025-06-17",
+        "side": "buy",
+        "amount": 2311834
+      },
+      {
+        "date": "2025-06-18",
+        "side": "buy",
+        "amount": 4636039
+      },
+      {
+        "date": "2025-06-19",
+        "side": "buy",
+        "amount": 1240033
+      },
+      {
+        "date": "2025-06-20",
+        "side": "buy",
+        "amount": 2305738
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-07-16",
+        "units": 3601
+      },
+      {
+        "date": "2024-07-19",
+        "units": 5351
+      },
+      {
+        "date": "2024-07-24",
+        "units": 7351
+      },
+      {
+        "date": "2024-08-14",
+        "units": 8851
+      },
+      {
+        "date": "2025-06-11",
+        "units": 10651
+      },
+      {
+        "date": "2025-06-12",
+        "units": 12151
+      },
+      {
+        "date": "2025-06-13",
+        "units": 14275
+      },
+      {
+        "date": "2025-06-17",
+        "units": 15025
+      },
+      {
+        "date": "2025-06-18",
+        "units": 16525
+      },
+      {
+        "date": "2025-06-19",
+        "units": 16925
+      },
+      {
+        "date": "2025-06-20",
+        "units": 17675
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          471,
+          472,
+          473,
+          474,
+          475,
+          476,
+          477,
+          478,
+          479,
+          480,
+          481
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"Kingfa Science & Technology (India) Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE501A01019",
+    "quantity": 15000,
+    "asOf": "2026-10-31",
+    "costBasis": 14908294,
+    "heldPurchases": {
+      "first": "2024-08-09",
+      "last": "2024-08-14",
+      "lots": 2
+    },
+    "cashRecord": [
+      {
+        "date": "2024-08-09",
+        "side": "buy",
+        "amount": 10075929
+      },
+      {
+        "date": "2024-08-14",
+        "side": "buy",
+        "amount": 4832365
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-08-09",
+        "units": 10000
+      },
+      {
+        "date": "2024-08-14",
+        "units": 15000
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          210,
+          211
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"Deepak Fertilisers & Petrochemicals Corp Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
     "isin": "INE531F01023",
     "quantity": 9500,
     "asOf": "2026-10-31",
@@ -46550,6 +46823,87 @@ export const BOOK_RECOVERED_COSTS: RecoveredHoldingCost[] = [
       }
     ],
     "notes": []
+  },
+  {
+    "accountId": "motilal-oswal-financial-services-demat-1201090012539150",
+    "isin": "INE794A01010",
+    "quantity": 4625,
+    "asOf": "2026-10-31",
+    "costBasis": 45809305,
+    "heldPurchases": {
+      "first": "2024-01-18",
+      "last": "2025-05-28",
+      "lots": 5
+    },
+    "cashRecord": [
+      {
+        "date": "2024-01-18",
+        "side": "buy",
+        "amount": 6007557
+      },
+      {
+        "date": "2025-05-22",
+        "side": "buy",
+        "amount": 12908193
+      },
+      {
+        "date": "2025-05-23",
+        "side": "buy",
+        "amount": 2818002
+      },
+      {
+        "date": "2025-05-27",
+        "side": "buy",
+        "amount": 11268813
+      },
+      {
+        "date": "2025-05-28",
+        "side": "buy",
+        "amount": 12806740
+      }
+    ],
+    "unitRecord": [
+      {
+        "date": "2024-01-18",
+        "units": 1075
+      },
+      {
+        "date": "2025-05-22",
+        "units": 2225
+      },
+      {
+        "date": "2025-05-23",
+        "units": 2475
+      },
+      {
+        "date": "2025-05-27",
+        "units": 3475
+      },
+      {
+        "date": "2025-05-28",
+        "units": 4625
+      }
+    ],
+    "realizedPnL": 0,
+    "costOfUnitsSold": 0,
+    "dividendReceived": null,
+    "evidence": [
+      {
+        "path": "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx",
+        "sheet": "Direct Equity",
+        "rows": [
+          612,
+          613,
+          614,
+          615,
+          616
+        ]
+      }
+    ],
+    "notes": [
+      "MOPWM transaction report: owner, account and every unit reconcile on 2026-10-31; it reports no cash dividends",
+      "matched by name, not by an alias: the report's \"Neuland Laboratories Ltd\" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)"
+    ]
   },
   {
     "accountId": "motilal-oswal-financial-services-demat-1201090012539150",

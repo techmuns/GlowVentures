@@ -605,6 +605,12 @@ All steps are idempotent; `glowData.ts` regenerates byte-identically.
   (`attachment-removed`) is listed as NEVER ARRIVED, neither passed nor failed:
   the fix is the sender re-sending it. The upload refuses one outright
   (`shared/statementBytes.mjs`); inside a ZIP the intake lands the other files.
+- **`npm run check:costs` is the gate on every blank cost** (Stage 10qo; CI's book job).
+  A holding shown without a cost whose gap says a record is missing, while rows in
+  the register, the review or MOPWM's report name it for its owner
+  (`scripts/lib/costEvidence.mjs`), fails it, as does a PMS custody demat that is not
+  declared. Reconcile the rows into recovery; only rows that truly cannot cost a
+  holding go in `scripts/lib/costEvidenceReviewed.mjs`, with the reason.
 - **Every file feeds the dashboard** (the family, 21 Oct 2026); the review,
   register and transaction report feed it as records, not as statements; `acceptedUnread.mjs` is empty. Hope India
   Trust is its own entity in the book (`shared/owners.mjs`), not a person's.
@@ -730,7 +736,8 @@ And:
   `probe:sources`.
 - Cross-checks (never write to the book): `reconcile:review`,
   `reconcile:register`, `coverage:source`, `check:reads` (exits non-zero on
-  any statement not read in full or not in the book).
+  any statement not read in full or not in the book), `check:costs` (on a blank
+  cost while rows on file name the holding, or a PMS counted twice).
 - Tests: `test:ingest`, `test:family`, `check:family`, `check:pages`
   (`ONLY=<routes>`; screenshots in `docs/page-check/`), `check:columns`.
 - `dev:mock-quotes` — the live layer mocked; `set-password -- "<password>"` —

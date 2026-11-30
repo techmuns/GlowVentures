@@ -8,7 +8,9 @@ import { readTransactions, serialToIso, REVIEW_WORKBOOK, REVIEW_AS_OF } from './
 import { fifoLedger, UNIT_TIE } from '../../shared/fifo.mjs';
 import { ownerIdFor } from '../../shared/owners.mjs';
 import { registerAllotment, registerRow } from './registerRecords.mjs';
-import { MOPWM_TRANSACTIONS, loadMopwmTransactions, mopwmRowsFor, replayMopwmRows, reportDate } from './mopwmTransactions.mjs';
+import { MOPWM_TRANSACTIONS, MOPWM_SECURITIES, MOTILAL_DEMAT, loadMopwmTransactions, mopwmRowsFor, replayMopwmRows, reportDate } from './mopwmTransactions.mjs';
+import { costEvidenceIndex, costEvidenceFor, evidenceText, namesMatch } from './costEvidence.mjs';
+import { COST_EVIDENCE_REVIEWED } from './costEvidenceReviewed.mjs';
 
 // Identity aliases, not cost overrides. No amount, quantity or purchase date is
 // maintained here; those must be read from the workbooks on every build.
@@ -183,6 +185,8 @@ function registerEma(root, wb = readSpreadsheet(fs.readFileSync(path.join(root,R
 }
 
 const NO_RECORD='No quantity-matched owner-specific acquisition record in the saved workbooks';
+/** The gap reasons that say a record is MISSING — refuted by rows on file that name the holding (Stage 10qo). */
+const CLAIMS_MISSING=/^No quantity-matched|need priced trade\/transfer evidence|no trade book, contract note or register payment/;
 /** `NEGLIGIBLE_VALUE_FLOOR` in src/lib/analytics.ts: the dashboard drops a holding below it. */
 const SPECK_FLOOR=1000;
 
@@ -198,8 +202,7 @@ const SPECK_FLOOR=1000;
  * short by what it paid (`negligibleFloor.test.ts`). Bharat's 0.43 / 0.048 ICICI
  * index units and Ankita's 0.003 Mirae left ₹109, ₹3 and ₹0.15 of cost.
  */
-function fromMopwm(report,t,a,prior=NO_RECORD) {
-  const rows=mopwmRowsFor(report,{isin:t.isin,account:a});
+function fromMopwm(report,t,a,prior=NO_RECORD,rows=mopwmRowsFor(report,{isin:t.isin,account:a}),byName=null) {
   if(!rows) return null;
   const replayed=replayMopwmRows(rows,{isin:t.isin,asOf:t.asOf,quantity:t.quantity});
   const m=replayed.reason||replayed.costBasis>=SPECK_FLOOR ? replayed
@@ -213,8 +216,46 @@ function fromMopwm(report,t,a,prior=NO_RECORD) {
     ...(m.salesAfter?{salesAfter:m.salesAfter}:{}),
     evidence:[{path:MOPWM_TRANSACTIONS,sheet:rows[0].sheet,rows:m.rows}],
     notes:[`MOPWM transaction report: owner, account and every unit reconcile on ${t.asOf}; it reports no cash dividends`,
+      ...(byName?[`matched by name, not by an alias: the report's "${byName}" is the one security of the owner's whose rows hold exactly these units (Stage 10qo)`]:[]),
       ...(prior===NO_RECORD?[]:[`the consolidated review does not: ${prior}`]),
       ...(m.salesAfter?[`${m.salesAfter} sale(s) after ${t.asOf} (rows ${m.salesAfterRows.join(', ')}); a newer holding balance is required`]:[])]}};
+}
+
+// ── A HOLDING NO ALIAS NAMES IS STILL LOOKED FOR, BY NAME (Stage 10qo) ────────
+//
+// `REVIEW_EQUITIES` and `MOPWM_SECURITIES` pin a workbook's name to an ISIN, and
+// a holding neither pinned was never looked for in either workbook: Ajay's
+// Motilal demat held Tatva Chintan, Kingfa, Deepak Fertilisers and Neuland, each
+// "No quantity-matched owner-specific acquisition record", while MOPWM's report
+// carried every one of their trades. So where no alias names an EQUITY, its owner's
+// rows are searched by name (`namesMatch`), and a source is used only where
+// EXACTLY ONE security name's rows replay to exactly the units held — the unit tie
+// disambiguates ("Deepak Fertilisers" from "Deepak Nitrite"), never the spelling.
+// These run only after the alias paths leave a holding unrecovered, so no
+// established record changes. Funds keep their aliases: a scheme's plan and option
+// are not in its first words.
+function byName(t,candidates,replay) {
+  const tied=candidates.map((c)=>({...c,res:replay(c.rows)})).filter((c)=>!c.res.reason);
+  if(tied.length===1) return tied[0];
+  if(tied.length>1) return {reason:`${tied.map((c)=>`"${c.name}"`).join(' and ')} each hold its ${t.quantity} units, so the name does not say which`};
+  const first=candidates.map((c)=>replay(c.rows)).find((r)=>r.reason);
+  return {reason:`${candidates.map((c)=>`"${c.name}"`).join(', ')}: ${first?.reason ?? 'no row ties'}`};
+}
+const groupBy=(rows,key)=>[...rows.reduce((m,r)=>m.set(key(r),[...(m.get(key(r))??[]),r]),new Map())].map(([name,rows])=>({name,rows}));
+const isShare=(t)=>/^INE/.test(t.isin??'');
+const namedBy=(t,name)=>[t.security,t.securityKey?.replace(/-/g,' ')].filter(Boolean).some((n)=>namesMatch(n,name));
+
+/** MOPWM's report, by name, where no alias pins the share: `{ record }`, `{ reason }` or null. */
+function fromMopwmByName(report,t,a) {
+  if(!isShare(t)||MOPWM_SECURITIES[t.isin]||a.provider!==MOTILAL_DEMAT||!a.ownerId) return null;
+  const candidates=groupBy(report.rows.filter((r)=>r.ownerId===a.ownerId&&r.sheet==='Direct Equity'&&namedBy(t,r.security)),(r)=>r.security);
+  if(!candidates.length) return null;
+  const hit=byName(t,candidates,(rows)=>{
+    const r=replayMopwmRows(rows,{isin:t.isin,asOf:t.asOf,quantity:t.quantity});
+    return r.reason||r.costBasis>=SPECK_FLOOR?r:{reason:`its lots leave ₹${r.costBasis} of cost, below the ₹1,000 holdings floor`};
+  });
+  if(hit.reason) return {reason:`MOPWM transaction report, by name: ${hit.reason}`};
+  return fromMopwm(report,t,a,NO_RECORD,hit.rows,hit.name);
 }
 
 // ── THE REGISTER'S PAYMENTS AND THE ACCOUNT'S OWN PRICED TRADES, EVERY UNIT
@@ -382,14 +423,34 @@ export function recoverHoldingCosts({root,accounts,positions,unvalued,shareMovem
   const rows=readTransactions(workbook).rows;
   const registerWb=registerWorkbook ?? readSpreadsheet(fs.readFileSync(path.join(root,REGISTER)));
   const ema=registerEma(root,registerWb), accountById=new Map(accounts.map((a)=>[a.accountId,a]));
+  // Every row on file that names a holding left without a cost (Stage 10qo): the
+  // gap carries it, and `npm run check:costs` fails on one nobody has reviewed.
+  const evidenceIndex=costEvidenceIndex({registerWorkbook:registerWb,reviewWorkbook:workbook,mopwm});
+  const evidenceOf=(t,a)=>costEvidenceFor(t,{ownerId:a.ownerId,index:evidenceIndex,holdingTrades,positions,accountById});
   /** A record from the transaction report, or the holding left unresolved with the reason. */
   const settle=(t,a,prior)=>{
     const m=fromMopwm(mopwm,t,a,prior);
     if(m?.record) { records.push(m.record); return; }
+    // Where no alias named it, MOPWM's report by name (Stage 10qo). Never the
+    // review by name: its "Purchase" on its own as-of date is a valuation stub
+    // for shares it carries without a history (1,850 Sterlite Tech at ₹614.15 on
+    // 29 Jun 2026, closed the same day at the same value), which an alias path
+    // has always left out — a cost read off it would be fabricated.
+    const mn=fromMopwmByName(mopwm,t,a);
+    if(mn?.record) { records.push(mn.record); return; }
     // The register's payments and the account's own priced trades (Stage 10qo).
     const d=fromDepositoryWindow(t,a,{wb:registerWb,docs,holdingTrades});
     if(d?.record) { records.push(d.record); return; }
-    unresolved.push({...t,owner:a.owner,reason:d?.reason??m?.reason??prior});
+    const evidence=evidenceOf(t,a);
+    const reason=d?.reason??mn?.reason??m?.reason??prior;
+    // A MISSING RECORD IS A CLAIM, AND IT IS CHECKED: where a gap says a record is
+    // missing ("No quantity-matched…", "…need priced trade/transfer evidence…",
+    // "no trade book… prices them") while rows on file name the holding, the gap
+    // says so — and check:costs fails until the rows are reconciled or reviewed.
+    const unread=evidence.length>0&&CLAIMS_MISSING.test(reason);
+    unresolved.push({...t,owner:a.owner,evidence,...(unread?{unread:true}:{}),
+      reason:!unread?reason:reason===NO_RECORD?'rows on file name it (listed beside) and no recovery path reads them'
+        :`${reason}; yet rows on file name it (listed beside)`});
   };
   const targets=new Map();
   const add=(p,asOf)=>{
@@ -470,8 +531,15 @@ export function recoveryReport({ records, unresolved, sourceAudit }, accounts) {
     '| --- | --- | --- | ---: | ---: | ---: | ---: | --- |'];
   const fmt=(v)=>v==null?'—':v.toLocaleString('en-IN',{maximumFractionDigits:2});
   for(const r of records){const a=accountById.get(r.accountId);lines.push(`| ${a?.owner} | ${a?.accountNo} | ${r.isin} | ${r.quantity} | ${fmt(r.costBasis)} | ${fmt(r.realizedPnL)} | ${fmt(r.costOfUnitsSold)} | ${r.evidence.map((e)=>`${e.path}, ${e.sheet}, rows ${e.rows.join(', ')}`).join('; ')} |`);}
-  lines.push('', '## Not recovered', '', '| Holder | Account | Security | ISIN | Recorded units | Required evidence |','| --- | --- | --- | --- | ---: | --- |');
-  for(const r of unresolved){const a=accountById.get(r.accountId);lines.push(`| ${a?.owner} | ${a?.accountNo} | ${r.security} | ${r.isin} | ${r.quantity} | ${r.reason} |`);}
+  lines.push('', '## Not recovered', '',
+    'Every row on file that names a holding is listed beside it (Stage 10qo, `scripts/lib/costEvidence.mjs`). `npm run check:costs` fails where a gap says a record is missing while such rows exist, until they are reconciled or a person records why they cannot cost it (`scripts/lib/costEvidenceReviewed.mjs`).', '',
+    '| Holder | Account | Security | ISIN | Recorded units | Required evidence | Rows on file that name it |','| --- | --- | --- | --- | ---: | --- | --- |');
+  for(const r of unresolved){
+    const a=accountById.get(r.accountId);
+    const reviewed=COST_EVIDENCE_REVIEWED.find((x)=>x.accountId===r.accountId&&x.isin===r.isin);
+    const rows=r.evidence?.length?evidenceText(r.evidence):'none';
+    lines.push(`| ${a?.owner} | ${a?.accountNo} | ${r.security} | ${r.isin} | ${r.quantity} | ${r.reason}${reviewed?` — **Reviewed:** ${reviewed.reason}`:''} | ${rows} |`);
+  }
   lines.push('', '## Source qualifications', '',
     '- The March ICICI snapshot keeps its March quantity and mark on the statement basis. Yash has later June disposals whose cash signs conflict with their transaction type. At the family\'s choice (22 Oct 2026) the live layer rolls it forward on those dated units, which tie to the review\'s own 30 Jun closing; the proceeds stay unverified, so realised gain and HPR remain absent until sale confirmations arrive.',
     '- Grand Continent’s split row repeats a purchase amount. It is excluded from cash only because its duplicate and the independent closing-at-cost control agree; the split carries the original lots and their cost.',

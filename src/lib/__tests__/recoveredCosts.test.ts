@@ -44,10 +44,16 @@ for (const [account, isin, units] of FOLIO_COSTED_DEMATS)
 // exact owner/ISIN/quantity match the stale 3,695 tape closing never made. Plus five
 // on Ajay's ICICI demat (Stage 10qo) — ESDS, Yash Highvoltage, EMA Partners, Federal
 // Bank and Borosil — whose register payments and the account's own priced trades
-// hold every unit its NSDL transaction statement moves.
-assert.equal(BOOK_RECOVERED_COSTS.length, 65 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
+// hold every unit its NSDL transaction statement moves. Plus four on Ajay's Motilal
+// demat — Tatva Chintan, Kingfa, Deepak Fertilisers and Neuland — whose MOPWM rows
+// no alias named and which the report now matches by name, on the one security
+// whose rows hold exactly the units (Stage 10qo).
+assert.equal(BOOK_RECOVERED_COSTS.length, 69 - costedAtFolio.length, "only exact owner/ISIN/quantity matches are recoverable");
 const MOPWM = "source/october-2026-e/ANKITA_JAISINGHANI_FAMILY_23Oct2026131535.xlsx";
-assert.equal(BOOK_RECOVERED_COSTS.filter(r => r.evidence.some(e => e.path === MOPWM)).length, 17);
+assert.equal(BOOK_RECOVERED_COSTS.filter(r => r.evidence.some(e => e.path === MOPWM)).length, 21);
+// Matched by name (Stage 10qo): each says so, and each ties every unit held.
+const byName = BOOK_RECOVERED_COSTS.filter(r => r.notes.some(n => /matched by name, not by an alias/.test(n)));
+assert.deepEqual(byName.map(r => [r.isin, r.quantity]).sort(), [["INE0GK401011", 21185], ["INE473D01015", 17675], ["INE501A01019", 15000], ["INE794A01010", 4625]]);
 // Bharat's scanned HDFC Bank NSDL statement (Stage 10gk) prints the 1,01,111
 // Smartworks shares his saved purchase record bought — an exact match, and the
 // only one the scan adds. The row stays quantity-only: a cost values nothing.
@@ -110,7 +116,11 @@ const candidates = shareCandidates();
 // HDFC NSDL statement now prices it (₹511.80, marketValue ₹5.17 Cr), so it is a
 // valued holding carrying its recovered cost (BOOK_RECOVERED_COSTS, asserted
 // above), no longer an unpriced candidate.
-assert.equal(candidates.filter(p => p.recoveredCost).length, 17);
+// 21 since Stage 10qo: Ajay's Motilal Tatva Chintan, Kingfa, Deepak Fertilisers and
+// Neuland, the live table's rows MOPWM's report costs by name.
+assert.equal(candidates.filter(p => p.recoveredCost).length, 21);
+for (const isin of ["INE0GK401011", "INE473D01015", "INE501A01019", "INE794A01010"])
+  assert.ok(candidates.some(p => p.isin === isin && p.costBasis != null), `${isin} reaches the live table with its cost`);
 assert.ok(!candidates.some(p => p.accountId === "hdfc-bank-nsdl-demat-22025655" && p.isin === "INE0NAZ01010"),
   "priced on the 14 Nov statement, Smartworks leaves the unpriced-candidate set");
 const infinium = candidates.find(p => p.isin === "INE0MRE01011")!;

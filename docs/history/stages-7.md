@@ -830,7 +830,7 @@ list.
 `statements:verify` (publication verified), `test:ingest` (golden 162), `build`
 (tsc + vite) and `test:family` pass; the archive regenerates byte-identically.
 
-### Stage 10qo — HPR on Direct Equity: the custody demat counted once, and five ICICI costs from the register and the trade book
+### Stage 10qo — HPR on Direct Equity: the custody demat counted once, nine costs recovered, and `check:costs` on every blank
 
 *"Why is HPR absolute still empty for a lot of direct equity holding !! i am sure we
 have all the data for that"* — the family, 30 Nov 2026. 50 of Direct Equity's 68 rows
@@ -868,6 +868,39 @@ had no cost; the records for most of them were already in `source/`.
   22025655 items and its start-of-year section (stale since 10qk/10qn); left for a
   follow-up.
 
+**The root cause, and the gate that keeps it fixed.** *"make sure you fix the root cause so
+this never happens again"* — the family, 30 Nov 2026. Cost recovery looked for a holding's
+records only where a hand-kept table pointed it (`REVIEW_EQUITIES`, `MOPWM_SECURITIES`, the
+register entries) and reported "No quantity-matched owner-specific acquisition record" for
+everything else — a sentence nothing checked, and false for every blank above.
+
+- **An evidence index** (`scripts/lib/costEvidence.mjs`) reads the register, the review's
+  Transactions since inception and MOPWM's report whole, and matches rows to a holding by
+  OWNER and NAME (`namesMatch`: both first words, or a distinctive first word) or ISIN,
+  independent of any alias. A round trip sold back to nil is not a purchase of what is held.
+  Every gap in `COST-RECOVERY.md` now lists the rows on file that name it.
+- **MOPWM's report by name** where no alias pins an equity (`fromMopwmByName`): used only
+  where exactly ONE security name's rows replay to exactly the units held. Ajay's Motilal
+  Tatva Chintan, Kingfa, Deepak Fertilisers (not Deepak Nitrite — the unit tie decides) and
+  Neuland are costed. The REVIEW is never matched by name: its "Purchase" on its own as-of
+  date is a valuation stub (1,850 Sterlite Tech at ₹614.15, closed the same day), and a
+  name-matched replay took it for a cost before this rule was written.
+- **`npm run check:costs`** (`scripts/check-cost-evidence.mjs`, CI's book job) rebuilds the
+  book in memory and fails on a gap that says a record is missing while rows on file name
+  it (`unread`), on a reviewed entry gone stale, and on a PMS custody demat that is not
+  declared or a partial overlap (a possible double count). Proved by putting the bug back:
+  with the depository path and the by-name path removed it names ESDS, EMA, Federal Bank,
+  City Union, Borosil, Manorama, Tatva Chintan, Kingfa, Deepak Fertilisers and Neuland.
+- **Custody copies found undeclared** (`custodyOverlaps`): a depository account whose lines
+  are a same-owner PMS mandate's at the same units (≥ 80% of ≥ 5 lines and of their value)
+  is counted once even before anyone declares it, so a statement arriving through the
+  intake cannot double a mandate; check:costs fails until it is declared.
+- Reviewed, with the recovery path that would cost them (`costEvidenceReviewed.mjs`):
+  Sterlite Technologies on HDFC Securities 3110320 (the review's stub; needs the original
+  purchases and the demerger split) and Vedanta Aluminium Metal on Ajay's Motilal demat
+  (MOPWM prints every unit, but its demerger allotment's ₹30.88 is carved out of the parent
+  Vedanta Ltd and needs a carve-out applied to both).
+
 A recovered record with an undated payment names it (`undatedPayment`), so the rule
 that only an unverified sale leaves a record without dated cash still holds. Five
 family suites that encoded the old state now assert the new facts; the new ingest suite
@@ -875,5 +908,5 @@ family suites that encoded the old state now assert the new facts; the new inges
 
 `check:reads`, `reconcile:review` (book ₹1,109.48 Cr), `statements:verify`,
 `test:statements`, `test:ingest` (golden 162), `check:financial-integrity`,
-`test:family` and `build` (tsc + vite) pass; `check:pages ONLY=monitor,family` fails
-the same 11 invariants `main` does.
+`test:family`, `check:costs` and `build` (tsc + vite) pass; `check:pages
+ONLY=monitor,family` fails the same 11 invariants `main` does.
