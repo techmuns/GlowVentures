@@ -21,7 +21,7 @@
  */
 import { build } from "esbuild";
 import { chromium } from "playwright-core";
-import { existsSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { existsSync, mkdtempSync, readdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
@@ -75,7 +75,17 @@ const bareUnits = (accountId, key, q) => { const u = unvalued(accountId, key); r
 /** A closing balance on a transaction-only demat, with no recovered cost. */
 const bareClosing = (accountId, prefix, q) => { const m = movement(accountId, prefix); return !!m && near(m.closing, q) && !recoveredAt(accountId, q); };
 
-const SAME_HISTORY = "Send the original purchase records showing each date, shares bought and amount paid. If transferred from another account, include the transfer record and the earlier purchases. The holding statement already supplied shows only the share balance.";
+/** Every unit the account holds came in on a dated capital move printing its units, the last on or before `by`. */
+const unitsDatedBy = (accountId, by) => {
+  const ms = F.moves.filter((m) => m.accountId === accountId);
+  const held = F.positions.filter((p) => p.accountId === accountId).reduce((n, p) => n + p.quantity, 0);
+  return ms.length > 0 && ms.every((m) => m.units != null && m.date <= by) && near(ms.reduce((n, m) => n + m.units, 0), held);
+};
+/** The generated cost-recovery report's "Not recovered" row for a holding, matched whole. */
+const COST_RECOVERY = readFileSync(join(ROOT, "docs", "COST-RECOVERY.md"), "utf8");
+const notRecovered = (cells) => COST_RECOVERY.split("\n").includes(`| ${cells.join(" | ")} |`);
+
+const SAME_HISTORY = "Send the original purchase records showing each date, shares bought and amount paid. If transferred from another account, include the transfer record and the earlier purchases. The holding statements already supplied (31 March and 14 November 2026) show only the share balance and its value.";
 const fmt = (n) => n.toLocaleString("en-US", { maximumFractionDigits: 3 });
 const DATE = (d) => new Date(`${d}T00:00:00Z`).toLocaleDateString("en-GB", { day: "numeric", month: "long", year: "numeric", timeZone: "UTC" });
 
@@ -87,12 +97,12 @@ const ITEMS = [
   { holder: "Ajay Jaisinghani", account: "Motilal 1201090012539150", what: "Insolation Energy", units: 110000, from: "Motilal and ICICI",
     send: "Send the original purchases, sales, transfers and share-change records for these 110,000 Motilal shares. Show how they relate to Ajay's separate ICICI shares, so the same purchase is not counted twice. Each purchase must show its date, shares and amount paid.",
     check: () => bareClosing(MO_AJAY, "insolation-energy", 110000) },
+  // Stage 10qn: the 14 Nov statement values the 91,000 shares, still with no cost.
+  // The review's purchases for Bharat leave 91,260, so they cannot be matched.
   { holder: "Bharat Jaisinghani", account: "HDFC NSDL 22025655", what: "Insolation Energy", units: 91000, from: "HDFC or the earlier broker",
-    send: "Send Bharat's original purchase records: date, shares bought and amount paid. If transferred from another account, send the transfer record and the old purchases. Ajay's purchase records cannot be used for Bharat.",
-    check: () => bareUnits(HDFC_BHARAT, "insolation-energy", 91000) && asOf(HDFC_BHARAT) === "2026-03-31" },
-  { holder: "Ajay Jaisinghani", account: "Motilal 1201090012539150", what: "Nuvama Wealth Management", units: 3695, from: "Motilal or the earlier broker",
-    send: "Explain why the transaction report leaves 9,500 shares but the holding statement shows 3,695. Send the purchases, sales, transfers and split details, including the split on 26 December 2025. Show dates, quantities, purchase amounts and sale receipts.",
-    check: () => bareClosing(MO_AJAY, "nuvama-wealth-management", 3695) },
+    send: "The family's review records Bharat's purchases as 91,260 shares, but the HDFC statements of 31 March and 14 November 2026 hold 91,000. Send the sale, transfer or share-change record for the other 260 shares, or Bharat's corrected purchase records: date, shares and amount paid. Ajay's purchase records cannot be used for Bharat.",
+    check: () => noCost(HDFC_BHARAT, "insolation-energy", 91000) && asOf(HDFC_BHARAT) === "2026-11-14"
+      && notRecovered(["Bharat Jaisinghani", "22025655", "INSOLATION ENERGY LIMITED", "INE0LGX01024", "91000", "FIFO holds 91260 units; custodian records 91000"]) },
   { holder: "Ajay Jaisinghani", account: "Motilal 1201090012539150", what: "Vedanta Aluminium Metal", units: 281000, from: "Motilal and the original broker",
     send: "For the 115,000 shares received from the Vedanta demerger on 30 April 2026, send the original Vedanta Ltd purchases and the cost assigned to the new shares. Show original dates, quantities and amounts. The separate July purchases of 90,000 and 76,000 shares are already recorded.",
     check: () => bareClosing(MO_AJAY, "vedanta-aluminium-metal", 281000) },
@@ -100,7 +110,8 @@ const ITEMS = [
     ["Havells India", "havells-india", 20], ["KEI Industries", "kei-industries", 5], ["Vindhya Telelinks", "vindhya-telelinks", 5],
     ["Universal Cables", "universal-cables", 5], ["Finolex Cables", "finolex-cables", 5]].map(([what, key, units]) => ({
     holder: "Bharat Jaisinghani", account: "HDFC NSDL 22025655", what, units, from: "HDFC or the earlier broker", send: SAME_HISTORY,
-    check: () => bareUnits(HDFC_BHARAT, key, units) && asOf(HDFC_BHARAT) === "2026-03-31" })),
+    // Valued since the 14 Nov statement (Stage 10qn); still no cost and no purchase date.
+    check: () => noCost(HDFC_BHARAT, key, units) && undated(HDFC_BHARAT, key, units) && asOf(HDFC_BHARAT) === "2026-11-14" })),
   { holder: "Ajay Jaisinghani", account: "ICICI NSDL 49794950", what: "Indian Bank, IndusInd Bank, Karur Vysya Bank and RBL Bank",
     unitsText: "Indian Bank 27,200; IndusInd Bank 15,950; Karur Vysya Bank 50,500; RBL Bank 40,900", from: "ICICI and the broker or account the shares came from",
     send: "These four holdings first appear on the 31 October 2026 statement. They are not on the 31 March statement, and the ICICI order book (24 June to 27 October) shows no purchase of them. Send the transfer-in record and the original purchases: date, shares and amount paid.",
@@ -220,11 +231,22 @@ const sanshi = [["Aarti", "9039671821"], ["Ajay", "9039671912"], ["Ajay", "90696
 const MO_DEMATS = [["Ajay", MO_AJAY, "1201090012539150"], ["Ankita", MO_ANKITA, "1201090012838316"], ["Bharat", MO_BHARAT, "1201090012838320"],
   ["Aarti", MO_AARTI, "1201090012838335"], ["Bharat Jaisinghani Family Trust", MO_TRUST, "1201090032387399"]];
 const BOTH = "31 December 2025 and 31 March 2026";
+const SANSHI_IDS = sanshi.map(([, n]) => `sanshi-fund-${n}`);
+const AMRITKAAL = "carnelian-bharat-amritkaal-fund-4551";
+/** No valuation on file on or before 7 April 2026 (so none for 31 March), and no verified record opening there. */
+const noMarOnly = (id) => !!ACC.get(id) && !navsOf(id).some((d) => d <= "2026-04-07") && F.returnOpen[id] == null;
+// Sanshi's 31 Oct statements print every allotment since inception, so the
+// units held on both dates are on file; only each class's NAV on them is missing.
+const sanshiNavsOnly = () => many(SANSHI_IDS, (id) => noMarValue(id) && navsOf(id)[0] === "2026-06-30" && asOf(id) === "2026-10-31" && unitsDatedBy(id, "2025-12-31"));
+// The 31 Jul and 31 Oct statements print every drawdown since inception; the last
+// was allotted on 31 December 2025, at a NAV the statement prints. Only 31 March is missing.
+const amritkaalMarchOnly = () => noMarOnly(AMRITKAAL) && firstOnFile(AMRITKAAL) === "2026-07-31" && asOf(AMRITKAAL) === "2026-10-31"
+  && unitsDatedBy(AMRITKAAL, "2025-12-31") && F.moves.some((m) => m.accountId === AMRITKAAL && m.date === "2025-12-31" && m.units > 0);
 const OPENINGS = [
   { holder: "Ajay, Ankita, Aarti and Bharat Jaisinghani", account: `Sanshi Fund folios ${sanshi.map(([h, n]) => `${n} (${h})`).join(", ")}`, what: "Sanshi Fund-I (Class A2 and Class E)",
-    onFile: `Earliest statement on file: ${DATE("2026-06-30")} (all five folios)`, from: "Sanshi Fund / fund administrator",
-    send: `For each folio, the fund statement as at ${BOTH} showing units, class NAV and value, and every subscription, redemption and distribution after 31 December 2025. Also send the latest month-end statement after 30 June 2026 for each folio.`,
-    check: () => many(sanshi.map(([, n]) => `sanshi-fund-${n}`), (id) => noMarValue(id) && asOf(id) === "2026-06-30") },
+    onFile: `Statements on file: ${DATE("2026-06-30")} and ${DATE("2026-10-31")} (all five folios), listing every allotment since inception`, from: "Sanshi Fund / fund administrator",
+    send: `For each folio, the class NAV and value as at ${BOTH}. The units held on both dates are already on file: no allotment or redemption after 31 December 2025.`,
+    check: sanshiNavsOnly },
   { holder: "Ajay and Ankita Jaisinghani", account: "Buoyant Capital 103473 (Ajay) and 103472 (Ankita)", what: "Buoyant Opportunities Strategy",
     onFile: `Earliest valuation on file: ${DATE(firstOnFile("buoyant-capital-103473"))}`, from: "Buoyant Capital",
     send: `The portfolio statement as at ${BOTH} (holdings, cash and total value), and the capital and transaction statement from 1 January 2026 to 31 July 2026.`,
@@ -234,9 +256,9 @@ const OPENINGS = [
     send: `The fund statement as at ${BOTH} showing units, NAV and value, and every drawdown, distribution and redemption from 1 January 2026 to 31 July 2026.`,
     check: () => many(["motilal-oswal-founders-fund-90410016104", "motilal-oswal-founders-fund-90410016093"], (id) => noMarValue(id) && firstOnFile(id) === "2026-07-31") },
   { holder: "Ankita Jaisinghani", account: "Carnelian Bharat Amritkaal Fund 4551", what: "Carnelian Bharat Amritkaal Fund",
-    onFile: `Only statement on file: ${DATE(asOf("carnelian-bharat-amritkaal-fund-4551"))}`, from: "Carnelian / fund administrator",
-    send: `The fund statement as at ${BOTH}, the latest statement after 31 July 2026, and every drawdown, distribution and redemption after 31 December 2025. With one statement on file, no return can be measured for this fund.`,
-    check: () => noMarValue("carnelian-bharat-amritkaal-fund-4551") && asOf("carnelian-bharat-amritkaal-fund-4551") === "2026-07-31" },
+    onFile: `Statements on file: ${DATE(firstOnFile(AMRITKAAL))} and ${DATE(asOf(AMRITKAAL))}, listing every drawdown since inception`, from: "Carnelian / fund administrator",
+    send: "The fund statement or NAV as at 31 March 2026. The units held are already on file (the last drawdown was allotted on 31 December 2025, at the NAV the statement prints for that day), and nothing was drawn, distributed or redeemed after it.",
+    check: amritkaalMarchOnly },
   { holder: "Ankita Jaisinghani", account: "Motilal Oswal Active Momentum Fund 904168868444", what: "Motilal Oswal Active Momentum Fund",
     onFile: `Only statement on file: ${DATE(asOf("motilal-oswal-active-momentum-fund-904168868444"))} (the purchase)`, from: "Motilal Oswal AMC / fund administrator",
     send: "The latest statement showing units, NAV and value, and any payments or payouts after the 6 August 2026 purchase. The only statement on file is dated the day of purchase, so no return can be measured yet.",
@@ -257,11 +279,8 @@ const OPENINGS = [
     onFile: `Only statement on file: ${DATE(asOf("bandhan-mutual-fund-8691267"))}`, from: "Bandhan fund company or registrar",
     send: "The full transaction statement from the first purchase (April 2026) to date, with each date, units and amount.",
     check: () => noMarValue("bandhan-mutual-fund-8691267") && asOf("bandhan-mutual-fund-8691267") === "2026-09-30" },
-  { holder: "Ajay Jaisinghani", account: "ICICI NSDL 49794950", what: "All shares in the demat",
-    onFile: `Earliest holding statement on file: ${DATE("2026-03-31")}`, from: "ICICI",
-    send: "The NSDL holding statement as at 31 December 2025 (quantity of every share), and the transaction statement from 1 January to 31 March 2026.",
-    // The account's earliest holding statement is "As on 31 March 2026" (source/august-2026-e/).
-    check: () => noDecValue(ICICI) && asOf(ICICI) === "2026-10-31" },
+  // ICICI NSDL 49794950: answered by ICICI's statement of account from 1 January 2025
+  // (Stage 10qk's 17 Nov set) — see RESOLVED.
   { holder: "Ajay and Ankita Jaisinghani", account: "Carnelian 3517383 (Ajay); Goldstandard 100023 (Ajay) and 100022 (Ankita); V.E.C 128005 (Ajay)", what: "PMS portfolios",
     onFile: `Earliest valuation on file: ${DATE("2026-03-31")}; transaction statements start 1 April 2026`, from: "Carnelian, Goldstandard and V.E.C Assago",
     send: "The holding statement as at 31 December 2025 (the number of every share held, and the cash balance), and the transaction and capital statement from 1 January to 31 March 2026. We value the shares ourselves at that day's exchange closes. A from-inception transaction statement and bank book would do instead, and would also answer the purchase dates in section 2.",
@@ -305,14 +324,18 @@ const PMS_NEED = [
     check: () => ["marathon-trends-advisory-pvt-ltd-5110837", "marathon-trends-advisory-pvt-ltd-5110758"].every((id) => !!ACC.get(id) && !F.positions.some((p) => p.accountId === id)) },
 ];
 const FUND_NEED = [
+  // Sanshi and Amritkaal print their whole history on the statements on file, so the
+  // general ask (latest statement, full history) would ask for what the book has.
   { fund: "Sanshi Fund-I (Class A2 and Class E)", accounts: sanshi.map(([h, n]) => [n, `${h} Jaisinghani`]),
-    check: () => sanshi.map(([, n]) => `sanshi-fund-${n}`).some((id) => noMarValue(id)) },
+    ask: `The class NAV and value of each folio on ${BOTH}. The 31 October 2026 statements and every allotment since inception are already on file.`,
+    check: sanshiNavsOnly },
   { fund: "Buoyant Opportunities Strategy", accounts: [["103473", "Ajay Jaisinghani"], ["103472", "Ankita Jaisinghani"]],
     check: () => ["buoyant-capital-103473", "buoyant-capital-103472"].some((id) => noMarValue(id)) },
   { fund: "Motilal Oswal Founders Fund Series II", accounts: [["90410016104", "Ajay Jaisinghani"], ["90410016093", "Ankita Jaisinghani"]],
     check: () => ["motilal-oswal-founders-fund-90410016104", "motilal-oswal-founders-fund-90410016093"].some((id) => noMarValue(id)) },
   { fund: "Carnelian Bharat Amritkaal Fund", accounts: [["4551", "Ankita Jaisinghani"]],
-    check: () => noMarValue("carnelian-bharat-amritkaal-fund-4551") },
+    ask: "The NAV and value on 31 March 2026. The 31 October 2026 statement and every drawdown since inception (the last allotted on 31 December 2025, with that day's NAV) are already on file.",
+    check: amritkaalMarchOnly },
   { fund: "Motilal Oswal Active Momentum Fund", accounts: [["904168868444", "Ankita Jaisinghani"]],
     check: () => noMarValue("motilal-oswal-active-momentum-fund-904168868444") },
   { fund: "Franklin India Credit AIF — Scheme I, Class DB2", accounts: [["10387", "Ajay Jaisinghani"]], note: "Only a statement dated the day of investment (22 October 2026) is on file; a later NAV is needed to measure any return.",
@@ -333,6 +356,19 @@ const privateCompanies = privateRows.filter((r) => !/sky capital/i.test(r.name))
 const privateHolders = new Set(privateCompanies.map((r) => investmentOf(r.name))).size;
 
 // ── Resolved since 27 October (written by hand; each checked) ────────────────
+/**
+ * Ajay's ICICI NSDL statement of account opening on or before 31 December 2025 and
+ * running past 31 March 2026, read in full: its own archived reading, as the
+ * Statement Library serves it. Null if none is on file.
+ */
+const iciciWindow = (() => {
+  const dir = join(ROOT, "public", "audit");
+  for (const k of readdirSync(dir).filter((k) => k.startsWith(`${ICICI}-`) && k.endsWith("-demat-transactions"))) {
+    const d = JSON.parse(readFileSync(join(dir, k, "document.json"), "utf8"));
+    if (d.status === "ok" && d.periodFrom && d.periodFrom <= "2025-12-31" && d.periodTo >= "2026-03-31") return d;
+  }
+  return null;
+})();
 const RESOLVED = [
   ["Ajay and Bharat Jaisinghani | SVAN 8710067 and 8710090", "Portfolio values on 31 December 2025 and 31 March 2026", "Worked out from SVAN's own records: every trade since inception, its bank book and each day's exchange closes. The same calculation reproduces SVAN's printed totals within 0.02% on 31 May, 30 June and 31 July 2026.",
     () => ["svan-investment-managers-llp-8710067", "svan-investment-managers-llp-8710090"].every((id) => (F.tradeOpenings[id]?.openings ?? []).map((o) => o.date).join() === "2025-12-31,2026-03-31")],
@@ -365,6 +401,13 @@ const RESOLVED = [
     () => !pmsGroups.has("green-lantern-capital-llp-510861") && !pmsGroups.has("green-lantern-capital-llp-510854")],
   ["Ajay Jaisinghani | MOPWM", "SOTEFIN (private investment valuation)", "Now listed and priced on the ICICI statement, so it is no longer valued at cost; its cost and dates are carried there (above).",
     () => !privateRows.some((r) => /sotefin/i.test(r.name))],
+  ["Ajay Jaisinghani | Motilal 1201090012539150", "Nuvama Wealth Management", "The 31 October 2026 Motilal holding statement holds 9,500 shares, which the family's review dates and costs exactly through the split of December 2025; the 3,695 was the 31 July transaction tape's stale closing (Stage 10pz).",
+    () => !movement(MO_AJAY, "nuvama-wealth-management") && F.recovered.some((r) => r.accountId === MO_AJAY && r.isin === "INE531F01023" && near(r.quantity, 9500) && r.dated)],
+  ["Ajay Jaisinghani | ICICI NSDL 49794950", "Holdings on 31 December 2025 and transactions from 1 January to 31 March 2026", "ICICI's statement of account from 1 January 2025 to 17 November 2026 prints every holding's opening units and each credit and debit since, and walks every position the book counts on the demat to its closing units; the units held on 31 December 2025 and 31 March 2026 follow from it.",
+    () => !!iciciWindow && F.positions.filter((p) => p.accountId === ICICI && p.quantity > 0).every((p) => {
+      const w = iciciWindow.positionsAsOf.find((x) => x.isin === p.isin);
+      return !!w && w.movements != null && near(w.quantity, p.quantity);
+    })],
 ];
 const resolvedFailed = RESOLVED.filter(([, , , c]) => !c());
 if (resolvedFailed.length) { console.error("These 'resolved' notes are not borne out by the book:", resolvedFailed.map((r) => r[1])); process.exit(1); }
@@ -382,7 +425,7 @@ const FUND_ASK = "The latest fund statement (units, NAV, value and date), the fu
 const sPms = PMS_NEED.map((m, i) => `<tr><td>${i + 1}. ${esc(m.manager)}</td><td>${acctList(m.accounts)}</td><td>${m.note ? esc(m.note) : PMS_ASK}</td></tr>`).join("\n");
 
 // §2 AIF & funds — named, statements + full history each
-const sFund = FUND_NEED.map((f, i) => `<tr><td>${i + 1}. ${esc(f.fund)}</td><td>${acctList(f.accounts)}</td><td>${f.note ? `${esc(f.note)} ` : ""}${FUND_ASK}</td></tr>`).join("\n");
+const sFund = FUND_NEED.map((f, i) => `<tr><td>${i + 1}. ${esc(f.fund)}</td><td>${acctList(f.accounts)}</td><td>${f.note ? `${esc(f.note)} ` : ""}${f.ask ? esc(f.ask) : FUND_ASK}</td></tr>`).join("\n");
 
 // §1 direct holdings, per STOCK (the family's instruction, 16 Nov 2026: "where
 // are the stock names? … stock ke transaction statement chahiye … dont change
@@ -435,7 +478,7 @@ tbody tr:nth-child(even) td { background: #f1f5f9; }
 <thead><tr><th>Holder and account</th><th>Stock, fund or file</th><th>Exactly what to send</th><th>Ask for it from</th></tr></thead><tbody>
 ${s1}
 </tbody></table>
-<p class="note"><b>Start-of-year holdings for these accounts.</b> To measure this year's return from its start, we also need the holdings on <b>31 December 2025</b> and <b>31 March 2026</b> — the number of every share and fund held (we value them ourselves, so no manager valuation is needed): the holding statements for <b>ICICI demat 49794950</b>, <b>HDFC Securities 3110320</b> and the <b>five Motilal demats</b>, and one <b>consolidated account statement (CAS)</b> for 1 January to 31 March 2026 for the mutual-fund folios opened before 2026.</p>
+<p class="note"><b>Start-of-year holdings for these accounts.</b> To measure this year's return from its start, we also need the holdings on <b>31 December 2025</b> and <b>31 March 2026</b> — the number of every share and fund held (we value them ourselves, so no manager valuation is needed): the holding statements for <b>HDFC Securities 3110320</b> and the <b>five Motilal demats</b>, and one <b>consolidated account statement (CAS)</b> for 1 January to 31 March 2026 for the mutual-fund folios opened before 2026.</p>
 <h2 class="newpage">2. PMS mandates — send the complete records for each</h2>
 <p class="lead">Ask each manager below for one complete set of records (the ask is the same for all). This single report replaces any stock-by-stock list: it answers the purchase dates, the current holdings and the start-of-year value together.</p>
 <table class="names"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
@@ -443,7 +486,7 @@ ${s1}
 ${sPms}
 </tbody></table>
 <h2>3. AIF and other funds — send the statement and full history for each</h2>
-<p class="lead">Ask each fund below for its statements and full transaction history. One export per fund answers the current value, the transactions and the start-of-year position together.</p>
+<p class="lead">Ask each fund below for what its row names — for most, its statements and full transaction history. One export per fund answers the current value, the transactions and the start-of-year position together.</p>
 <table class="names"><colgroup><col class="c1"><col class="c2"><col class="c3"></colgroup>
 <thead><tr><th>Fund</th><th>Folio / account — owner</th><th>What to send</th></tr></thead><tbody>
 ${sFund}

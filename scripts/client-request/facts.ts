@@ -7,7 +7,7 @@
  * the Portfolio Monitor shows as blank, never a second derivation of them.
  */
 import {
-  BOOK_ACCOUNTS, BOOK_ACCOUNT_NAV_HISTORY, BOOK_ACCOUNT_RETURN_RECORDS, BOOK_TRADE_OPENINGS, BOOK_ADVISED_BALANCES, BOOK_AS_OF, BOOK_HOLDING_TRADES, BOOK_POSITIONS, BOOK_RECOVERED_COSTS,
+  BOOK_ACCOUNTS, BOOK_ACCOUNT_NAV_HISTORY, BOOK_ACCOUNT_RETURN_RECORDS, BOOK_TRADE_OPENINGS, BOOK_ADVISED_BALANCES, BOOK_AS_OF, BOOK_CAPITAL_MOVES, BOOK_HOLDING_TRADES, BOOK_POSITIONS, BOOK_RECOVERED_COSTS,
   BOOK_SHARE_MOVEMENTS, BOOK_SHARE_ROLLS, BOOK_TAPE_ROWS, BOOK_UNVALUED_HOLDINGS,
 } from "@/data/glowData";
 import { investedOnOf } from "@/lib/investedOn";
@@ -47,6 +47,9 @@ writeFileSync(process.argv[2], JSON.stringify({
   tradeOpenings: BOOK_TRADE_OPENINGS,
   navDates: Object.fromEntries(Object.entries(BOOK_ACCOUNT_NAV_HISTORY).map(([id, h]) => [id, h.map((x) => x.date).sort()])),
   returnOpen: Object.fromEntries(Object.entries(BOOK_ACCOUNT_RETURN_RECORDS ?? {}).map(([id, r]) => [id, r?.record?.flows?.[0]?.date ?? null])),
+  // A fund's dated capital with the units each move allotted or redeemed: where
+  // every unit held is on a dated move, the units on any later date are known.
+  moves: BOOK_CAPITAL_MOVES.map((m) => ({ accountId: m.accountId, date: m.date, direction: m.direction, units: m.units })),
   rolls: BOOK_SHARE_ROLLS.map((r) => ({ accountId: r.accountId, isin: r.isin, security: r.security, statementQuantity: r.statementQuantity, quantity: r.quantity, through: r.through })),
   trades: Object.fromEntries(Object.entries(BOOK_HOLDING_TRADES).map(([k, ts]) => [k, ts.map((t) => ({ date: t.date, side: t.side, quantity: t.quantity }))])),
 }));

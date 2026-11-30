@@ -877,3 +877,30 @@ family suites that encoded the old state now assert the new facts; the new inges
 `test:statements`, `test:ingest` (golden 162), `check:financial-integrity`,
 `test:family` and `build` (tsc + vite) pass; `check:pages ONLY=monitor,family` fails
 the same 11 invariants `main` does.
+
+### Stage 10qp — The client request runs again: Bharat's 14 Nov demat, Nuvama, ICICI's statement of account, Sanshi and Amritkaal
+
+`npm run client:request` had been stopping before it printed anything since Stages 10qk/10qn.
+Each stale item was read against the book and rewritten to what is still missing, or moved to
+resolved with a check. No check was loosened; each new one was broken on a copy of the facts
+and stops the build.
+
+- **Bharat's HDFC NSDL 22025655 (Stage 10qn).** The 14 Nov statement now values Power Grid,
+  Sterlite Technologies, Havells, KEI, Vindhya, Universal Cables and Finolex, still with no
+  cost and no purchase date: the checks follow (`noCost` + `undated`, as of 14 Nov). Insolation
+  Energy's ask is now the 260-share gap: the review's purchases leave 91,260 and the demat holds
+  91,000 (`COST-RECOVERY.md`'s own row is part of the check).
+- **Resolved:** Nuvama (Stage 10pz: 9,500 shares, review-costed, the 3,695 tape row gone), and
+  ICICI 49794950's start-of-year ask. ICICI's statement of account runs from 1 January 2025 to
+  17 November 2026 and walks every position the book counts on the demat to its closing units,
+  so the 31 December and 31 March units follow from records on file. Building that opening into
+  the return cards is dashboard work, not a client ask.
+- **Sanshi (five folios) and Carnelian Bharat Amritkaal 4551.** Their 31 October statements print
+  every allotment since inception, and `BOOK_CAPITAL_MOVES` holds every unit, none after
+  31 December 2025. Sanshi now asks only for each class's NAV on 31 December and 31 March, and
+  Amritkaal only for 31 March (its last drawdown was allotted on 31 December 2025 at that day's
+  NAV). The funds table gives both an `ask` of their own instead of the general full-history ask.
+  The section 1 note no longer names the ICICI demat.
+- `facts.ts` carries `moves` (units per dated capital move). Output:
+  `docs/client/Glow-Ventures-records-still-needed-2026-11-30.pdf`, with 31 direct-holding records,
+  5 PMS mandates, 8 funds, 16 resolved and 12 start-of-year gaps validated.
