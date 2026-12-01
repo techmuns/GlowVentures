@@ -8,17 +8,17 @@
    }
   },
   "tile-set:cio": {
-   "value": "{\"page\":\"cio\",\"ids\":[\"value\",\"gain\",\"fytd\",\"ytd\",\"annualised\"],\"updatedAt\":\"2026-12-01T07:13:23.603Z\"}",
+   "value": "{\"page\":\"cio\",\"ids\":[\"value\",\"gain\",\"ytd\",\"fytd\",\"annualised\"],\"updatedAt\":\"2026-12-01T07:13:29.788Z\"}",
    "metadata": {
     "page": "cio",
     "ids": [
      "value",
      "gain",
-     "fytd",
      "ytd",
+     "fytd",
      "annualised"
     ],
-    "updatedAt": "2026-12-01T07:13:23.603Z"
+    "updatedAt": "2026-12-01T07:13:29.788Z"
    }
   },
   "tile-set:private-market": {
