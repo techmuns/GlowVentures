@@ -11,10 +11,6 @@
    "value": "{\"id\":\"0c5d92612c014f8e\",\"edition\":\"summary\",\"topN\":20,\"period\":\"mtd\",\"day\":1,\"hour\":9,\"recipients\":\"v1.fZltkckNMEcic1A6PXbtTlGSF1AWGQcWgXzf0kItN3Qj7iqpGeYoQzYrPUUvA9QdxBKPzJ6hLwNEWcV3ELuwv3sF5voihuVbi5i8BeZ--3OA5g8wfBUDD11XjHx2R1cdszcoYqlTkPbGDfL3729bydZSwk-cBZ9tcG5sfmH65K0X0-LDdSXnAVu-Vswc_c5ThbJUBp_CTIGu2Rc\",\"active\":true,\"since\":\"2026-12-02T11:58:38.603Z\",\"createdAt\":\"2026-12-02T11:58:38.603Z\",\"updatedAt\":\"2026-12-02T11:58:38.603Z\",\"lastRun\":null,\"recipientCount\":5}",
    "metadata": null
   },
-  "report-schedule:31b2c951c8dd448b": {
-   "value": "{\"id\":\"31b2c951c8dd448b\",\"edition\":\"summary\",\"topN\":20,\"period\":\"mtd\",\"day\":3,\"hour\":18,\"recipients\":\"v1.TkteFTwBRfls1dIHyAnbz2lTeLrUSr99175e0gbjwz-HvmdXIIjkAiQLOtryOA\",\"active\":true,\"since\":\"2026-12-02T12:00:55.605Z\",\"createdAt\":\"2026-12-02T12:00:55.605Z\",\"updatedAt\":\"2026-12-02T12:00:55.605Z\",\"lastRun\":{\"slot\":\"2026-12-02T12:30:00.000Z\",\"state\":\"sent\",\"at\":\"2026-12-02T12:34:40.018Z\",\"attempts\":1,\"accepted\":1,\"rejected\":0,\"uncertain\":0},\"recipientCount\":1}",
-   "metadata": null
-  },
   "tile-set:cio": {
    "value": "{\"page\":\"cio\",\"ids\":[\"invested\",\"gain\",\"value\",\"fytd\",\"annualised\"],\"updatedAt\":\"2026-12-01T07:13:41.599Z\"}",
    "metadata": {
