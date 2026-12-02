@@ -12,7 +12,7 @@
    "metadata": null
   },
   "report-schedule:31b2c951c8dd448b": {
-   "value": "{\"id\":\"31b2c951c8dd448b\",\"edition\":\"summary\",\"topN\":20,\"period\":\"mtd\",\"day\":3,\"hour\":18,\"recipients\":\"v1.TkteFTwBRfls1dIHyAnbz2lTeLrUSr99175e0gbjwz-HvmdXIIjkAiQLOtryOA\",\"active\":true,\"since\":\"2026-12-02T12:00:55.605Z\",\"createdAt\":\"2026-12-02T12:00:55.605Z\",\"updatedAt\":\"2026-12-02T12:00:55.605Z\",\"lastRun\":{\"slot\":\"2026-12-02T12:30:00.000Z\",\"state\":\"sending\",\"at\":\"2026-12-02T12:34:29.209Z\",\"attempts\":1},\"recipientCount\":1}",
+   "value": "{\"id\":\"31b2c951c8dd448b\",\"edition\":\"summary\",\"topN\":20,\"period\":\"mtd\",\"day\":3,\"hour\":18,\"recipients\":\"v1.TkteFTwBRfls1dIHyAnbz2lTeLrUSr99175e0gbjwz-HvmdXIIjkAiQLOtryOA\",\"active\":true,\"since\":\"2026-12-02T12:00:55.605Z\",\"createdAt\":\"2026-12-02T12:00:55.605Z\",\"updatedAt\":\"2026-12-02T12:00:55.605Z\",\"lastRun\":{\"slot\":\"2026-12-02T12:30:00.000Z\",\"state\":\"sent\",\"at\":\"2026-12-02T12:34:40.018Z\",\"attempts\":1,\"accepted\":1,\"rejected\":0,\"uncertain\":0},\"recipientCount\":1}",
    "metadata": null
   },
   "tile-set:cio": {
