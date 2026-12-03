@@ -26,16 +26,15 @@
    }
   },
   "tile-set:private-market": {
-   "value": "{\"page\":\"private-market\",\"ids\":[\"pnl\",\"value\",\"cost\",\"realised\"],\"updatedAt\":\"2026-11-05T06:17:02.679Z\"}",
+   "value": "{\"page\":\"private-market\",\"ids\":[\"pnl\",\"value\",\"cost\"],\"updatedAt\":\"2026-12-03T04:52:00.341Z\"}",
    "metadata": {
     "page": "private-market",
     "ids": [
      "pnl",
      "value",
-     "cost",
-     "realised"
+     "cost"
     ],
-    "updatedAt": "2026-11-05T06:17:02.679Z"
+    "updatedAt": "2026-12-03T04:52:00.341Z"
    }
   },
   "tile-set:real-estate": {
